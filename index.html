@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="application-name" content="Kloze">
+<meta name="apple-mobile-web-app-title" content="Kloze">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#faf8ff">
+<title>Kloze · Property Closing Studio</title>
+<meta name="claude:search" content="เครื่องมือภาษาไทยสำหรับนายหน้าอสังหาริมทรัพย์ พิมพ์รายละเอียดทรัพย์แล้วโบรชัวร์ลูกค้าอัปเดตทันที พร้อมแคปชั่น Facebook สคริปต์ TikTok/Reels ค่างวดสินเชื่อและ Gross Rental Yield ใส่รูปทรัพย์และโลโก้บริษัทได้ มีปุ่มคัดลอกแล้วเปิด Facebook, TikTok หรือแชร์เข้า LINE วางข้อความจากโน้ต LINE แล้วแยกข้อมูลเข้าช่องให้อัตโนมัติ บันทึกรายการทรัพย์ไว้แก้ไขภายหลัง โบรชัวร์สไตล์แมกกาซีนพร้อม QR เพิ่มเพื่อน LINE ธีมสีพาสเทล Kloze property closing studio for real estate agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* pastel desk holds the form; the output is a white sheet lying on it. 42/58 from 940px. Inter draws digits, Plex draws Thai.
+   --accent is the pastel fill (dark text on it); --aink is the deeper tone used for text, links and focus rings on white */
+:root{color-scheme:light;--desk:#faf8ff;--card:#fff;--ink:#1e1b2e;--sub:#4a4663;--line:#e4ddf8;--line2:#c9bfea;--accent:#8b7ec8;--on:#1e1b2e;--aink:#44388a;--tint:#f1edfc;--ph:#6e6a88;--danger:#9f1d1d;--r:7px;--ease:cubic-bezier(.3,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--desk);color:var(--ink);font:400 15px/1.8 Inter,'IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+fieldset{border:0;min-width:0}
+:focus-visible{outline:2px solid var(--aink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1280px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+h1{display:grid;gap:0;line-height:1}
+h1 b{font:600 40px/1.05 Inter,'IBM Plex Sans Thai',sans-serif;letter-spacing:-.045em;display:flex;align-items:flex-end;gap:3px}
+h1 i{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-bottom:8px;flex:none}
+h1 span{font:500 10.5px/1.4 Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--sub);margin-top:5px}
+.textbtn{border:0;background:none;color:var(--aink);font-weight:500;font-size:14px;min-height:44px;padding:0 4px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .25s var(--ease),transform .15s var(--ease)}
+.textbtn:hover{text-decoration-color:currentColor}
+.textbtn:active{transform:scale(.98)}
+main{max-width:1280px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:940px){main{grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:start;padding:12px 20px 32px;gap:32px}}
+</style>
+<header class="top">
+  <h1 aria-label="Kloze Property Closing Studio"><b>Kloze<i aria-hidden="true"></i></b><span>Property Closing Studio</span></h1>
+  <div class="topact">
+    <button type="button" class="textbtn" id="sample">ลองกับทรัพย์ตัวอย่าง</button>
+    <button type="button" class="btn small" id="open-lists">รายการทรัพย์ที่บันทึกไว้ (0)</button>
+  </div>
+</header>
+<main>
+
+<style>
+.group{padding:26px 2px 32px;border-bottom:1px solid var(--line);display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+h2{font-size:19px;font-weight:600;line-height:1.55}
+.f{display:grid;gap:7px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.f>label,.f>legend{font-size:13.5px;font-weight:500;color:var(--sub)}
+.f>legend{margin-bottom:7px}
+.in{width:100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 14px;font-size:16px;line-height:1.7;min-height:50px;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.in:hover{border-color:var(--line2)}
+.in:focus{outline:0;border-color:var(--aink);box-shadow:0 0 0 1px var(--aink)}
+.in::placeholder{color:var(--ph);opacity:1}
+textarea.in{resize:vertical;line-height:1.85}
+.in[aria-invalid="true"]{border-color:var(--danger)}
+#price{font-size:28px;font-weight:500;min-height:64px;letter-spacing:-.01em}
+.seg{--n:2;--i:0;position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:3px}
+.seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));background:var(--accent);border-radius:5px;transform:translateX(calc(var(--i)*100%));transition:transform .32s var(--ease),background-color .3s}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{position:relative;display:block;text-align:center;padding:8px 2px;font-size:14.5px;pointer-events:none;transition:color .25s var(--ease),transform .15s var(--ease)}
+.seg input:active+span{transform:scale(.98)}
+.seg input:checked+span{color:var(--on);font-weight:600}
+.seg input:focus-visible+span{outline:2px solid var(--aink);outline-offset:4px;border-radius:5px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.size{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:10px}
+.hint{font-size:13px;color:var(--sub);line-height:1.75}
+.err{font-size:13px;color:var(--danger)}
+.check{display:flex;gap:12px;align-items:center;min-height:40px;cursor:pointer;font-size:14px;line-height:1.7}
+.check input{width:18px;height:18px;accent-color:var(--aink);flex:none}
+.btn{border:1px solid var(--line2);background:var(--card);border-radius:var(--r);padding:10px 18px;font-weight:500;min-height:48px;line-height:1.6;transition:transform .15s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease),filter .25s var(--ease),opacity .25s}
+.btn:hover{border-color:var(--ink)}
+.btn:active,.pick:active+label{transform:scale(.98)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.btn.solid:hover{filter:brightness(1.07)}
+.btn.solid:active{filter:brightness(.94)}
+.btn:disabled{opacity:.4;cursor:default;filter:none;transform:none}
+.pick{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pick+label{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pick:focus-visible+label{outline:2px solid var(--aink);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slots>:first-child{grid-column:1/-1}
+.slot{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.slot canvas{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.slots>:first-child canvas{aspect-ratio:16/9}
+button.slot{aspect-ratio:4/3;align-items:center;justify-content:center;border-style:dashed;border-color:var(--line2);color:var(--sub);font-size:13.5px;line-height:1.7;transition:transform .15s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+button.slot b{font-size:24px;font-weight:300;line-height:1.1;color:var(--aink)}
+.slots>button.slot:first-child{aspect-ratio:16/9}
+button.slot:hover{border-color:var(--aink);color:var(--ink)}
+button.slot:active{transform:scale(.98)}
+.acts{display:flex;border-top:1px solid var(--line);margin-top:auto}
+.acts button,.acts span{flex:1;border:0;background:none;font-size:12.5px;min-height:38px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;padding:2px 4px;transition:background-color .25s}
+.acts button:hover{background:var(--desk)}
+.acts>*+*{border-left:1px solid var(--line)}
+.acts span{color:var(--aink);font-weight:600}
+.logo-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#logo-view:empty{display:none}
+#a-phone{font-variant-numeric:normal}
+.logo-row canvas{height:48px;max-width:160px;object-fit:contain;display:block;border:1px solid var(--line);border-radius:var(--r);padding:4px;background:#fff}
+.submit{position:sticky;bottom:0;z-index:3;background:var(--desk);border-top:1px solid var(--line);margin-top:-1px;padding:12px 0 14px;display:flex;gap:10px}
+.submit .solid{flex:1;min-height:54px;font-size:16px}
+.submit #peek{min-height:54px;padding:10px 14px;font-size:14px}
+@media (min-width:940px){.submit #peek{display:none}}
+
+.topact{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn.small{min-height:44px;padding:6px 14px;font-size:14px}
+.autosave{display:flex;align-items:center;justify-content:space-between;gap:2px 12px;flex-wrap:wrap;background:var(--tint);border:1px solid var(--line);border-radius:var(--r);padding:4px 6px 4px 14px}
+.autosave .hint{color:var(--ink)}
+#avatar-view:empty{display:none}
+#avatar-view canvas{width:64px;height:64px;border-radius:50%;display:block;border:2px solid var(--line2)}
+.hint.pull{margin-top:-12px}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;width:min(580px,calc(100% - 24px));max-height:min(86vh,720px);color:var(--ink);background:var(--card);box-shadow:0 12px 40px rgba(30,27,46,.18);margin:auto}
+dialog::backdrop{background:rgba(30,27,46,.45)}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 0 18px}
+#lists-note{padding:2px 18px 12px}
+#lists-body{list-style:none;overflow:auto;padding:0 18px 18px;display:grid;gap:10px}
+#lists-body .empty{text-align:center;color:var(--sub);padding:28px 8px}
+.li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;border:1px solid var(--line);border-radius:var(--r);padding:10px;background:var(--card)}
+.li.cur{border-color:var(--aink);box-shadow:0 0 0 1px var(--aink)}
+.li .th{width:72px;height:72px;border-radius:6px;background:var(--tint);object-fit:cover;display:grid;place-items:center;color:var(--aink);font-size:12px;text-align:center}
+.li b{font-weight:600;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li .meta{font-size:13.5px;color:var(--sub);line-height:1.65}
+.li .btns{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.li .btns .btn{min-height:44px;padding:6px 16px;font-size:14px}
+.li .ask{margin-right:auto;font-size:14px;font-weight:500}
+.textbtn.danger{color:var(--danger)}
+.hooks{display:grid;gap:8px;justify-items:start}
+.hooklabel{font-size:13.5px;font-weight:500;color:var(--sub)}
+.hookgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;width:100%}
+.hook{border:1px solid var(--line2);background:var(--card);border-radius:var(--r);padding:8px 10px;min-height:46px;font-size:13.5px;line-height:1.45;font-weight:500;transition:transform .15s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease)}
+.hook:hover{border-color:var(--aink)}
+.hook:active{transform:scale(.98)}
+.hook[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.hook:focus-visible{outline:2px solid var(--aink);outline-offset:2px}
+.paste{padding-top:18px;padding-bottom:24px;gap:10px}
+#paste{min-height:88px;font-size:15px;line-height:1.7}
+.pasterow{display:grid;gap:8px;justify-items:start}
+.pasterow .btn{min-height:46px}
+.appnote{max-width:1280px;margin:0 auto;padding:8px 20px 36px;display:flex;gap:14px;align-items:center;color:var(--sub)}
+.appnote img{width:56px;height:56px;border-radius:13px;flex:none;box-shadow:0 2px 10px rgba(30,27,46,.18)}
+.appnote p{font-size:13px;line-height:1.75;max-width:620px}
+.subtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:26px}
+.subtab{display:grid;gap:0;text-align:left;border:1px solid var(--line2);background:var(--card);border-radius:var(--r);padding:10px 14px;min-height:62px;line-height:1.55;transition:transform .15s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease)}
+.subtab b{font-weight:600;font-size:15px}
+.subtab span{font-size:12.5px;color:var(--sub)}
+.subtab:hover{border-color:var(--aink)}
+.subtab:active{transform:scale(.98)}
+.subtab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.subtab[aria-pressed="true"] b,.subtab[aria-pressed="true"] span{color:var(--on)}
+.subtab:focus-visible{outline:2px solid var(--aink);outline-offset:2px}
+@media (max-width:420px){.subtab span{display:none}.subtab{min-height:54px}}
+</style>
+<section aria-label="รายละเอียดทรัพย์">
+  <form id="form" novalidate autocomplete="off">
+    <div class="group paste">
+      <div class="f"><label for="paste">วางข้อมูลจากโน้ต LINE ที่นี่ (แยกข้อมูลให้อัตโนมัติ)</label>
+        <textarea class="in" id="paste" rows="3" data-live placeholder="เช่น ขายคอนโด ลุมพินี เพลส อ่อนนุช 2.5 ล้าน 35 ตร.ม. 1 นอน 1 น้ำ ใกล้ BTS เดิน 5 นาที"></textarea>
+      </div>
+      <div class="pasterow">
+        <button type="button" class="btn solid" id="paste-go">แยกข้อมูลเข้าช่อง</button>
+        <span class="hint" id="paste-msg" role="status" aria-live="polite">คัดลอกข้อความทรัพย์จากโน้ตหรือแชท LINE มาวาง แล้วกดปุ่ม ระบบจะเติมช่องด้านล่างให้ โปรดตรวจอีกครั้งก่อนส่งลูกค้า</span>
+      </div>
+    </div>
+    <div class="group">
+      <h2>รายละเอียดทรัพย์ที่จะนำเสนอ</h2>
+      <div class="autosave">
+        <span class="hint" id="save-status" role="status" aria-live="polite"></span>
+        <button type="button" class="textbtn" id="new-listing">+ ทรัพย์ใหม่</button>
+      </div>
+      <fieldset class="f"><legend>ลักษณะดีล</legend>
+        <div class="seg" data-seg="deal">
+          <label><input type="radio" name="deal" value="sale" checked><span>ขาย</span></label>
+          <label><input type="radio" name="deal" value="rent"><span>ปล่อยเช่า</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="f"><legend>ประเภททรัพย์</legend>
+        <div class="seg" data-seg="ptype" style="--n:4">
+          <label><input type="radio" name="ptype" value="คอนโด" checked><span>คอนโด</span></label>
+          <label><input type="radio" name="ptype" value="บ้านเดี่ยว"><span>บ้านเดี่ยว</span></label>
+          <label><input type="radio" name="ptype" value="ทาวน์โฮม"><span>ทาวน์โฮม</span></label>
+          <label><input type="radio" name="ptype" value="ที่ดิน"><span>ที่ดิน</span></label>
+        </div>
+      </fieldset>
+      <div class="f"><label for="name">โครงการและทำเล</label>
+        <input class="in" id="name" maxlength="90">
+        <span class="err" id="e-name" hidden>ใส่ชื่อโครงการหรือทำเลก่อน</span></div>
+      <div class="f"><label for="price" id="l-price">ราคาเสนอขาย (บาท)</label>
+        <input class="in" id="price" inputmode="decimal">
+        <span class="hint" id="price-read"></span>
+        <span class="err" id="e-price" hidden>ใส่ราคาเป็นตัวเลขมากกว่า 0</span></div>
+      <div class="f"><label for="size" id="l-size">พื้นที่ใช้สอย</label>
+        <div class="size">
+          <input class="in" id="size" maxlength="20">
+          <select class="in" id="unit" aria-label="หน่วยพื้นที่"><option>ตร.ม.</option><option>ตร.ว.</option><option>ไร่</option></select>
+        </div></div>
+      <div class="two" id="rooms">
+        <div class="f"><label for="bed">ห้องนอน</label><input class="in" id="bed" maxlength="10" inputmode="numeric"></div>
+        <div class="f"><label for="bath">ห้องน้ำ</label><input class="in" id="bath" maxlength="10" inputmode="numeric"></div>
+      </div>
+      <div class="f"><label for="high">จุดขายของทรัพย์</label>
+        <textarea class="in" id="high" rows="4" maxlength="400"></textarea>
+        <span class="hint">พิมพ์ทีละข้อ คั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่</span></div>
+    </div>
+
+    <div class="group">
+      <h2>ภาพถ่ายทรัพย์</h2>
+      <div class="f">
+        <div class="slots" data-slots></div>
+        <input class="pick" type="file" id="photos" accept="image/*" multiple data-live tabindex="-1" aria-label="เลือกภาพถ่ายทรัพย์">
+        <span class="hint" id="photo-msg" aria-live="polite">ใส่ได้ 1–3 รูป รูปจะถูกครอบตรงกลางให้พอดีกรอบ</span>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>ผู้ดูแลทรัพย์</h2>
+      <div class="f"><label for="a-name">ชื่อที่ให้ลูกค้าติดต่อ</label><input class="in" id="a-name" maxlength="40" placeholder="เช่น คุณแนน (ณัฐธิดา)"></div>
+      <fieldset class="f"><legend>รูปโปรไฟล์นายหน้า</legend>
+        <div class="logo-row">
+          <span id="avatar-view"></span>
+          <input class="pick" type="file" id="avatar" accept="image/*" data-live tabindex="-1">
+          <label class="btn" for="avatar">เลือกรูปโปรไฟล์</label>
+          <button type="button" class="textbtn" id="avatar-del" hidden>เอาออก</button>
+        </div>
+        <span class="hint" id="avatar-msg" aria-live="polite">รูปหน้าตรงจะถูกตัดเป็นวงกลมที่มุมล่างซ้ายของโบรชัวร์</span>
+      </fieldset>
+      <div class="two">
+        <div class="f"><label for="a-phone">เบอร์โทร</label><input class="in" id="a-phone" type="tel" maxlength="20" placeholder="08x-xxx-xxxx"></div>
+        <div class="f"><label for="a-line">LINE ID</label><input class="in" id="a-line" maxlength="30" placeholder="เช่น nan.property"></div>
+      </div>
+      <span class="hint pull" id="line-hint" aria-live="polite"></span>
+      <div class="f"><label for="a-company">บริษัทหรือสังกัด</label><input class="in" id="a-company" maxlength="60" placeholder="ไม่มีก็เว้นว่างได้"></div>
+      <fieldset class="f"><legend>โลโก้บริษัท</legend>
+        <div class="logo-row">
+          <span id="logo-view"></span>
+          <input class="pick" type="file" id="logo" accept="image/*" data-live>
+          <label class="btn" for="logo">เลือกไฟล์โลโก้</label>
+          <button type="button" class="textbtn" id="logo-del" hidden>เอาออก</button>
+        </div>
+        <span class="hint" id="logo-msg" aria-live="polite">ไฟล์ PNG พื้นใสจะดูเรียบร้อยที่สุด</span>
+      </fieldset>
+      <div>
+        <label class="check" for="remember"><input type="checkbox" id="remember"><span>จำข้อมูลผู้ดูแลทรัพย์ไว้ใช้กับทรัพย์ถัดไป</span></label>
+        <span class="hint" id="remember-msg" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="submit">
+      <button type="button" class="btn" id="peek">ดูโบรชัวร์</button>
+      <button type="submit" class="btn solid" id="go">จัดทำชุดเสนอขายลูกค้า</button>
+    </div>
+  </form>
+</section>
+
+<style>
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.04);min-width:0;scroll-margin-top:8px;display:flex;flex-direction:column}
+@media (min-width:940px){.sheet{position:sticky;top:16px;height:calc(100vh - 32px);min-height:520px}}
+.tabs{--i:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);flex:none}
+.tabs::after{content:"";position:absolute;bottom:-1px;left:0;width:33.3333%;height:2px;background:var(--accent);transform:translateX(calc(var(--i)*100%));transition:transform .34s var(--ease)}
+.tabs button{border:0;background:none;padding:14px 4px 12px;min-height:54px;font-size:14px;line-height:1.55;color:var(--sub);transition:color .25s var(--ease),transform .15s var(--ease)}
+.tabs button:hover{color:var(--ink)}
+.tabs button:active{transform:scale(.98)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.notice{margin:14px 20px 0;background:var(--desk);border-radius:var(--r);padding:11px 14px;font-size:13.5px}
+.pane{padding:24px 20px 32px;animation:settle .32s var(--ease)}
+@media (min-width:940px){.pane{flex:1;min-height:0;overflow:auto;padding:24px 32px 40px}}
+@keyframes settle{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.block{display:grid;gap:14px;margin-bottom:44px;grid-template-columns:minmax(0,1fr)}
+.block:last-child{margin-bottom:0}
+h3{font-size:16.5px;font-weight:600;line-height:1.6}
+.waiting{color:var(--sub);text-align:center;padding:48px 12px}
+.out{font-size:15px;min-height:200px;overflow:hidden;background:var(--desk);padding:18px 20px}
+.script{border-top:1px solid var(--ink)}
+.beat{padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.beat header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.beat b{font-weight:600}
+.beat time{color:var(--aink);font-weight:500;font-size:13.5px;white-space:nowrap}
+.beat dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 12px}
+.beat dt{font-size:13px;color:var(--sub)}
+.beat dd{white-space:pre-line}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.themes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.themes label{position:relative}
+.themes input[type=radio]{position:absolute;opacity:0;inset:0;cursor:pointer}
+.themes span{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line2);border-radius:var(--r);padding:5px 12px 5px 9px;font-size:13px;pointer-events:none;transition:border-color .25s var(--ease),transform .15s var(--ease)}
+.themes i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(30,27,46,.25)}
+.themes input:active+span{transform:scale(.98)}
+.themes input:checked+span{border-color:var(--aink);box-shadow:0 0 0 1px var(--aink);font-weight:600}
+.themes input:focus-visible+span{outline:2px solid var(--aink);outline-offset:2px}
+#card-img{display:block;width:100%;max-width:540px;margin:0 auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.07);min-height:200px}
+.savebar{display:grid;gap:8px;text-align:center;max-width:540px;width:100%;margin:0 auto}
+.quick{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+.quick h4{font-size:14.5px;font-weight:600}
+.quick div{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--ink);font-size:14px}
+.toast{position:fixed;left:16px;right:16px;bottom:92px;z-index:10;max-width:440px;margin:0 auto;background:var(--ink);color:#fff;border-radius:var(--r);padding:12px 16px;font-size:14px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
+.toast.on{opacity:1;visibility:visible;transform:none}
+</style>
+<section class="sheet" id="results" aria-label="เอกสารเสนอลูกค้า">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-card" aria-controls="p-card" aria-selected="true">โบรชัวร์ลูกค้า</button>
+    <button type="button" role="tab" id="t-post" aria-controls="p-post" aria-selected="false">โพสต์และสคริปต์</button>
+    <button type="button" role="tab" id="t-calc" aria-controls="p-calc" aria-selected="false">สินเชื่อและผลตอบแทน</button>
+  </div>
+  <div class="notice" id="photo-warn" role="status" hidden>ชื่อทรัพย์เปลี่ยนแล้ว แต่ภาพยังเป็นชุดเดิม ตรวจรูปอีกครั้งก่อนส่งลูกค้า</div>
+
+  <div class="pane" role="tabpanel" id="p-card" aria-labelledby="t-card">
+    <div class="block">
+      <div class="tools">
+        <div class="themes" id="themes" role="group" aria-label="สีของโบรชัวร์และหน้าแอป"></div>
+        <label class="check" for="card-yield"><input type="checkbox" id="card-yield"><span>โชว์ Yield ให้ลูกค้านักลงทุน</span></label>
+      </div>
+      <img id="card-img" alt="โบรชัวร์เสนอราคาลูกค้า">
+      <div class="savebar">
+        <button type="button" class="btn solid" id="send-card" disabled>บันทึกภาพ + คัดลอกข้อมูลพร้อมส่ง</button>
+        <button type="button" class="btn" id="save-card" disabled>บันทึกรูปโบรชัวร์อย่างเดียว</button>
+        <span class="hint" id="card-msg" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="block">
+      <h3>ภาพในโบรชัวร์</h3>
+      <div class="slots" data-slots></div>
+    </div>
+  </div>
+
+  <div class="pane" role="tabpanel" id="p-post" aria-labelledby="t-post" hidden>
+    <p class="waiting" id="need-post">ใส่ชื่อโครงการและราคา แล้วข้อความโพสต์จะขึ้นที่นี่เอง</p>
+    <div id="post-body" hidden>
+      <div class="subtabs" role="group" aria-label="เลือกข้อความที่จะใช้">
+        <button type="button" class="subtab" id="sub-caption" aria-pressed="true" aria-controls="sp-caption"><b>โพสต์ขาย</b><span>Facebook / LINE / กลุ่มอสังหาฯ</span></button>
+        <button type="button" class="subtab" id="sub-script" aria-pressed="false" aria-controls="sp-script"><b>สคริปต์คลิปสั้น</b><span>TikTok / Reels 30 วินาที</span></button>
+      </div>
+      <div class="block" id="sp-caption">
+        <h3><label for="caption">แคปชั่นโพสต์ขาย (Facebook / LINE / กลุ่มอสังหาฯ)</label></h3>
+        <div class="hooks" role="group" aria-label="สไตล์พาดหัวเปิดเรื่อง">
+          <span class="hooklabel">สไตล์พาดหัวเปิดเรื่อง</span>
+          <div class="hookgrid">
+            <button type="button" class="hook" data-i="0" aria-pressed="true">จุดเด่นกระแทกตา</button>
+            <button type="button" class="hook" data-i="1" aria-pressed="false">ตั้งคำถามชวนสงสัย</button>
+            <button type="button" class="hook" data-i="2" aria-pressed="false">เน้นตัวเลข/ความคุ้มค่า</button>
+            <button type="button" class="hook" data-i="3" aria-pressed="false">เล่าเรื่องสไตล์นายหน้า</button>
+          </div>
+          <button type="button" class="btn small" id="hook-shuffle">🔄 สุ่มคำใหม่</button>
+        </div>
+        <div class="notice" id="edit-note" style="margin:0" role="status" hidden>รายละเอียดทรัพย์เปลี่ยนหลังจากที่คุณแก้ข้อความไว้ ตรวจก่อนคัดลอก <button type="button" class="textbtn" id="rewrite">เขียนใหม่จากข้อมูลล่าสุด</button></div>
+        <textarea class="in out" id="caption"></textarea>
+        <span class="hint">ปรับสำนวนในกล่องได้เลยก่อนคัดลอก</span>
+        <button type="button" class="btn solid" id="copy-caption">คัดลอกแคปชั่น</button>
+        <div class="quick">
+          <h4>ส่งต่อ &amp; โพสต์ทันที (Quick Share)</h4>
+          <div>
+            <a class="btn" id="share-fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">คัดลอกแคปชั่น &amp; เปิด Facebook</a>
+            <a class="btn" id="share-line" href="https://line.me/R/share" target="_blank" rel="noopener noreferrer">แชร์เข้า LINE</a>
+          </div>
+          <span class="hint">Facebook ให้กดวางแคปชั่นเอง ส่วน LINE บนมือถือจะใส่ข้อความสรุปให้ ถ้าใช้คอมพิวเตอร์ให้กดวางในแชท</span>
+        </div>
+      </div>
+      <div class="block" id="sp-script" hidden>
+        <h3>สคริปต์ถ่ายคลิปสั้น 30 วินาที (TikTok / Reels)</h3>
+        <p class="hint">ใช้เป็นบทพูดและลำดับภาพตอนถ่ายคลิป ไม่ใช่ข้อความโพสต์</p>
+        <div id="script" class="script"></div>
+        <button type="button" class="btn solid" id="copy-script">คัดลอกสคริปต์</button>
+        <div class="quick">
+          <h4>เปิดแอปไว้ดูสคริปต์ตอนถ่าย</h4>
+          <div>
+            <a class="btn" id="share-tt" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">คัดลอกสคริปต์ &amp; เปิด TikTok</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<style>
+.assume{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.assume .f{align-content:end}
+.assume .in{text-align:right}
+.ledger{border-top:1px solid var(--ink)}
+.ledger:empty{display:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto 38px;column-gap:8px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.row span{font-size:14px;color:var(--sub);line-height:1.7}
+.row strong{font-size:24px;font-weight:500;line-height:1.4;text-align:right}
+.row em{font-style:normal;font-size:13px;color:var(--sub)}
+.row:first-child span{color:var(--ink);font-weight:500}
+.row:first-child strong{font-size:clamp(32px,8.5vw,42px);color:var(--aink);letter-spacing:-.015em}
+</style>
+  <div class="pane" role="tabpanel" id="p-calc" aria-labelledby="t-calc" hidden>
+    <p class="waiting" id="need-calc">ใส่ชื่อโครงการและราคา แล้วตัวเลขจะคำนวณให้ทันที</p>
+    <div id="calc-body" hidden>
+      <div class="block">
+        <h3>ประมาณการสินเชื่อ</h3>
+        <div class="f" id="w-value"><label for="value">ราคาซื้อหรือมูลค่าทรัพย์ (บาท) ใช้คิดค่างวดและผลตอบแทน</label>
+          <input class="in" id="value" inputmode="decimal" placeholder="ใส่เมื่อจะเสนอเจ้าของหรือนักลงทุน"></div>
+        <div class="ledger" id="loan-figs"></div>
+        <div class="assume">
+          <div class="f"><label for="rate">ดอกเบี้ย %/ปี</label><input class="in" id="rate" inputmode="decimal" value="3.5"></div>
+          <div class="f"><label for="years">ผ่อนกี่ปี</label><input class="in" id="years" inputmode="numeric" value="30"></div>
+          <div class="f"><label for="down">เงินดาวน์ %</label><input class="in" id="down" inputmode="decimal" value="0"></div>
+        </div>
+        <span class="hint" id="loan-note"></span>
+      </div>
+      <div class="block">
+        <h3>ผลตอบแทนจากค่าเช่า (Gross Rental Yield)</h3>
+        <div class="f" id="w-rent"><label for="exp-rent">ค่าเช่าที่คาดว่าจะได้ (บาท/เดือน)</label>
+          <input class="in" id="exp-rent" inputmode="decimal"></div>
+        <div class="ledger" id="yield-figs"></div>
+        <span class="hint" id="yield-note"></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="appnote">
+  <img id="icon-preview" alt="ไอคอนแอป Kloze" width="56" height="56">
+  <p>เพิ่มเป็นไอคอนบนหน้าจอโฮม: เปิดหน้านี้ในเบราว์เซอร์ แล้วบน iPhone แตะปุ่มแชร์ เลือก &quot;เพิ่มไปยังหน้าจอโฮม&quot; บน Android แตะเมนู ⋮ แล้วเลือก &quot;ติดตั้งแอป&quot; หรือ &quot;เพิ่มลงหน้าจอหลัก&quot;</p>
+</footer>
+
+<dialog id="lists" aria-labelledby="lists-h">
+  <div class="dlg-head"><h2 id="lists-h">รายการทรัพย์ที่บันทึกไว้</h2><button type="button" class="textbtn" id="lists-close">ปิด</button></div>
+  <p class="hint" id="lists-note">เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ถ้าเปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์ รายการจะหายไป</p>
+  <ul id="lists-body"></ul>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var KEY='proagent.contact.v1';
+var data=null; // snapshot taken when the user presses generate
+
+/* ---------- app icon: drawn on canvas, used as favicon, home-screen icon and PWA manifest icon ---------- */
+function drawIcon(){
+  var S=512,cv=document.createElement('canvas');cv.width=cv.height=S;
+  var c=cv.getContext('2d');
+  var g=c.createLinearGradient(0,0,S,S);g.addColorStop(0,'#8b7ec8');g.addColorStop(1,'#5b9bd5');
+  c.fillStyle=g;c.fillRect(0,0,S,S);
+  var h=c.createRadialGradient(S*.2,S*.1,0,S*.2,S*.1,S*.8);h.addColorStop(0,'rgba(255,255,255,.24)');h.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle=h;c.fillRect(0,0,S,S);
+  // faint white line art: condo tower beside a house, behind the wordmark
+  c.save();c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=5;c.lineJoin='round';c.lineCap='round';
+  c.strokeRect(62,128,118,292);
+  for(var y=166;y<420;y+=38){c.beginPath();c.moveTo(62,y);c.lineTo(180,y);c.stroke()}
+  c.beginPath();c.moveTo(121,128);c.lineTo(121,92);c.stroke();
+  c.strokeRect(180,236,64,184);
+  for(var y2=274;y2<420;y2+=38){c.beginPath();c.moveTo(180,y2);c.lineTo(244,y2);c.stroke()}
+  c.beginPath();c.moveTo(274,312);c.lineTo(364,228);c.lineTo(454,312);c.stroke();
+  c.strokeRect(292,312,144,108);
+  c.strokeRect(342,356,44,64);c.strokeRect(306,334,24,24);c.strokeRect(398,334,24,24);
+  c.beginPath();c.moveTo(412,262);c.lineTo(412,236);c.lineTo(432,236);c.lineTo(432,284);c.stroke();
+  c.beginPath();c.moveTo(24,420);c.lineTo(488,420);c.stroke();
+  c.restore();
+  // wordmark
+  var fs=140;c.textAlign='center';c.textBaseline='alphabetic';
+  function f(){c.font='700 '+fs+'px Inter,"IBM Plex Sans Thai",system-ui,sans-serif'}
+  f();while(c.measureText('Kloze.').width>350&&fs>40){fs-=4;f()}
+  var base=Math.round(239+fs*0.365);
+  c.save();c.shadowColor='rgba(30,27,46,.3)';c.shadowBlur=18;c.shadowOffsetY=5;c.fillStyle='#ffffff';c.fillText('Kloze.',S/2,base);c.restore();
+  c.strokeStyle='#ecdcae';c.lineWidth=6;c.lineCap='round';
+  c.beginPath();c.moveTo(S/2-70,base+34);c.lineTo(S/2+70,base+34);c.stroke();
+  return cv;
+}
+function scaled(cv,n){
+  var o=document.createElement('canvas');o.width=o.height=n;var x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,n,n);return o;
+}
+function setIcons(){
+  try{
+    var big=drawIcon(),u512=big.toDataURL('image/jpeg',0.93),u192=scaled(big,192).toDataURL('image/png'),u180=scaled(big,180).toDataURL('image/png'),u64=scaled(big,64).toDataURL('image/png');
+    function link(rel,href,attrs){
+      var l=document.createElement('link');l.rel=rel;l.href=href;
+      Object.keys(attrs||{}).forEach(function(k){l.setAttribute(k,attrs[k])});document.head.appendChild(l);
+    }
+    link('icon',u64,{type:'image/png',sizes:'64x64'});
+    link('icon',u192,{type:'image/png',sizes:'192x192'});
+    link('apple-touch-icon',u180,{sizes:'180x180'});
+    var man={name:'Kloze · Property Closing Studio',short_name:'Kloze',description:'Property closing studio',lang:'th',display:'standalone',
+      background_color:'#faf8ff',theme_color:'#8b7ec8',icons:[{src:u192,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:u512,sizes:'512x512',type:'image/jpeg',purpose:'any maskable'}]};
+    link('manifest','data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(man)));
+    var pv=document.getElementById('icon-preview');if(pv)pv.src=u192;
+  }catch(e){}
+}
+(function(){
+  var go=function(){setIcons()};
+  if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('700 120px Inter','Kloze.'),new Promise(function(r){setTimeout(r,2500)})]).then(go,go);
+  else go();
+})();
+
+/* ---------- numbers ---------- */
+function toNum(s){
+  s=String(s).replace(/[๐-๙]/g,function(d){return '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)}).replace(/[,\s]/g,'');
+  return /^(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN;
+}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function shortPrice(n){
+  if(n>=1e6&&n%10000===0)return (n/1e6).toLocaleString('en-US',{maximumFractionDigits:2})+' ล้านบาท';
+  return fmt(n)+' บาท';
+}
+function monthlyPayment(principal,ratePct,years){
+  var r=ratePct/100/12,n=Math.round(years*12);
+  if(!(principal>0)||!(n>0)||!(r>=0))return NaN;
+  return r===0?principal/n:principal*r/(1-Math.pow(1+r,-n));
+}
+
+/* ---------- finance ---------- */
+function finance(){
+  var isSale=data.deal==='sale',land=data.ptype==='ที่ดิน';
+  var value=isSale?data.price:toNum($('value').value);
+  var rate=toNum($('rate').value),years=toNum($('years').value),down=toNum($('down').value||'0');
+  var okInput=rate>=0&&rate<=30&&years>=1&&years<=40&&down>=0&&down<100;
+  var loan=value>0&&okInput?value*(1-down/100):NaN;
+  var pay=monthlyPayment(loan,rate,years);
+  var typed=isSale?toNum($('exp-rent').value):data.price;
+  var estimated=false,rent=typed;
+  if(isSale&&!(typed>0)){
+    if(!land&&$('exp-rent').value.trim()===''){rent=value*0.005;estimated=true}else rent=NaN;
+  }
+  var yld=value>0&&rent>0?rent*12/value*100:NaN;
+  return {isSale:isSale,land:land,value:value,rate:rate,years:years,down:down,okInput:okInput,loan:loan,pay:pay,income:pay/0.4,rent:rent,estimated:estimated,yield:yld};
+}
+function assumption(f){return 'ดอกเบี้ย '+f.rate+'% ต่อปี '+f.years+' ปี '+(f.down>0?'ดาวน์ '+f.down+'%':'กู้เต็มราคา')}
+
+function figs(el,list){
+  el.textContent='';
+  list.forEach(function(x){
+    var m=x[1].match(/^([\d,.]+)\s*(.*)$/);
+    var d=document.createElement('div');d.className='row';
+    var s=document.createElement('span');s.textContent=x[0];
+    var b=document.createElement('strong');b.textContent=m[1];
+    var u=document.createElement('em');u.textContent=m[2]==='฿'?'บาท':m[2];
+    d.append(s,b,u);el.appendChild(d);
+  });
+}
+function renderCalc(){
+  var f=finance();
+  $('w-value').hidden=f.isSale;
+  $('w-rent').hidden=!f.isSale;
+  $('exp-rent').placeholder=f.land?'กรอกค่าเช่าที่ดินที่คาดไว้':'เว้นว่าง = 0.5% ของราคา ('+fmt(data.price*0.005)+')';
+
+  var loan=[];
+  if(f.pay>0)loan=[['ค่างวดต่อเดือน (ประมาณ)',fmt(f.pay)+' ฿'],['รายได้ขั้นต่ำของผู้กู้',fmt(f.income)+' ฿'],['วงเงินกู้',fmt(f.loan)+' ฿']];
+  if(!f.isSale)loan.unshift(['รายได้ผู้เช่าที่แนะนำ (ค่าเช่าไม่เกิน 40%)',fmt(data.price/0.4)+' ฿']);
+  figs($('loan-figs'),loan);
+  $('loan-note').textContent=!f.okInput?'ตรวจสมมติฐาน: ดอกเบี้ย 0–30%, ระยะผ่อน 1–40 ปี, เงินดาวน์ต่ำกว่า 100%':
+    (f.pay>0?'คิดจาก'+assumption(f)+' ภาระผ่อนไม่เกิน 40% ของรายได้ และไม่มีหนี้อื่น เป็นการประมาณ ผลอนุมัติจริงขึ้นกับธนาคาร':'กรอกมูลค่าทรัพย์เพื่อคำนวณค่างวดของผู้ซื้อ')
+    +(f.land&&f.pay>0?' สินเชื่อที่ดินเปล่ามักได้วงเงินและระยะผ่อนน้อยกว่าบ้านหรือคอนโด ควรเช็กกับธนาคาร':'');
+
+  figs($('yield-figs'),f.yield>0?[['ผลตอบแทนค่าเช่าต่อปี (ก่อนหักค่าใช้จ่าย)',f.yield.toFixed(2)+'%'],['ค่าเช่ารวมต่อปี',fmt(f.rent*12)+' ฿']]:[]);
+  $('yield-note').textContent=!(f.yield>0)?(f.isSale?'กรอกค่าเช่าคาดการณ์เป็นตัวเลขเพื่อคำนวณ':'กรอกมูลค่าทรัพย์ด้านบนเพื่อคำนวณ Yield'):
+    f.estimated?'ใช้ค่าเช่าสมมติ 0.5% ของราคาขาย ซึ่งได้ 6.00% เท่ากันทุกทรัพย์ กรอกค่าเช่าจริงในย่านนั้นก่อนนำไปเสนอลูกค้า':
+    'สูตร: ค่าเช่าต่อเดือน × 12 ÷ ราคาทรัพย์ ยังไม่หักค่าส่วนกลาง ภาษี และช่วงห้องว่าง';
+}
+
+/* ---------- copywriting ---------- */
+var ICON={'คอนโด':'🏙️','บ้านเดี่ยว':'🏡','ทาวน์โฮม':'🏘️','ที่ดิน':'🌳'};
+function specs(d){
+  var a=[];
+  if(d.size)a.push(['พื้นที่',d.size+' '+d.unit]);
+  if(d.ptype!=='ที่ดิน'){
+    if(d.bed)a.push(['ห้องนอน',d.bed]);
+    if(d.bath)a.push(['ห้องน้ำ',d.bath]);
+  }
+  return a;
+}
+/* ---------- caption: 4 headline styles, each with a bank of lines the shuffle button rotates through ---------- */
+var HOOKS=['จุดเด่นกระแทกตา','ตั้งคำถามชวนสงสัย','เน้นตัวเลข/ความคุ้มค่า','เล่าเรื่องสไตล์นายหน้า'];
+var HOOK_KEY='proagent.hook.v1',hStyle=0,hIdx=[0,0,0,0],lastHead='',shownHead='';
+try{var hs=parseInt(localStorage.getItem(HOOK_KEY),10);if(hs>=0&&hs<4)hStyle=hs}catch(e){}
+function hctx(d){
+  var isSale=d.deal==='sale',land=d.ptype==='ที่ดิน',sz=toNum(d.size);
+  var pay=isSale&&!land?monthlyPayment(d.price,3.5,30):NaN;
+  var ppu=sz>0&&d.price>0?(isSale?Math.round(d.price/sz/100)*100:Math.round(d.price/sz/10)*10):NaN;
+  return {isSale:isSale,N:d.name,T:d.ptype,V:isSale?'ขาย':'ให้เช่า',room:d.ptype==='คอนโด'?'ห้อง':d.ptype,
+    P:isSale?shortPrice(d.price):'เดือนละ '+fmt(d.price)+' บาท',S:sz>0?d.size+' '+d.unit:'',U:d.unit,
+    H1:d.high[0]||'',PAY:pay>0?fmt(pay):'',PPU:ppu>0?fmt(ppu):''};
+}
+var HEAD=[
+  [ // 1 จุดเด่นกระแทกตา: first highlight + project name
+    {ok:'H1',f:function(c){return '🔥 '+c.H1+' | '+c.V+c.T+' '+c.N}},
+    {ok:'H1',f:function(c){return '⚡ ห้ามพลาด! '+c.H1+' ที่ '+c.N}},
+    {ok:'H1',f:function(c){return '💎 '+c.N+' · '+c.H1+(c.isSale?' ในราคาที่น่าสนใจ':' ในค่าเช่าที่น่าสนใจ')}},
+    {ok:'H1',f:function(c){return '🏆 '+c.H1+'! '+c.V+c.T+' '+c.N+' พร้อมให้เข้าชม'}},
+    {ok:'H1',f:function(c){return '📣 ด่วน! '+c.H1+' ใน'+c.T+' '+c.N}},
+    {f:function(c){return '🔥 '+c.V+c.T+' '+c.N+(c.S?' '+c.S:'')}}],
+  [ // 2 questions that make people curious
+    {ok:'S',f:function(c){return '🤔 งบเท่านี้ ได้'+c.room+'กว้าง '+c.S+' จริงเหรอ? พาดูที่ '+c.N}},
+    {ok:'S',f:function(c){return '❓ '+c.T+'กว้าง '+c.S+' '+(c.isSale?'ราคาแค่นี้':'ค่าเช่าแค่นี้')+' มีจริงเหรอ? '+c.N+' มีคำตอบ'}},
+    {ok:'PAY',f:function(c){return '💭 ผ่อนเดือนละ '+c.PAY+' บาท ได้'+c.T+'เป็นของตัวเองเลยเหรอ? ดูที่ '+c.N}},
+    {ok:'H1',f:function(c){return '🤩 '+c.H1+' แบบนี้ '+(c.isSale?'ในราคานี้':'ในค่าเช่านี้')+' มีจริงไหม? พาดูที่ '+c.N}},
+    {f:function(c){return '🧐 กำลังมอง'+c.T+(c.isSale?'ซื้อ':'เช่า')+'อยู่ใช่ไหม? ลองดู '+c.N+' ก่อนตัดสินใจ'}},
+    {f:function(c){return '👀 ใครกำลังตามหา'+c.T+(c.isSale?'':'เช่า')+'ทำเลนี้บ้าง? '+c.N+' มาแล้ว'}}],
+  [ // 3 numbers and value for money
+    {ok:'PAY',f:function(c){return '💰 ผ่อนเดือนละประมาณ '+c.PAY+' บาท ได้'+c.T+(c.S?' '+c.S:'')+' ที่ '+c.N}},
+    {ok:'PPU',f:function(c){return c.isSale?'📊 '+c.P+' ได้พื้นที่ '+c.S+' เฉลี่ยหน่วยละประมาณ '+c.PPU+' บาท/'+c.U+' ที่ '+c.N
+      :'📊 เช่า'+c.T+' '+c.S+' '+c.P+' เฉลี่ย '+c.PPU+' บาท/'+c.U+'/เดือน ที่ '+c.N}},
+    {ok:'PAY S',f:function(c){return '🧮 พื้นที่ '+c.S+' ในยอดผ่อน '+c.PAY+' บาท/เดือน คุ้มไหม? ดูตัวเลขที่ '+c.N}},
+    {ok:'S',f:function(c){return '✅ '+c.P+' ได้พื้นที่ '+c.S+' ลองเทียบความคุ้มค่าที่ '+c.N}},
+    {ok:'PAY',f:function(c){return '🏦 ยอดผ่อนประมาณ '+c.PAY+' บาท/เดือน สำหรับ'+c.T+' '+c.N}},
+    {f:function(c){return '💰 '+c.V+c.T+' '+c.N+' '+c.P}}],
+  [ // 4 friendly agent storytelling
+    {f:function(c){return '✨ วันนี้คัด'+c.T+'น่าสนใจมาฝาก! '+c.N+(c.S?' '+c.S:'')}},
+    {ok:'H1',f:function(c){return '💬 ใครกำลังมองหา'+c.T+'แบบนี้ ลองดู '+c.N+' นะ · '+c.H1}},
+    {f:function(c){return '🌿 คัดมาให้แล้ว! '+c.T+(c.isSale?'น่าอยู่':'น่าเช่า')+'ที่ '+c.N+(c.H1?' · '+c.H1:'')}},
+    {f:function(c){return '🙌 เจอ'+c.T+'ดีๆ ต้องรีบบอก! '+c.N+(c.S?' กว้าง '+c.S:'')}},
+    {f:function(c){return '🏡 แนะนำ'+c.T+(c.S?' '+c.S:'')+' ที่ '+c.N+(c.isSale?' ใครสนใจทักมาคุยกันได้':' ใครสนใจนัดดูของจริงได้')}}]
+];
+function headline(d){
+  var c=hctx(d),el=HEAD[hStyle].filter(function(e){return !e.ok||e.ok.split(' ').every(function(k){return c[k]})});
+  return {text:el[hIdx[hStyle]%el.length].f(c).replace(/\s+/g,' ').trim(),n:el.length};
+}
+var KEYCAP=['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
+// location hashtags come from the words of the project / area name
+function hashtags(d){
+  var verb=d.deal==='sale'?'ขาย':'ให้เช่า',T=d.ptype;
+  var skip=/^(?:ใกล้|ติด|ซอย|ซ|ถนน|ถ|เดิน|นาที|ชั้น|BTS|MRT|ARL|SRT|ทาง|พร้อม|ย่าน|แถว|โครงการ|คอนโด|หมู่บ้าน|ตร|ม|ว)$/i;
+  var toks=d.name.split(/[\s,|\/()·–—\-]+/).map(function(t){return t.replace(/[^0-9A-Za-zก-๙]/g,'')}).filter(function(t){return t.length>=2&&t.length<=24&&!/^\d+$/.test(t)&&!skip.test(t)});
+  var tags=['#'+verb+T];
+  if(toks.length){
+    var loc=toks[toks.length-1];tags.push('#'+T+loc,'#'+loc);
+    if(toks[0]!==loc&&toks[0].length>=3)tags.push('#'+toks[0]);
+  }else tags.push('#'+T);
+  tags.push('#อสังหาริมทรัพย์');
+  return tags.filter(function(t,i){return tags.indexOf(t)===i}).slice(0,6).join(' ');
+}
+function caption(d){
+  var isSale=d.deal==='sale',verb=isSale?'ขาย':'ให้เช่า',L=[];
+  var h=headline(d);lastHead=h.text;
+  L.push(h.text,'');
+  L.push('📍 '+verb+d.ptype+' | '+d.name);
+  if(d.size)L.push('📐 ขนาด '+d.size+' '+d.unit);
+  if(d.ptype!=='ที่ดิน'&&(d.bed||d.bath))L.push([d.bed?'🛏️ '+d.bed+' ห้องนอน':'',d.bath?'🛁 '+d.bath+' ห้องน้ำ':''].filter(Boolean).join(' · '));
+  L.push('💰 '+(isSale?'ราคา ':'ค่าเช่า ')+fmt(d.price)+' บาท'+(isSale?'':' / เดือน'));
+  var pay=isSale&&d.ptype!=='ที่ดิน'?monthlyPayment(d.price,3.5,30):NaN;
+  if(pay>0)L.push('🏦 ผ่อนประมาณ '+fmt(pay)+' บาท/เดือน*');
+  if(d.high.length){L.push('','✨ จุดเด่น');d.high.slice(0,9).forEach(function(x,i){L.push(KEYCAP[i]+' '+x)})}
+  var noun={'คอนโด':'ห้อง','บ้านเดี่ยว':'บ้าน','ทาวน์โฮม':'บ้าน','ที่ดิน':'ที่ดิน'}[d.ptype];
+  L.push('','📲 สนใจนัดดู'+noun+(isSale?'':'หรือจองเช่า')+' ทักมาได้เลย');
+  if(d.aName)L.push('👤 '+d.aName);
+  if(d.phone)L.push('📞 โทร '+d.phone);
+  if(d.line)L.push('💬 LINE: '+d.line);
+  if(pay>0)L.push('','*คำนวณที่ดอกเบี้ย 3.5% ต่อปี 30 ปี กู้เต็มราคา ผลอนุมัติขึ้นกับธนาคาร');
+  L.push('',hashtags(d));
+  return L.join('\n');
+}
+// the part of the caption below the headline: used to tell "details changed" from "headline style changed"
+function bodyOf(d){var c=caption(d);return c.slice(lastHead.length)}
+function script(d){
+  var isSale=d.deal==='sale',verb=isSale?'ขาย':'ให้เช่า';
+  var price=isSale?shortPrice(d.price):'เดือนละ '+fmt(d.price)+' บาท';
+  var top=d.high.slice(0,3),s=specs(d).map(function(x){return x[0]+' '+x[1]}).join(' ');
+  var shot={'คอนโด':'เดินเข้าห้อง กวาดกล้องจากประตูไปหน้าต่าง','บ้านเดี่ยว':'เริ่มหน้าบ้าน แล้วเดินผ่านประตูเข้าโถง','ทาวน์โฮม':'เริ่มหน้าบ้าน แล้วเดินผ่านประตูเข้าโถง','ที่ดิน':'ยืนหน้าแปลง กวาดกล้องจากถนนเข้าหาที่ดิน'}[d.ptype];
+  var contact=d.line?'แอด LINE '+d.line:d.phone?'โทร '+d.phone:'ทักแชทมาได้เลย';
+  return [
+    {t:'0–5 วินาที · เปิดหยุดนิ้ว',cam:shot,say:'หยุดก่อน! ใครกำลังหา'+d.ptype+(isSale?'':'เช่า')+' ดูอันนี้ '+price,text:verb+d.ptype+' '+price},
+    {t:'5–22 วินาที · พาชมจุดเด่น',cam:d.ptype==='ที่ดิน'?'ถ่ายหน้ากว้าง ถนนทางเข้า และสภาพรอบแปลง':'ตัดภาพทีละมุม ช็อตละ 3–4 วินาที ให้ตรงกับจุดเด่นที่พูด',
+      say:'ที่นี่คือ '+d.name+(s?' '+s:'')+(top.length?'\nจุดเด่นคือ '+top.join(' / '):'\nเดินดูของจริงไปพร้อมกันเลย'),text:top.length?top.map(function(h){return '✔ '+h}).join('\n'):d.name},
+    {t:'22–30 วินาที · ปิดการขาย',cam:'นายหน้าพูดกับกล้อง ปิดด้วยภาพมุมที่ดีที่สุด',say:'สนใจอยากเข้าชม '+contact+' นัดวันกันได้เลย',text:[d.aName,d.phone,d.line?'LINE: '+d.line:''].filter(Boolean).join('\n')||'ทักแชทเพื่อนัดชม'}
+  ];
+}
+function renderScript(){
+  var box=$('script');box.textContent='';
+  script(data).forEach(function(b){
+    var d=document.createElement('div');d.className='beat';
+    var head=document.createElement('header'),h=document.createElement('b'),t=document.createElement('time'),part=b.t.split(' · ');
+    h.textContent=part[1];t.textContent=part[0];head.append(h,t);d.appendChild(head);
+    var dl=document.createElement('dl');
+    [['ภาพ',b.cam],['เสียงพูด',b.say],['ข้อความบนจอ',b.text]].forEach(function(r){
+      var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];dl.append(dt,dd);
+    });
+    d.appendChild(dl);box.appendChild(d);
+  });
+}
+
+/* ---------- colour themes (page and brochure share them) ---------- */
+// fill = pastel for buttons and bars (dark text sits on it); ink = deeper tone for text on white; g1/g2 = business-card band; hero1/hero2 = photo-less hero
+var THEMES={
+  lavender:{name:'Lavender Mist',desk:'#faf8ff',line:'#e4ddf8',line2:'#c9bfea',fill:'#8b7ec8',ink:'#44388a',tint:'#f1edfc',sub:'#4a4663',ph:'#6e6a88',g1:'#f4f0fe',g2:'#d8cef4',hero1:'#5a4e9b',hero2:'#2b2552'},
+  sky:{name:'Serene Sky',desk:'#f4f9ff',line:'#d6e8fa',line2:'#b5d3f0',fill:'#5b9bd5',ink:'#1f5589',tint:'#eaf3fd',sub:'#3f4a5e',ph:'#66728a',g1:'#edf6ff',g2:'#c6dff6',hero1:'#3d6fa3',hero2:'#1a3556'}
+};
+var THEME_KEY='proagent.theme.v1',themeId='lavender',T=THEMES.lavender;
+function applyTheme(){
+  T=THEMES[themeId];var st=document.documentElement.style;
+  st.setProperty('--desk',T.desk);st.setProperty('--line',T.line);st.setProperty('--line2',T.line2);st.setProperty('--accent',T.fill);
+  st.setProperty('--aink',T.ink);var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',T.desk);st.setProperty('--tint',T.tint);st.setProperty('--sub',T.sub);st.setProperty('--ph',T.ph);
+}
+function themeChanged(){
+  applyTheme();
+  try{localStorage.setItem(THEME_KEY,JSON.stringify({id:themeId}))}catch(e){}
+  if(data)renderCard();
+}
+try{
+  var st0=JSON.parse(localStorage.getItem(THEME_KEY));
+  if(st0&&THEMES[st0.id])themeId=st0.id; // older green/navy/custom choices fall back to Lavender Mist
+}catch(e){}
+Object.keys(THEMES).forEach(function(id){
+  var l=document.createElement('label'),i=document.createElement('input'),sp=document.createElement('span'),dot=document.createElement('i');
+  i.type='radio';i.name='theme';i.value=id;i.checked=id===themeId;
+  dot.style.background=THEMES[id].fill;
+  sp.append(dot,THEMES[id].name);
+  l.append(i,sp);$('themes').appendChild(l);
+  i.onchange=function(){themeId=id;themeChanged()};
+});
+applyTheme();
+
+/* ---------- photos and logo (stay in this browser) ---------- */
+var LOGO_KEY='proagent.logo.v1',photos=[],logo=null,photoOwner=null;
+function readImage(src,max){
+  return new Promise(function(resolve,reject){
+    var url=typeof src==='string'?src:URL.createObjectURL(src),im=new Image();
+    function done(){if(typeof src!=='string')URL.revokeObjectURL(url)}
+    im.onload=function(){
+      if(!im.naturalWidth){done();reject();return}
+      var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);done();resolve(c);
+    };
+    im.onerror=function(){done();reject()};
+    im.src=url;
+  });
+}
+function renderThumbs(){
+  document.querySelectorAll('[data-slots]').forEach(function(box){
+    box.textContent='';
+    [0,1,2].forEach(function(i){
+      var src=photos[i],el;
+      if(!src){
+        el=document.createElement('button');el.type='button';el.className='slot';
+        var plus=document.createElement('b');plus.textContent='+';
+        el.append(plus,i===0?'เพิ่มรูปหลัก':'เพิ่มรูปที่ '+(i+1));
+        el.onclick=function(){$('photos').click()};
+      }else{
+        el=document.createElement('div');el.className='slot';
+        var t=document.createElement('canvas');t.width=640;t.height=480;cover(t.getContext('2d'),src,0,0,640,480);
+        t.setAttribute('role','img');t.setAttribute('aria-label','รูปทรัพย์ที่ '+(i+1));
+        var acts=document.createElement('div');acts.className='acts';
+        var main=document.createElement(i===0?'span':'button');main.textContent=i===0?'รูปหลัก':'ตั้งเป็นหลัก';
+        if(i){main.type='button';main.onclick=function(){photos.splice(i,1);photos.unshift(src);photosChanged()}}
+        var del=document.createElement('button');del.type='button';del.textContent='ลบ';
+        del.setAttribute('aria-label','ลบรูปที่ '+(i+1));
+        del.onclick=function(){photos.splice(i,1);photosChanged()};
+        acts.append(main,del);el.append(t,acts);
+      }
+      box.appendChild(el);
+    });
+  });
+}
+function photosChanged(){
+  photoOwner=last&&last.name===$('name').value.trim()?last.name:null;
+  $('photo-warn').hidden=true;
+  renderThumbs();if(data)renderCard();
+  queueSave();
+}
+$('photos').onchange=function(){
+  var files=Array.from(this.files),room=3-photos.length;this.value='';
+  if(!files.length)return;
+  if(room<=0){$('photo-msg').textContent='ใส่ได้สูงสุด 3 รูป';return}
+  $('photo-msg').textContent='กำลังเตรียมรูป…';
+  Promise.all(files.slice(0,room).map(function(f){return readImage(f,1600).catch(function(){return null})})).then(function(list){
+    var ok=list.filter(Boolean),msg=[];
+    if(ok.length<list.length)msg.push('เปิดบางไฟล์ไม่ได้ ลองใช้ JPG หรือ PNG');
+    if(files.length>room)msg.push('ใส่ได้สูงสุด 3 รูป รูปที่เกินไม่ได้เพิ่ม');
+    photos=photos.concat(ok).slice(0,3);
+    $('photo-msg').textContent=msg.join(' · ')||'ใส่ได้ 1–3 รูป รูปจะถูกครอบตรงกลางให้พอดีกรอบ';
+    photosChanged();
+  });
+};
+function renderLogo(){
+  var v=$('logo-view');v.textContent='';
+  if(logo){logo.setAttribute('role','img');logo.setAttribute('aria-label','โลโก้บริษัท');v.appendChild(logo)}
+  $('logo-del').hidden=!logo;
+}
+function saveLogo(){
+  try{
+    if($('remember').checked&&logo)localStorage.setItem(LOGO_KEY,logo.toDataURL('image/png'));
+    else localStorage.removeItem(LOGO_KEY);
+  }catch(e){$('logo-msg').textContent='จำโลโก้ไว้ไม่ได้ในเบราว์เซอร์นี้ ครั้งหน้าต้องเลือกใหม่'}
+}
+$('logo').onchange=function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  readImage(f,500).then(function(c){logo=c;$('logo-msg').textContent='ใส่โลโก้แล้ว';renderLogo();saveLogo();if(data)renderCard()},
+    function(){$('logo-msg').textContent='เปิดไฟล์โลโก้ไม่ได้ ลองใช้ PNG หรือ JPG'});
+};
+$('logo-del').onclick=function(){logo=null;$('logo-msg').textContent='ลบโลโก้แล้ว';renderLogo();saveLogo();if(data)renderCard()};
+var AV_KEY='proagent.avatar.v1',avatar=null;
+// square crop, leaning toward the top of the picture so heads in portrait photos are not cut off
+function squareOf(c,size){
+  var q=document.createElement('canvas'),m=Math.min(c.width,c.height);q.width=q.height=size;
+  q.getContext('2d').drawImage(c,(c.width-m)/2,(c.height-m)*0.25,m,m,0,0,size,size);return q;
+}
+function renderAvatar(){
+  var v=$('avatar-view');v.textContent='';
+  if(avatar){avatar.setAttribute('role','img');avatar.setAttribute('aria-label','รูปโปรไฟล์นายหน้า');v.appendChild(avatar)}
+  $('avatar-del').hidden=!avatar;
+}
+function saveAvatar(){
+  try{
+    if($('remember').checked&&avatar)localStorage.setItem(AV_KEY,avatar.toDataURL('image/jpeg',0.88));
+    else localStorage.removeItem(AV_KEY);
+  }catch(e){$('avatar-msg').textContent='จำรูปโปรไฟล์ไว้ไม่ได้ในเบราว์เซอร์นี้ ครั้งหน้าต้องเลือกใหม่'}
+}
+$('avatar').onchange=function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  readImage(f,800).then(function(c){avatar=squareOf(c,320);$('avatar-msg').textContent='ใส่รูปโปรไฟล์แล้ว';renderAvatar();saveAvatar();if(data)renderCard()},
+    function(){$('avatar-msg').textContent='เปิดรูปไม่ได้ ลองใช้ JPG หรือ PNG'});
+};
+$('avatar-del').onclick=function(){avatar=null;$('avatar-msg').textContent='เอารูปโปรไฟล์ออกแล้ว';renderAvatar();saveAvatar();if(data)renderCard()};
+function cover(c,img,x,y,w,h){
+  var k=Math.max(w/img.width,h/img.height),sw=w/k,sh=h/k;
+  c.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);
+}
+
+/* ---------- fact sheet (drawn on canvas so preview = saved image) ---------- */
+var SANS="Inter,'IBM Plex Sans Thai','Noto Sans Thai',sans-serif",workCanvas=null;
+function pieces(text){
+  if(window.Intl&&Intl.Segmenter)return Array.from(new Intl.Segmenter('th',{granularity:'word'}).segment(text),function(x){return x.segment});
+  return text.match(/\s+|[^\s]+/g)||[];
+}
+function wrap(c,text,max){
+  var lines=[],cur='';
+  pieces(text).forEach(function(w){
+    if(c.measureText(cur+w).width<=max){cur+=w;return}
+    if(cur.trim())lines.push(cur.trim());
+    cur='';
+    if(c.measureText(w).width<=max){cur=w;return}
+    (w.match(/.[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]*/g)||[]).forEach(function(ch){
+      if(c.measureText(cur+ch).width>max){lines.push(cur);cur=ch}else cur+=ch;
+    });
+  });
+  if(cur.trim())lines.push(cur.trim());
+  return lines;
+}
+// LINE add-friend link: @id = official account, anything else = personal ID
+function lineUrl(id){
+  id=String(id||'').trim().replace(/\s+/g,'');if(!id)return '';
+  if(/^https?:\/\//i.test(id))return /^https:\/\/(line\.me|lin\.ee)\//i.test(id)?id:'';
+  if(id.charAt(0)==='@')return 'https://line.me/R/ti/p/%40'+encodeURIComponent(id.slice(1));
+  return 'https://line.me/ti/p/~'+encodeURIComponent(id.replace(/^~/,''));
+}
+function makeQR(url){
+  if(!url||typeof window.qrcode!=='function')return null;
+  try{var q=window.qrcode(0,'M');q.addData(url);q.make();return q}catch(e){return null}
+}
+function drawCard(){
+  var d=data,f=finance(),W=1080,P=72,IN=W-P*2,H5=5200;
+  var INK='#1e1b2e',SUB=T.sub,LINE=T.line,GHOST='#9a96b3';
+  var cv=workCanvas||(workCanvas=document.createElement('canvas'));cv.width=W;cv.height=H5;
+  var marks={photos:0};
+  var c=cv.getContext('2d');c.textBaseline='alphabetic';
+  function font(w,s){c.font=w+' '+s+'px '+SANS}
+  function text(t,x,y,color,align){c.fillStyle=color;c.textAlign=align||'left';c.fillText(t,x,y)}
+  function fit(t,w,s,max){font(w,s);while(c.measureText(t).width>max&&s>16){s-=2;font(w,s)}return s}
+  function para(t,x,y,max,lh,color){wrap(c,t,max).forEach(function(l){text(l,x,y,color);y+=lh});return y}
+  // canvas has no tabular-nums, so give every digit the same cell
+  function digit(){var m=0;for(var i=0;i<10;i++)m=Math.max(m,c.measureText(String(i)).width);return m}
+  function tabW(t){var d=digit();return Array.from(t).reduce(function(w,ch){return w+(/\d/.test(ch)?d:c.measureText(ch).width)},0)}
+  function tab(t,x,y,color,align){
+    var d=digit();if(align==='right')x-=tabW(t);
+    c.fillStyle=color;c.textAlign='left';
+    Array.from(t).forEach(function(ch){var w=c.measureText(ch).width,a=/\d/.test(ch)?d:w;c.fillText(ch,x+(a-w)/2,y);x+=a});
+  }
+  function fitNum(t,w,s,max){font(w,s);while(tabW(t)>max&&s>16){s-=2;font(w,s)}return s}
+  function rule(y,color,h,x,w){c.fillStyle=color||LINE;c.fillRect(x===undefined?P:x,y,w===undefined?IN:w,h||2)}
+  function rrect(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+  function heading(t,x,y){c.fillStyle=T.fill;rrect(x,y-30,10,40,5);c.fill();font(600,32);text(t,x+28,y,INK)}
+  c.fillStyle='#ffffff';c.fillRect(0,0,W,H5);
+
+  // masthead
+  c.fillStyle=T.fill;c.fillRect(0,0,W,14);
+  font(600,28);text('VIP FACT SHEET',P,90,T.ink);
+  font(400,28);text((d.deal==='sale'?'เสนอขาย':'เสนอให้เช่า')+' · '+d.ptype,P,132,SUB);
+  if(logo){var lk=Math.min(280/logo.width,90/logo.height);c.drawImage(logo,W-P-logo.width*lk,92-logo.height*lk/2,logo.width*lk,logo.height*lk)}
+  var y=164;
+
+  // hero: first photo edge to edge, dark soft strip at the bottom carrying the name and the price tag
+  var HY=y,HH=photos.length?700:500;
+  if(photos.length)cover(c,photos[0],0,HY,W,HH);
+  else{
+    var pg=c.createLinearGradient(0,HY,W,HY+HH);pg.addColorStop(0,T.hero1);pg.addColorStop(1,T.hero2);
+    c.fillStyle=pg;c.fillRect(0,HY,W,HH);
+    if(!d.ready){font(400,30);text('ภาพถ่ายทรัพย์ 1–3 รูป',W/2,HY+HH*0.3,'rgba(255,255,255,.78)','center')}
+  }
+  var nm=d.name||'ชื่อโครงการและทำเล',ns=52,nl;
+  for(;;){font(600,ns);nl=wrap(c,nm,IN);if(nl.length<=2||ns<=36)break;ns-=4}
+  if(nl.length>2){
+    nl=nl.slice(0,2);var tail=nl[1]+'…';
+    while(tail.length>2&&c.measureText(tail).width>IN){nl[1]=nl[1].slice(0,-1);tail=nl[1]+'…'}
+    nl[1]=tail;
+  }
+  var nlh=Math.round(ns*1.4),has=d.price>0,num=has?fmt(d.price):'0,000,000',unit=d.deal==='sale'?'บาท':'บาท / เดือน';
+  font(500,30);var uw=c.measureText(unit).width;
+  var nsz=fitNum(num,600,72,IN-84-uw-18),nw=tabW(num);
+  var tagW=42+nw+18+uw+42,tagH=116,tagY=HY+HH-48-tagH;
+  var lastBase=tagY-36,firstBase=lastBase-(nl.length-1)*nlh,stripTop=Math.max(HY,firstBase-ns-130);
+  var sg=c.createLinearGradient(0,stripTop,0,HY+HH);
+  sg.addColorStop(0,'rgba(18,14,38,0)');sg.addColorStop(.4,'rgba(18,14,38,.42)');sg.addColorStop(.75,'rgba(18,14,38,.7)');sg.addColorStop(1,'rgba(18,14,38,.86)');
+  c.fillStyle=sg;c.fillRect(0,stripTop,W,HY+HH-stripTop);
+  c.save();c.shadowColor='rgba(10,8,25,.55)';c.shadowBlur=16;c.shadowOffsetY=2;
+  font(600,ns);nl.forEach(function(l,i){text(l,P,firstBase+i*nlh,d.name?'#ffffff':'rgba(255,255,255,.62)')});
+  c.restore();
+  c.save();c.shadowColor='rgba(10,8,25,.3)';c.shadowBlur=22;c.shadowOffsetY=6;
+  c.fillStyle=T.fill;rrect(P,tagY,tagW,tagH,24);c.fill();c.restore();
+  c.save();c.globalAlpha=has?1:.5;
+  var tb=tagY+tagH/2+nsz*0.34;
+  font(600,nsz);tab(num,P+42,tb,INK);
+  font(500,30);text(unit,P+42+nw+18,tb,INK);
+  c.restore();
+  marks.title=HY;marks.price=HY+HH-320;
+  y=HY+HH;
+
+  // collage: the other photos side by side (or one wide strip)
+  if(photos.length===2){y+=8;cover(c,photos[1],0,y,W,340);y+=340}
+  else if(photos.length>=3){y+=8;var hw=(W-8)/2;cover(c,photos[1],0,y,hw,340);cover(c,photos[2],hw+8,y,hw,340);y+=340}
+
+  // specs
+  y+=photos.length?56:48;
+  var s=specs(d);marks.specs=y;
+  if(s.length){
+    var cw=IN/s.length;
+    rule(y);
+    s.forEach(function(x,i){
+      var cx=P+cw*i+(i?32:0);
+      if(i)rule(y+26,LINE,96,P+cw*i,2);
+      font(400,25);text(x[0],cx,y+56,SUB);
+      fit(x[1],500,42,cw-44);text(x[1],cx,y+114,INK);
+    });
+    y+=146;rule(y);
+  }else rule(y);
+
+  // highlights
+  marks.high=y;
+  if(d.high.length){
+    y+=84;heading('จุดเด่น',P,y);y+=22;
+    d.high.slice(0,6).forEach(function(h){
+      y+=56;c.fillStyle=T.fill;c.beginPath();c.arc(P+10,y-12,8,0,Math.PI*2);c.fill();
+      font(400,30);y=para(h,P+44,y,IN-44,54,INK)-54;
+    });
+    y+=10;
+  }
+
+  // financial summary, in a soft tinted panel
+  var rows=[];
+  if(!has){
+    rows=(d.deal==='sale'?['ค่างวดต่อเดือน (ประมาณ)','รายได้ขั้นต่ำต่อเดือน']:['ค่าเช่ารวมต่อปี','รายได้ผู้เช่าที่แนะนำต่อเดือน']).map(function(l){return [l,'—','บาท']});
+  }else if(d.deal==='sale'){
+    if(f.pay>0)rows.push(['ค่างวดต่อเดือน (ประมาณ)',fmt(f.pay),'บาท'],['รายได้ขั้นต่ำต่อเดือน',fmt(f.income),'บาท']);
+  }else{
+    rows.push(['ค่าเช่ารวมต่อปี',fmt(d.price*12),'บาท'],['รายได้ผู้เช่าที่แนะนำต่อเดือน',fmt(d.price/0.4),'บาท']);
+  }
+  var showY=$('card-yield').checked&&f.yield>0;
+  if(showY)rows.push(['Gross Rental Yield'+(f.estimated?' (สมมติ)':''),f.yield.toFixed(2),'% ต่อปี']);
+  marks.nums=y;
+  if(rows.length){
+    y+=64;var pTop=y,pH=72+26+rows.length*86+26,X0=P+40,X1=W-P-40;
+    marks.nums=pTop;
+    c.fillStyle=T.tint;rrect(P,pTop,IN,pH,22);c.fill();c.strokeStyle=T.line;c.lineWidth=2;c.stroke();
+    heading(d.deal==='sale'?'สรุปตัวเลขสินเชื่อ':'สรุปค่าเช่า',X0,pTop+74);
+    y=pTop+74+26;
+    rows.forEach(function(r){
+      y+=86;
+      font(400,29);text(r[0],X0,y-26,SUB);
+      var left=c.measureText(r[0]).width;
+      font(400,26);text(r[2],X1,y-26,SUB,'right');
+      fitNum(r[1],500,46,X1-X0-left-150);tab(r[1],X1-104,y-26,has?(/Yield/.test(r[0])?T.ink:INK):GHOST,'right');
+      rule(y,T.line2,2,X0,X1-X0);
+    });
+    y=pTop+pH;
+  }
+
+  // notes
+  var notes=[];
+  if(d.deal==='sale'&&f.pay>0)notes.push('ค่างวดคิดจาก'+assumption(f),'รายได้ขั้นต่ำคิดที่ภาระผ่อนไม่เกิน 40% ของรายได้ และไม่มีหนี้อื่น');
+  if(showY)notes.push(f.estimated?'Yield ใช้ค่าเช่าสมมติ 0.5% ของราคาขาย ไม่ใช่ค่าเช่าตลาดที่สำรวจจริง':'Yield คิดจากค่าเช่า '+fmt(f.rent)+' บาท/เดือน ก่อนหักค่าใช้จ่าย');
+  notes.push('ข้อมูลเพื่อประกอบการพิจารณา ราคาและเงื่อนไขอาจเปลี่ยนแปลงได้');
+  y+=50;font(400,22);notes.forEach(function(n){y=para(n,P,y,IN,38,SUB)});
+
+  // business-card band: avatar, contact, LINE QR on a pastel gradient
+  y+=40;marks.foot=y;
+  var bandTop=y,AV=168,qr=makeQR(lineUrl(d.line)),cell=0,tile=0;
+  if(qr){var n=qr.getModuleCount();cell=Math.max(4,Math.floor(236/(n+8)));tile=cell*(n+8)}
+  var tx=P+AV+46,tw=(qr?W-P-tile-40:W-P)-tx;
+  font(600,30);var co=d.company?wrap(c,d.company,tw).slice(0,2):[];
+  var contacts=[d.phone?'โทร '+d.phone:'',d.line?'LINE: '+d.line:''].filter(Boolean);
+  var textH=34+58+co.length*42+contacts.length*46;
+  var inner=Math.max(AV+14,textH,qr?tile+56:0),bandH=inner+2*60;
+  var bg=c.createLinearGradient(0,bandTop,W,bandTop+bandH);bg.addColorStop(0,T.g1);bg.addColorStop(1,T.g2);
+  c.fillStyle=bg;c.fillRect(0,bandTop,W,bandH);
+  var top0=bandTop+60,cx=P+AV/2,cy=top0+inner/2;
+  c.fillStyle='#ffffff';c.beginPath();c.arc(cx,cy,AV/2+7,0,Math.PI*2);c.fill();
+  c.save();c.beginPath();c.arc(cx,cy,AV/2,0,Math.PI*2);c.clip();
+  if(avatar)c.drawImage(avatar,cx-AV/2,cy-AV/2,AV,AV);
+  else{
+    c.fillStyle=T.tint;c.fillRect(cx-AV/2,cy-AV/2,AV,AV);
+    c.fillStyle=T.fill;c.beginPath();c.arc(cx,cy-AV*0.12,AV*0.19,0,Math.PI*2);c.fill();
+    c.beginPath();c.ellipse(cx,cy+AV*0.5,AV*0.36,AV*0.3,0,0,Math.PI*2);c.fill();
+  }
+  c.restore();
+  var ty=top0+(inner-textH)/2;
+  font(400,24);text('ติดต่อนัดชมทรัพย์',tx,ty+24,SUB);
+  var an=d.aName||'นายหน้าผู้ดูแลทรัพย์';fit(an,600,40,tw);text(an,tx,ty+78,T.ink);
+  ty+=78;
+  if(co.length){font(500,28);co.forEach(function(l){ty+=42;text(l,tx,ty,INK)})}
+  contacts.forEach(function(t,i){ty+=i===0?50:44;fit(t,500,i===0?32:28,tw);text(t,tx,ty,INK)});
+  if(qr){
+    var qx=W-P-tile,qy=top0+(inner-(tile+56))/2;
+    c.fillStyle='#ffffff';rrect(qx,qy,tile,tile,16);c.fill();
+    c.fillStyle=INK;var n2=qr.getModuleCount();
+    for(var r=0;r<n2;r++)for(var k=0;k<n2;k++)if(qr.isDark(r,k))c.fillRect(qx+(k+4)*cell,qy+(r+4)*cell,cell,cell);
+    font(500,22);text('สแกนเพิ่มเพื่อน LINE',qx+tile/2,qy+tile+38,INK,'center');
+  }
+  y=bandTop+bandH;
+  c.fillStyle=T.fill;c.fillRect(0,y,W,14);y+=14;
+
+  var out=document.createElement('canvas');out.width=W;out.height=y;
+  out.getContext('2d').drawImage(cv,0,0);
+  out.marks=marks;
+  return out;
+}
+var cardCanvas=null,fontsReady=null,paintTimer=0,paintSeq=0;
+function loadFonts(){
+  if(fontsReady)return fontsReady;
+  if(!document.fonts)return fontsReady=Promise.resolve();
+  var all=[];
+  [400,500,600].forEach(function(w){all.push(document.fonts.load(w+' 30px "IBM Plex Sans Thai"','กขค'),document.fonts.load(w+' 30px Inter','A123'))});
+  return fontsReady=Promise.race([Promise.all(all),new Promise(function(r){setTimeout(r,2500)})]).catch(function(){});
+}
+function renderCard(){clearTimeout(paintTimer);paintTimer=setTimeout(paint,140)}
+function paint(){
+  var seq=++paintSeq;
+  loadFonts().then(function(){
+    if(seq!==paintSeq)return;
+    cardCanvas=drawCard();
+    var shot=cardCanvas;
+    shot.toBlob(function(blob){
+      var rd=new FileReader();
+      rd.onload=function(){
+        if(seq!==paintSeq)return;
+        $('card-img').src=rd.result;
+        $('card-img').alt=data.ready?'โบรชัวร์ '+data.name+' '+fmt(data.price)+' บาท':'ตัวอย่างโครงโบรชัวร์';
+      };
+      rd.readAsDataURL(blob);
+    },'image/jpeg',0.92);
+  });
+}
+
+/* ---------- actions ---------- */
+function flash(btn,msg){
+  if(!btn.dataset.label)btn.dataset.label=btn.textContent;
+  btn.textContent=msg;clearTimeout(btn._t);
+  btn._t=setTimeout(function(){btn.textContent=btn.dataset.label},2200);
+}
+function copy(text,btn,done){
+  done=done||'คัดลอกแล้ว';
+  function fallback(){
+    var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';
+    document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    t.remove();flash(btn,ok?done:'คัดลอกไม่ได้ กรุณาเลือกข้อความเอง');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){flash(btn,done)},fallback);
+  else fallback();
+}
+$('copy-caption').onclick=function(){keep();copy($('caption').value,this,'คัดลอกแคปชั่นแล้ว')};
+function scriptText(){
+  return script(data).map(function(b){return '【'+b.t+'】\nภาพ: '+b.cam+'\nเสียงพูด: '+b.say+'\nข้อความบนจอ: '+b.text}).join('\n\n');
+}
+$('copy-script').onclick=function(){keep();copy(scriptText(),this,'คัดลอกสคริปต์แล้ว')};
+function showHook(){document.querySelectorAll('.hook').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===hStyle)})}
+// swap only the headline when the caption was edited by hand; never overwrite the rest of the person's edits
+function rebuildCaption(){
+  data=read();if(!data.ready)return;
+  var before=shownHead,cap=caption(data),head=lastHead,cur=$('caption').value;
+  if(!edited){$('caption').value=cap;basis=cap.slice(head.length);shownHead=head}
+  else if(before&&cur.indexOf(before)===0){$('caption').value=head+cur.slice(before.length);shownHead=head}
+  else{$('edit-note').hidden=false;toast('แคปชั่นถูกแก้ไว้เอง จึงยังไม่เปลี่ยนพาดหัว กด "เขียนใหม่จากข้อมูลล่าสุด" เพื่อใช้สไตล์นี้');return}
+  grow();
+}
+document.querySelectorAll('.hook').forEach(function(b){
+  b.onclick=function(){
+    hStyle=+b.dataset.i;try{localStorage.setItem(HOOK_KEY,String(hStyle))}catch(e){}
+    showHook();rebuildCaption();
+  };
+});
+$('hook-shuffle').onclick=function(){
+  data=read();if(!data.ready)return;
+  var n=headline(data).n;
+  if(n<2){toast('สไตล์นี้มีประโยคเดียวสำหรับข้อมูลชุดนี้ ลองใส่ขนาดหรือจุดเด่นเพิ่มเพื่อให้สุ่มได้');return}
+  hIdx[hStyle]=(hIdx[hStyle]+1+Math.floor(Math.random()*(n-1)))%n;
+  rebuildCaption();flash(this,'🔄 ได้คำใหม่แล้ว');
+};
+showHook();
+function subPost(which){
+  var cap=which==='caption';
+  $('sp-caption').hidden=!cap;$('sp-script').hidden=cap;
+  $('sub-caption').setAttribute('aria-pressed',cap);$('sub-script').setAttribute('aria-pressed',!cap);
+  if(cap)grow();
+}
+$('sub-caption').onclick=function(){subPost('caption')};
+$('sub-script').onclick=function(){subPost('script')};
+
+/* ---------- quick share ---------- */
+function summary(d){
+  var isSale=d.deal==='sale';
+  var L=[(isSale?'ขาย':'ให้เช่า')+d.ptype+' | '+d.name,(isSale?'ราคา ':'ค่าเช่า ')+fmt(d.price)+' บาท'+(isSale?'':' / เดือน')];
+  var sp=specs(d).map(function(x){return x[0]+' '+x[1]}).join(' · ');
+  if(sp)L.push(sp);
+  if(d.high.length)L.push('จุดเด่น: '+d.high.slice(0,3).join(', '));
+  var who=[d.aName,d.phone?'โทร '+d.phone:'',d.line?'LINE: '+d.line:''].filter(Boolean).join(' · ');
+  if(who)L.push('','ติดต่อ '+who);
+  return L.join('\n');
+}
+// copy synchronously inside the click, before the new tab takes focus away
+function copyNow(text){
+  var back=document.activeElement,t=document.createElement('textarea'),ok=false;
+  t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(t);t.focus({preventScroll:true});t.select();t.setSelectionRange(0,text.length);
+  try{ok=document.execCommand('copy')}catch(e){}
+  t.remove();if(back&&back.focus)back.focus({preventScroll:true});
+  if(ok)return Promise.resolve(true);
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text).then(function(){return true},function(){return false});
+  return Promise.resolve(false);
+}
+var toastTimer=0;
+function toast(msg){
+  var el=$('toast');el.textContent=msg;el.classList.add('on');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('on')},4000);
+}
+function quickShare(id,text,done){
+  $(id).addEventListener('click',function(){
+    data=read();keep();
+    var old=id==='share-fb'&&!$('edit-note').hidden;
+    copyNow(text()).then(function(ok){
+      toast(!ok?'คัดลอกไม่สำเร็จ กลับมาเลือกข้อความแล้วคัดลอกเอง':done+(old?' (รายละเอียดทรัพย์เปลี่ยนแล้ว ตรวจข้อความก่อนโพสต์)':''));
+    });
+  });
+}
+quickShare('share-fb',function(){return $('caption').value},'คัดลอกแคปชั่นแล้ว กำลังเปิด Facebook...');
+quickShare('share-tt',scriptText,'คัดลอกสคริปต์แล้ว กำลังเปิด TikTok...');
+quickShare('share-line',function(){return summary(data)},'คัดลอกข้อความสรุปแล้ว กำลังเปิด LINE...');
+
+// Inside a Claude artifact the page saves through the downloads capability; as a plain file it uses a link.
+var inArtifact=!!(window.claude&&window.claude.use),saver=null;
+if(inArtifact){
+  $('save-card').hidden=$('send-card').hidden=true;
+  window.claude.use('downloads').then(function(d){if(d){saver=d;$('save-card').hidden=$('send-card').hidden=false}});
+}
+function saveBrochure(){
+  cardCanvas=drawCard();
+  var type='image/jpeg',file='fact-sheet.jpg';
+  return new Promise(function(resolve,reject){
+    cardCanvas.toBlob(function(blob){
+      if(!blob){reject();return}
+      if(saver){saver.save({filename:file,data:blob}).then(resolve,reject);return}
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);resolve();
+    },type,0.92);
+  });
+}
+$('save-card').onclick=function(){
+  var btn=this;data=read();if(!data.ready)return;
+  keep();
+  saveBrochure().then(function(){flash(btn,'บันทึกแล้ว')},function(){flash(btn,'ยังไม่ได้บันทึก ลองแตะค้างที่รูป')});
+};
+$('send-card').onclick=function(){
+  data=read();if(!data.ready)return;
+  keep();
+  var noPhone=data.phone?'':' (ยังไม่ได้ใส่เบอร์โทร)';
+  var copied=copyNow(summary(data));
+  var saved=saveBrochure().then(function(){return true},function(){return false});
+  Promise.all([copied,saved]).then(function(r){
+    toast(r[0]&&r[1]?'บันทึกภาพและคัดลอกข้อมูลแล้ว ไปวางในแชทลูกค้าได้เลย'+noPhone
+      :r[0]?'คัดลอกข้อมูลแล้ว แต่ยังไม่ได้บันทึกภาพ ลองแตะค้างที่รูป'+noPhone
+      :r[1]?'บันทึกภาพแล้ว แต่คัดลอกข้อมูลไม่สำเร็จ':'ยังบันทึกและคัดลอกไม่ได้ ลองอีกครั้ง');
+  });
+};
+
+/* ---------- tabs ---------- */
+var tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+function selectTab(tab){
+  tabs.forEach(function(t,i){
+    var on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;
+    if(on)tab.parentNode.style.setProperty('--i',i);
+  });
+  if(tab.id==='t-post')grow();
+}
+tabs.forEach(function(t,i){
+  t.onclick=function(){selectTab(t)};
+  t.onkeydown=function(e){
+    var step=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+    if(step){var n=tabs[(i+step+tabs.length)%tabs.length];n.focus();n.click()}
+  };
+});
+selectTab(tabs[0]);
+
+/* ---------- form: everything follows what is typed ---------- */
+var edited=false,basis='',last=null;
+function radio(n){return document.querySelector('input[name="'+n+'"]:checked').value}
+function val(id){return $(id).value.trim()}
+// placeholders read like real Bangkok listings: [name, sale, rent, size, bed, bath, highlights]
+var EXAMPLE={
+  'คอนโด':['เช่น คอนโดใกล้ BTS อ่อนนุช สุขุมวิท 77','3,590,000','15,000','34.5','1','1','เดินถึง BTS อ่อนนุช 5 นาที\nห้องมุม ชั้น 18 ทิศเหนือ ไม่ร้อน\nเฟอร์นิเจอร์และเครื่องใช้ไฟฟ้าครบ'],
+  'บ้านเดี่ยว':['เช่น บ้านเดี่ยว 2 ชั้น ราชพฤกษ์–พระราม 5','8,900,000','35,000','52','4','3','หลังมุม ติดสวนส่วนกลาง\nต่อเติมครัวไทยเรียบร้อย\nขึ้นทางด่วนศรีรัชได้สะดวก'],
+  'ทาวน์โฮม':['เช่น ทาวน์โฮม 3 ชั้น ลาดพร้าว–โชคชัย 4','4,290,000','22,000','20','3','3','จอดรถได้ 2 คัน\nรีโนเวทใหม่ พร้อมเข้าอยู่\nใกล้ MRT สายสีเหลือง'],
+  'ที่ดิน':['เช่น ที่ดินเปล่า ซอยรามอินทรา 65','6,500,000','20,000','100','','','ถมแล้ว พร้อมปลูกสร้าง\nหน้ากว้าง 16 เมตร\nถนนหน้าที่ดินกว้าง 8 เมตร']
+};
+function syncForm(){
+  var type=radio('ptype'),isSale=radio('deal')==='sale',ex=EXAMPLE[type];
+  document.querySelectorAll('[data-seg]').forEach(function(s){
+    var all=Array.from(s.querySelectorAll('input'));
+    s.style.setProperty('--i',all.findIndex(function(x){return x.checked}));
+  });
+  $('rooms').hidden=type==='ที่ดิน';
+  $('l-price').textContent=isSale?'ราคาเสนอขาย (บาท)':'ค่าเช่าต่อเดือน (บาท)';
+  $('l-size').textContent=$('unit').value==='ตร.ม.'?'พื้นที่ใช้สอย':'ขนาดที่ดิน';
+  $('go').textContent=isSale?'จัดทำชุดเสนอขายลูกค้า':'จัดทำชุดเสนอเช่าลูกค้า';
+  $('name').placeholder=ex[0];$('price').placeholder='เช่น '+(isSale?ex[1]:ex[2]);$('size').placeholder='เช่น '+ex[3];
+  $('bed').placeholder=ex[4]&&'เช่น '+ex[4];$('bath').placeholder=ex[5]&&'เช่น '+ex[5];$('high').placeholder='เช่น '+ex[6];
+  var n=toNum(val('price'));
+  $('price-read').textContent=n>0?'= '+shortPrice(n)+(isSale?'':' ต่อเดือน'):'';
+}
+function grow(){if($('sp-caption').hidden)return;var t=$('caption');t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
+function commaOnBlur(id){
+  $(id).addEventListener('blur',function(){var n=toNum(this.value);if(n>0)this.value=n.toLocaleString('en-US',{maximumFractionDigits:2})});
+}
+['price','value','exp-rent'].forEach(commaOnBlur);
+function read(){
+  var d={deal:radio('deal'),ptype:radio('ptype'),name:val('name'),price:toNum(val('price')),size:val('size'),unit:$('unit').value,bed:val('bed'),bath:val('bath'),
+    high:val('high').split(/\n|,(?!\d{3})|，|•/).map(function(s){return s.trim()}).filter(Boolean),
+    company:val('a-company'),aName:val('a-name'),phone:val('a-phone'),line:val('a-line')};
+  d.ready=!!d.name&&d.price>0;
+  return d;
+}
+function update(){
+  data=read();
+  $('need-post').hidden=$('need-calc').hidden=data.ready;
+  $('post-body').hidden=$('calc-body').hidden=!data.ready;
+  $('save-card').disabled=$('send-card').disabled=!data.ready;
+  $('line-hint').textContent=!data.line?'ใส่ LINE ID แล้วโบรชัวร์จะมี QR ให้ลูกค้าสแกนเพิ่มเพื่อนเอง'
+    :typeof window.qrcode!=='function'?'สร้าง QR ไม่ได้ตอนนี้ (ต้องต่ออินเทอร์เน็ต) ลองโหลดหน้าใหม่'
+    :'QR อยู่มุมล่างขวาของโบรชัวร์ ลูกค้าจะเพิ่มเพื่อนได้เมื่อเปิดให้ค้นหาด้วย ID ในโปรไฟล์ LINE ของคุณ ลองสแกนด้วยมือถืออีกเครื่องก่อนส่ง';
+  $('card-msg').textContent=data.ready?'บนมือถือ แตะค้างที่รูปเพื่อบันทึก หรือแคปหน้าจอ แล้วส่งใน LINE':'ใส่ชื่อโครงการและราคาก่อน จึงจะบันทึกรูปได้';
+  if(data.name)mark('name',false);
+  if(data.price>0)mark('price',false);
+  if(data.ready){
+    var cap=caption(data);
+    var body=cap.slice(lastHead.length);
+    if(!edited){$('caption').value=cap;basis=body;shownHead=lastHead}
+    $('edit-note').hidden=!(edited&&body!==basis);
+    if(!$('p-post').hidden&&!$('sp-caption').hidden)grow();
+    renderScript();renderCalc();
+    $('share-line').href='https://line.me/R/share?text='+encodeURIComponent(summary(data));
+  }
+  renderCard();
+}
+function mark(k,bad){$('e-'+k).hidden=!bad;$(k).setAttribute('aria-invalid',bad)}
+// remember which property the typed extras (rent, value, photos) belong to
+function keep(){
+  last={name:val('name'),deal:radio('deal'),ptype:radio('ptype')};
+  if(photoOwner===null&&photos.length)photoOwner=last.name;
+}
+function checkProperty(){
+  if(!last||!val('name'))return;
+  if(last.name!==val('name')||last.deal!==radio('deal')||last.ptype!==radio('ptype')){
+    $('exp-rent').value='';$('value').value='';$('card-yield').checked=false;last=null;
+  }
+}
+function photoCheck(){$('photo-warn').hidden=!(photos.length&&photoOwner&&val('name')&&photoOwner!==val('name'))}
+function showSheet(){
+  if(window.matchMedia('(max-width:939px)').matches)$('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function commit(){
+  data=read();
+  mark('name',!data.name);mark('price',!(data.price>0));
+  if(!data.ready){$(data.name?'price':'name').focus();return}
+  checkProperty();
+  if(edited&&bodyOf(data)!==basis)edited=false;
+  keep();update();photoCheck();
+  selectTab(tabs[0]);$('p-card').scrollTop=0;showSheet();
+}
+$('form').addEventListener('submit',function(e){e.preventDefault();commit();queueSave()});
+$('peek').onclick=function(){selectTab(tabs[0]);showSheet()};
+$('form').addEventListener('input',function(e){
+  if(e.target.id==='remember'||e.target.hasAttribute('data-live'))return;
+  var mine=!/^a-/.test(e.target.id);
+  if(!mine)saveContact();
+  syncForm();update();
+  if(mine)queueSave();
+});
+$('form').addEventListener('change',function(e){
+  if(e.target.id==='remember'||e.target.hasAttribute('data-live'))return;
+  if(e.target.name==='ptype')$('unit').value=e.target.value==='คอนโด'?'ตร.ม.':'ตร.ว.';
+  if(e.target.id==='name'||e.target.type==='radio')checkProperty();
+  syncForm();update();
+  if(e.target.id==='name')photoCheck();
+  if(!/^a-/.test(e.target.id))queueSave();
+});
+// on wide screens the preview scrolls to the part being edited
+var WHERE={name:'title',price:'price',size:'specs',unit:'specs',bed:'specs',bath:'specs',high:'high','a-name':'foot','a-phone':'foot','a-line':'foot','a-company':'foot',logo:'foot',avatar:'foot'};
+function follow(){
+  var el=document.activeElement,key=el&&WHERE[el.id],pane=$('p-card'),img=$('card-img');
+  if(!key||pane.hidden||!cardCanvas||!window.matchMedia('(min-width:940px)').matches)return;
+  var top=img.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop+(cardCanvas.marks[key]||0)*img.clientWidth/1080;
+  pane.scrollTo({top:Math.max(0,top-pane.clientHeight*0.3),behavior:'smooth'});
+}
+$('form').addEventListener('focusin',follow);
+$('card-img').addEventListener('load',follow);
+$('caption').addEventListener('input',function(){edited=true;grow();queueSave()});
+$('rewrite').onclick=function(){edited=false;update();grow()};
+['value','rate','years','down','exp-rent'].forEach(function(id){$(id).addEventListener('input',function(){
+  if(id==='value'||id==='exp-rent')keep();
+  renderCalc();renderCard();queueSave();
+})});
+$('card-yield').addEventListener('change',function(){keep();renderCard();queueSave()});
+
+$('sample').onclick=function(){
+  var s={name:'คอนโดตัวอย่าง ย่านอ่อนนุช',price:'3,590,000',size:'35',bed:'1',bath:'1',high:'ใกล้ BTS เดิน 5 นาที, แต่งครบพร้อมอยู่, ชั้นสูงวิวโล่ง'};
+  document.querySelector('input[name="deal"][value="sale"]').checked=true;
+  document.querySelector('input[name="ptype"][value="คอนโด"]').checked=true;
+  $('unit').value='ตร.ม.';
+  Object.keys(s).forEach(function(k){$(k).value=s[k]});
+  flushNow();curId=null;                       // keep the listing that was open; the sample becomes a new one only once edited
+  edited=false;syncForm();commit();
+  setStatus('นี่คือทรัพย์ตัวอย่าง ยังไม่ได้บันทึก เมื่อแก้ไขระบบจะบันทึกให้เอง');
+};
+
+/* ---------- remember contact ---------- */
+function saveContact(){
+  if(!$('remember').checked)return;
+  try{
+    localStorage.setItem(KEY,JSON.stringify({n:$('a-name').value,p:$('a-phone').value,l:$('a-line').value,c:$('a-company').value}));
+    $('remember-msg').textContent='บันทึกแล้ว ครั้งหน้าไม่ต้องกรอกใหม่';
+  }catch(e){$('remember-msg').textContent='เบราว์เซอร์นี้ไม่ให้บันทึกข้อมูล ลองปิดโหมดส่วนตัว'}
+}
+$('remember').onchange=function(){
+  if(this.checked){saveContact();saveLogo();saveAvatar()}
+  else{try{localStorage.removeItem(KEY)}catch(e){}saveLogo();saveAvatar();$('remember-msg').textContent='ลบข้อมูลที่จำไว้แล้ว'}
+};
+try{
+  var saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved){$('a-name').value=saved.n||'';$('a-phone').value=saved.p||'';$('a-line').value=saved.l||'';$('a-company').value=saved.c||'';$('remember').checked=true}
+}catch(e){}
+try{
+  var sl=localStorage.getItem(LOGO_KEY);
+  if(sl)readImage(sl,500).then(function(c){logo=c;renderLogo();if(data)renderCard()},function(){});
+}catch(e){}
+try{
+  var sa=localStorage.getItem(AV_KEY);
+  if(sa)readImage(sa,320).then(function(c){avatar=squareOf(c,320);renderAvatar();if(data)renderCard()},function(){});
+}catch(e){}
+
+/* ---------- smart paste: split a note copied from LINE into the form fields (runs in this page, no outside service) ---------- */
+var AREA_M='(?:ตร\\.?\\s*ม\\.?|ตรม\\.?|ตารางเมตร|sq\\.?\\s*m\\b|sqm\\b|m²|㎡)',AREA_W='(?:ตร\\.?\\s*ว\\.?|ตรว\\.?|ตารางวา|sq\\.?\\s*wa\\b)';
+var MONEY_NO=/(ส่วนกลาง|ค่าโอน|ค่าน้ำ|ค่าไฟ|เงินจอง|ค่าจอง|มัดจำ|ประกัน|ดาวน์|ผ่อน|ค่างวด|งวดละ|ค่าธรรมเนียม|ภาษี|โทร|เบอร์|tel|line|ไลน์|ติดต่อ|ปี\s*พ\.?ศ|พ\.ศ|ค\.ศ|สร้างเมื่อ|รีโนเวท)/i;
+var CONTACT=/(โทร|เบอร์|\btel\b|line\s*id|ไลน์|\bline\s*[:：@]|ติดต่อ|inbox|แอด|0\d[\d\- ]{7,})/i;
+var STOP=/(^|\s)(?:ราคา|ขาย|ให้เช่า|ปล่อยเช่า|ค่าเช่า|เช่า|พท\.?|ขนาด|พื้นที่|เนื้อที่|ต่อเดือน|เดือนละ|ห้องนอน|ห้องน้ำ|ห้อง|นอน|น้ำ|ล้านบาท|ล้าน|ที่ดิน|คอนโด|บ้านเดี่ยว|ทาวน์โฮม|โครงการ|ด่วน|เริ่มต้น|เพียง)(?=\s|$|[:：\/,])/g;
+function cleanLine(t){
+  return t.replace(/[\p{Extended_Pictographic}️‍]/gu,' ').replace(/^[\s•·▪●○◆■□★☆✔✓➤➡>\-–—*#]+/,'').replace(/^\d{1,2}[.)]\s+/,'').replace(/\s+/g,' ').trim();
+}
+function parseListing(raw){
+  var text=String(raw).replace(/[๐-๙]/g,function(d){return '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)}).replace(/\r/g,'').replace(/[ ​]/g,' ');
+  var L=text.split('\n').map(cleanLine).filter(Boolean).map(function(t){return {t:t}});
+  var out={deal:null,ptype:null,name:'',price:0,size:'',unit:'',bed:'',bath:'',high:[]};
+  if(!L.length)return out;
+  var all=L.map(function(x){return x.t}).join('\n');
+  function cut(li,s,e){var t=L[li].t;L[li].t=(t.slice(0,s)+' '+t.slice(e)).replace(/\s+/g,' ').trim()}
+
+  // deal: whichever of sale / rent is mentioned first ("ค่าเช่า" and "เช่าได้" in a sale post do not count)
+  var d2=all.replace(/ค่าเช่า|ผู้เช่า|เช่าอยู่|(?:ปล่อย)?เช่าได้/g,'_');
+  var ri=d2.search(/ให้เช่า|ปล่อยเช่า|เช่า|for rent|\brent\b/i),si=d2.search(/ขาย|for sale|\bsale\b/i);
+  var deal=ri>=0&&(si<0||ri<si)?'rent':si>=0?'sale':null;
+
+  // property type: earliest mention
+  var t3=all.replace(/หมู่บ้าน/g,'หมู่_');
+  var TYPES=[[/ทาวน์\s*(?:โฮม|เฮ้า?ส์|เฮาส์)|ทาวโฮม|townhome|townhouse/i,'ทาวน์โฮม'],
+    [/บ้าน(?:เดี่ยว|แฝด|หลังมุม|ตากอากาศ|สวน|ริม|\s*\d\s*ชั้น|\s*สอง\s*ชั้น|\s*ชั้นเดียว)|บ้าน(?![ก-๙])|\bhouse\b/i,'บ้านเดี่ยว'],
+    [/คอนโด|\bcondo|ห้องชุด|อพาร์ท?เม้นท์?/i,'คอนโด'],[/ที่ดิน|\bland\b/i,'ที่ดิน']];
+  var bestI=1e9;TYPES.forEach(function(p){var i=t3.search(p[0]);if(i>=0&&i<bestI){bestI=i;out.ptype=p[1]}});
+
+  // price
+  var C=[];
+  L.forEach(function(ln,li){
+    var t=ln.t,m;
+    function push(v,s,e,unit){
+      var ctx=t.slice(Math.max(0,s-16),s),after=t.slice(e,e+16);
+      if(MONEY_NO.test(ctx))return;
+      if(/^\s*(?:บาท\s*)?\/\s*ตร|^\s*บาท\s*ต่อ\s*ตร|^\s*ตร\./.test(after))return;
+      var sc=0;
+      if(/ราคา|ขาย|เช่า|เสนอ|เหลือ|ไม่เกิน|price|฿|พิเศษ/i.test(ctx))sc+=4;
+      if(/(เดิม|จาก)\s*$/.test(ctx))sc-=3;
+      if(/เหลือ|พิเศษ/.test(ctx))sc+=2;
+      var pm=/^\s*(?:บาท\s*)?(?:\/|ต่อ)\s*(?:เดือน|ด\.?)|^\s*(?:บาท\s*)?เดือนละ/.test(after);
+      sc+=pm?3:0;
+      if(unit)sc+=2;
+      if(/^\s*(?:บาท|฿|baht|thb|บ\.)/i.test(after))sc+=2;
+      if(li===0)sc+=1;
+      if(deal==='sale'&&/เช่า/.test(ctx))sc-=6;
+      if(deal==='rent'&&/ขาย/.test(ctx))sc-=3;
+      C.push({v:v,li:li,s:s,e:e,sc:sc,unit:unit,pm:pm});
+    }
+    var r1=/(\d+(?:\.\d+)?)\s*(?:ล้านบาท|ล้าน|ลบ\.?)(?:\s*(\d+(?:\.\d+)?)\s*(แสน|หมื่น|พัน))?/g;
+    while((m=r1.exec(t))){var v=parseFloat(m[1])*1e6;if(m[2])v+=parseFloat(m[2])*({แสน:1e5,หมื่น:1e4,พัน:1e3}[m[3]]);push(Math.round(v),m.index,m.index+m[0].length,true)}
+    var r1b=/(\d+(?:\.\d+)?)M\b/g;
+    while((m=r1b.exec(t)))push(Math.round(parseFloat(m[1])*1e6),m.index,m.index+m[0].length,true);
+    var r2=/(\d+(?:\.\d+)?)\s*(แสน|หมื่น)(?:\s*บาท)?/g;
+    while((m=r2.exec(t))){if(C.some(function(c){return c.li===li&&m.index>=c.s&&m.index<c.e}))continue;push(Math.round(parseFloat(m[1])*({แสน:1e5,หมื่น:1e4}[m[2]])),m.index,m.index+m[0].length,false)}
+    var r3=/(\d{1,3}(?:,\d{3})+|\d{4,})(?:\.\d+)?/g;
+    while((m=r3.exec(t))){
+      var s0=m.index,e0=s0+m[0].length,raw=m[0].replace(/,/g,'');
+      if(C.some(function(c){return c.li===li&&s0<c.e&&e0>c.s}))continue;
+      if(raw.charAt(0)==='0'||/[-\d]/.test(t.charAt(s0-1)||' ')&&t.charAt(s0-1)==='-'||t.charAt(e0)==='-')continue;
+      if(!/,/.test(m[0])&&+raw>=1900&&+raw<=2700&&!/^\s*(?:บาท|฿|baht)/i.test(t.slice(e0)))continue;
+      var before=C.length;push(+raw,s0,e0,false);
+      var c=C[C.length-1];if(C.length>before&&c.sc<2)C.pop();
+    }
+  });
+  if(C.length){
+    C.sort(function(a,b){return b.sc-a.sc||a.li-b.li||a.s-b.s});
+    var pc=C[0];out.price=pc.v;
+    var tl=L[pc.li].t,ext=/^(?:\.-|-)?\s*(?:บาท|฿|baht|THB)?\s*(?:(?:\/|ต่อ)\s*(?:เดือน|ด\.?))?/.exec(tl.slice(pc.e));
+    cut(pc.li,pc.s,pc.e+(ext?ext[0].length:0));
+    if(!deal&&pc.pm)deal='rent';
+  }
+  out.deal=deal||'sale';out.signals=(deal?1:0)+(out.ptype?1:0)+(out.price>0?1:0);
+
+  // size
+  var found={m:null,w:null,r:null},extraHi=[];
+  L.forEach(function(ln,li){
+    var t=ln.t,m;
+    if(!found.m&&(m=new RegExp('(\\d[\\d,]*(?:\\.\\d+)?)\\s*'+AREA_M,'i').exec(t)))found.m={v:m[1].replace(/,/g,''),li:li,s:m.index,e:m.index+m[0].length};
+    if(!found.w&&(m=new RegExp('(\\d[\\d,]*(?:\\.\\d+)?)\\s*'+AREA_W,'i').exec(t)))found.w={v:m[1].replace(/,/g,''),li:li,s:m.index,e:m.index+m[0].length};
+    if(!found.r&&(m=new RegExp('(\\d+(?:\\.\\d+)?)\\s*ไร่(?:\\s*(\\d+(?:\\.\\d+)?)\\s*งาน)?(?:\\s*(\\d+(?:\\.\\d+)?)\\s*'+AREA_W+')?').exec(t)))
+      found.r={v:m[1],ngan:m[2],wa:m[3],li:li,s:m.index,e:m.index+m[0].length,mixed:!!(m[2]||m[3])};
+  });
+  // "พท 32.68", "พื้นที่ 35", "เนื้อที่ 100", "ขนาด 28" with no unit: the unit follows the property type
+  L.forEach(function(ln,li){
+    if(found.lab)return;
+    var m=/(?:พท\.?|พื้นที่(?:ใช้สอย)?|เนื้อที่|ขนาด)\s*[:：=]?\s*(\d[\d,]*(?:\.\d+)?)(?![\d,]|\.\d)(?!\s*(?:ล้าน|ลบ|บาท|นอน|น้ำ|ห้อง|%|ไร่|งาน|ตร|sq|m²|㎡))/i.exec(ln.t);
+    if(m)found.lab={v:m[1].replace(/,/g,''),li:li,s:m.index,e:m.index+m[0].length};
+  });
+  if(found.lab&&['m','w','r'].every(function(k){return !found[k]||found[k].li!==found.lab.li}))found.pref='lab';
+  if(found.r&&found.r.mixed&&found.w&&found.w.li===found.r.li&&found.w.s>=found.r.s&&found.w.e<=found.r.e)found.w=null;
+  var order=out.ptype==='คอนโด'||!out.ptype?['m','w','r','lab']:['w','r','m','lab'],pick=null;
+  if(found.pref==='lab')order=['lab'];
+  for(var k=0;k<order.length&&!pick;k++)if(found[order[k]])pick=order[k];
+  if(pick==='r'&&found.r.mixed){
+    out.size=String(parseFloat(found.r.v)*400+parseFloat(found.r.ngan||0)*100+parseFloat(found.r.wa||0));out.unit='ตร.ว.';
+    extraHi.push('ขนาด '+L[found.r.li].t.slice(found.r.s,found.r.e));cut(found.r.li,found.r.s,found.r.e); // wording kept as a highlight
+  }else if(pick){
+    var f=found[pick];out.size=f.v;out.unit=pick==='m'?'ตร.ม.':pick==='w'?'ตร.ว.':pick==='r'?'ไร่':(!out.ptype||out.ptype==='คอนโด'?'ตร.ม.':'ตร.ว.');cut(f.li,f.s,f.e);
+  }
+
+  out.signals+=(found.m||found.w||found.r||found.lab)?1:0;
+  // rooms: a number next to "นอน" / "น้ำ" on either side ("2 นอน 2 น้ำ", "ห้องนอน 3 ห้องน้ำ 2")
+  if(out.ptype!=='ที่ดิน')L.forEach(function(ln,li){
+    var t=ln.t,toks=[],m,re=/(\d+(?:\.\d+)?)|ห้องนอน|ห้องน้ำ|นอน|น้ำ|bed(?:room)?s?(?![A-Za-z])|bath(?:room)?s?(?![A-Za-z])|BR(?![A-Za-z])|BA(?![A-Za-z])/gi;
+    while((m=re.exec(t)))toks.push({n:m[1]!==undefined?m[1]:null,w:m[0],s:m.index,e:m.index+m[0].length});
+    var used={},cuts=[];
+    toks.forEach(function(k,i){
+      if(k.n!==null)return;
+      var kind=/นอน|bed|BR/i.test(k.w)?'bed':'bath',lab=/^ห้อง/.test(k.w);
+      var pv=toks[i-1],nx=toks[i+1];
+      function okNum(x,adj){return x&&x.n!==null&&!used[x.s]&&/^\d{1,2}$/.test(x.n)&&adj}
+      var pOK=okNum(pv,pv&&/^[\s:：]*$/.test(t.slice(pv.e,k.s))&&!/(ชั้น|ซอย|ซ\.|เลขที่|โทร|ถนน|ตึก|อาคาร|floor|fl|bldg|building)\s*$/i.test(t.slice(0,pv.s)));
+      var nOK=lab&&okNum(nx,nx&&/^[\s:：]*$/.test(t.slice(k.e,nx.s)));
+      var num=null;
+      if(pOK){num=pv;cuts.push([pv.s,k.e])}else if(nOK){num=nx;cuts.push([k.s,nx.e])}
+      if(num){used[num.s]=1;if(!out[kind])out[kind]=num.n}
+    });
+    cuts.sort(function(a,b){return b[0]-a[0]}).forEach(function(c){cut(li,c[0],c[1])});
+  });
+
+  // name: "โครงการ: …" label first, else the first useful line without the deal / type words in front
+  var drop={},proj='',loc='',locLi=-1;
+  L.forEach(function(ln,li){
+    var m;
+    if(!proj&&(m=/^(?:ชื่อ)?(?:โครงการ|หมู่บ้าน|คอนโด|อาคาร)\s*[:：]\s*(.+)$/.exec(ln.t))){proj=m[1];drop[li]=1}
+    else if(!loc&&(m=/^(?:ทำเล|ที่ตั้ง|ย่าน)\s*[:：]\s*(.+)$/.exec(ln.t))){loc=m[1];locLi=li}
+  });
+  var rest=null,restLi=-1;
+  function tidy(s){return s.replace(/^[\s:：!\-–—|,]+|[\s:：!\-–—|,.]+$/g,'').trim()}
+  if(proj){out.name=tidy(proj);if(loc){out.name+=' '+tidy(loc);drop[locLi]=1}}
+  else{
+    for(var li2=0;li2<L.length&&!out.name;li2++){
+      var s0=L[li2].t;
+      if(drop[li2]||CONTACT.test(s0))continue;
+      if(/^(?:สวัสดี|รบกวน|ขอแจ้ง|แจ้ง|ข้อมูล|รายละเอียด|สนใจ)/.test(s0)){drop[li2]=1;continue}
+      var s=s0,guard=0;
+      while(guard++<4){
+        var s1=s.replace(/^(?:ด่วน|ประกาศ|ขายด่วน|ลดราคา|พร้อมขาย|ให้เช่า|ปล่อยเช่า|เช่า|ขาย|for\s+(?:rent|sale))\s*!*\s*/i,'');
+        s1=s1.replace(/^(?:โครงการ|หมู่บ้าน|คอนโดมิเนียม|คอนโด|บ้านเดี่ยว|บ้านแฝด|ทาวน์โฮม|ทาวน์เฮ้าส์|ทาวน์เฮาส์|ที่ดินเปล่า|ที่ดิน|condominium|condo|townhouse|townhome|house|land)\s*/i,'').replace(/^\d\s*ชั้น\s*/,'');
+        if(s1===s)break;s=s1;
+      }
+      var cm=/\s+(?:ราคา|ขนาด|พื้นที่|เนื้อที่|ใช้สอย|ชั้น\s*\d|ห้องนอน|ห้องน้ำ|ค่าเช่า|มีผู้เช่า|ใกล้|พร้อม|ตกแต่ง|ถมแล้ว)|\s*[|｜]\s*|\s+[-–—]\s+|\s*\(|\s*[,，]\s*/.exec(s),nm=cm?s.slice(0,cm.index):s,tail=cm?s.slice(cm.index):'';
+      nm=tidy(nm.replace(STOP,' '));
+      if(nm.replace(/[^A-Za-zก-๙0-9]/g,'').length<2)continue;
+      out.name=nm;rest=tail;restLi=li2;drop[li2]=1;
+    }
+    if(!out.name){ // nothing usable: take the first line as it is
+      var f0=L[0].t;if(!CONTACT.test(f0)){out.name=tidy(f0).slice(0,90);drop[0]=1}
+    }
+  }
+  out.name=out.name.slice(0,90);
+  out.signals+=(out.bed||out.bath)?1:0;
+
+  // everything else becomes the highlights
+  var seen={},hi=[];
+  extraHi.forEach(function(t){hi.push(t);seen[t]=1});
+  function addHi(t){
+    t=cleanLine(t).replace(/^(?:จุดเด่น|ทำเล|รายละเอียด|หมายเหตุ|สิ่งอำนวยความสะดวก|เพิ่มเติม)\s*[:：]?\s*/,'').replace(STOP,' ').replace(/\s+/g,' ').replace(/^[\s:：\/,\-–—|]+|[\s:：\/,\-–—|]+$/g,'').trim();
+    if(CONTACT.test(t)||!/[A-Za-zก-๙]/.test(t)||t.replace(/[^A-Za-zก-๙0-9]/g,'').length<2||seen[t])return;
+    seen[t]=1;hi.push(t);
+  }
+  L.forEach(function(ln,li){
+    if(drop[li]){if(li===restLi&&rest)addHi(rest);return}
+    addHi(ln.t);
+  });
+  var total=0;out.high=[];
+  hi.forEach(function(h){if(total+h.length+1<=400){out.high.push(h);total+=h.length+1}else out.cut=true});
+  return out;
+}
+function applyParsed(r){
+  var fields=[],missing=[];
+  var done=flushNow().then(function(){
+    var fresh=!!curId;
+    if(fresh)resetProperty(); // an open saved listing is never overwritten: the paste starts a new one
+    loadSeq++;
+    r.ptype&&(document.querySelector('input[name="ptype"][value="'+r.ptype+'"]').checked=true);
+    document.querySelector('input[name="deal"][value="'+r.deal+'"]').checked=true;
+    var land=radio('ptype')==='ที่ดิน';
+    $('unit').value=r.unit||(radio('ptype')==='คอนโด'?'ตร.ม.':'ตร.ว.');
+    $('name').value=r.name;
+    $('price').value=r.price>0?r.price.toLocaleString('en-US',{maximumFractionDigits:2}):'';
+    $('size').value=r.size;
+    $('bed').value=land?'':r.bed;$('bath').value=land?'':r.bath;
+    $('high').value=r.high.join('\n');
+    $('value').value='';$('exp-rent').value='';$('card-yield').checked=false;
+    photoOwner=photos.length?r.name:null;last=null;edited=false;curId=null;dirty=false;
+    mark('name',false);mark('price',false);$('photo-warn').hidden=true;
+    syncForm();update();renderThumbs();selectTab(tabs[0]);queueSave();
+    fields.push(r.deal==='rent'?'ให้เช่า':'ขาย');
+    if(r.ptype)fields.push(r.ptype);else missing.push('ประเภททรัพย์ (คงค่าเดิมไว้)');
+    r.name?fields.push('ชื่อ'):missing.push('ชื่อโครงการ');
+    r.price>0?fields.push('ราคา'):missing.push('ราคา');
+    r.size?fields.push('พื้นที่'):missing.push('พื้นที่');
+    if(!land){if(r.bed||r.bath)fields.push('ห้อง');}
+    r.high.length?fields.push('จุดเด่น '+r.high.length+' ข้อ'):0;
+    return {fresh:fresh,fields:fields,missing:missing};
+  });
+  return done;
+}
+$('paste-go').onclick=function(){
+  var raw=$('paste').value;
+  if(!raw.trim()){$('paste-msg').textContent='ยังไม่ได้วางข้อความ คัดลอกข้อความทรัพย์จาก LINE มาวางในกล่องก่อน';$('paste').focus();return}
+  var r=parseListing(raw);
+  if(!r.signals){$('paste-msg').textContent='ยังแยกข้อมูลไม่ได้ ลองวางข้อความที่มีชื่อโครงการหรือราคา';return}
+  applyParsed(r).then(function(res){
+    $('paste').value='';
+    $('paste-msg').textContent='เติมแล้ว: '+res.fields.join(' · ')+(res.missing.length?' | ยังไม่พบ: '+res.missing.join(', ')+' กรอกเพิ่มในช่องด้านล่าง':'')+(r.cut?' | จุดเด่นยาวเกินช่อง ตัดส่วนท้ายออก':'')+(res.fresh?' | เริ่มเป็นรายการใหม่ รายการเดิมยังอยู่ในรายการที่บันทึกไว้':'');
+    toast(res.missing.length?'แยกข้อมูลแล้ว แต่ยังไม่พบ '+res.missing.length+' อย่าง ดูข้อความใต้ปุ่ม':'แยกข้อมูลสำเร็จ โบรชัวร์อัปเดตแล้ว ตรวจความถูกต้องอีกครั้งนะ');
+  });
+};
+
+/* ---------- saved listings: IndexedDB in this browser (memory only if the browser blocks it) ---------- */
+var curId=null,mem={},dbp=null,dbOK=true,saveTimer=0,saveSeq=0,loadSeq=0,dirty=false,lastSavedAt=0;
+function openDb(){
+  if(dbp)return dbp;
+  return dbp=new Promise(function(res,rej){
+    try{
+      var r=indexedDB.open('proagent.listings',1);
+      r.onupgradeneeded=function(){r.result.createObjectStore('listings',{keyPath:'id'})};
+      r.onsuccess=function(){res(r.result)};
+      r.onerror=function(){rej(r.error)};r.onblocked=function(){rej(new Error('blocked'))};
+    }catch(e){rej(e)}
+  }).catch(function(){dbOK=false;return null});
+}
+function idb(mode,fn){
+  return openDb().then(function(db){
+    return new Promise(function(res,rej){
+      var t=db.transaction('listings',mode),req=fn(t.objectStore('listings'));
+      t.oncomplete=function(){res(req&&req.result)};t.onerror=t.onabort=function(){rej(t.error||new Error('tx'))};
+    });
+  });
+}
+function allListings(){
+  return openDb().then(function(db){
+    if(!db)return Object.keys(mem).map(function(k){return mem[k]});
+    return idb('readonly',function(s){return s.getAll()});
+  }).then(function(l){return (l||[]).sort(function(a,b){return b.updatedAt-a.updatedAt})});
+}
+function putListing(rec){
+  return openDb().then(function(db){
+    if(!db){mem[rec.id]=rec;return}
+    return idb('readwrite',function(s){return s.put(rec)});
+  });
+}
+function delListing(id){
+  return openDb().then(function(db){
+    if(!db){delete mem[id];return}
+    return idb('readwrite',function(s){return s.delete(id)});
+  });
+}
+function stamp(ms){
+  try{return new Date(ms).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})+' น.'}catch(e){return ''}
+}
+function setStatus(t){$('save-status').textContent=t}
+function idleStatus(){
+  setStatus(curId?'ใส่ชื่อโครงการและราคาให้ครบ ระบบจึงจะบันทึกการแก้ไขต่อ':'ใส่ชื่อโครงการและราคา ระบบจะบันทึกทรัพย์นี้ให้เองในเครื่องนี้');
+}
+function photoUrl(c){return c._u||(c._u=c.toDataURL('image/jpeg',0.86))}
+function snapshot(){
+  return {id:curId,updatedAt:Date.now(),deal:radio('deal'),ptype:radio('ptype'),name:val('name'),price:val('price'),size:val('size'),unit:$('unit').value,
+    bed:val('bed'),bath:val('bath'),high:$('high').value,photos:photos.map(photoUrl),value:$('value').value,rent:$('exp-rent').value,
+    rate:$('rate').value,years:$('years').value,down:$('down').value,showYield:$('card-yield').checked,caption:edited?$('caption').value:''};
+}
+function refreshCount(){
+  return allListings().then(function(l){$('open-lists').textContent='รายการทรัพย์ที่บันทึกไว้ ('+l.length+')'},function(){});
+}
+function queueSave(){
+  clearTimeout(saveTimer);
+  if(!read().ready){dirty=false;idleStatus();return}
+  dirty=true;setStatus('กำลังบันทึก…');
+  saveTimer=setTimeout(flushSave,800);
+}
+function flushSave(){
+  clearTimeout(saveTimer);dirty=false;
+  if(!read().ready)return Promise.resolve();
+  if(!curId)curId='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  var rec=snapshot(),mine=++saveSeq;
+  return putListing(rec).then(function(){
+    lastSavedAt=rec.updatedAt;
+    if(mine===saveSeq&&!dirty)setStatus('บันทึกอัตโนมัติแล้ว · '+stamp(rec.updatedAt)+(dbOK?'':' (ชั่วคราว เบราว์เซอร์นี้ไม่ให้เก็บถาวร)'));
+    return refreshCount();
+  },function(){setStatus('บันทึกไม่ได้ พื้นที่ในเบราว์เซอร์เต็มหรือถูกจำกัด ลองลบรายการเก่าหรือเอารูปออก')});
+}
+function flushNow(){return dirty?flushSave():Promise.resolve()}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushNow()});
+
+function resetProperty(){
+  loadSeq++;
+  document.querySelector('input[name="deal"][value="sale"]').checked=true;
+  document.querySelector('input[name="ptype"][value="คอนโด"]').checked=true;
+  $('unit').value='ตร.ม.';
+  ['name','price','size','bed','bath','high','value','exp-rent'].forEach(function(k){$(k).value='';});
+  $('rate').value='3.5';$('years').value='30';$('down').value='0';$('card-yield').checked=false;
+  photos=[];photoOwner=null;last=null;edited=false;curId=null;dirty=false;
+  mark('name',false);mark('price',false);$('photo-warn').hidden=true;
+  $('photo-msg').textContent='ใส่ได้ 1–3 รูป รูปจะถูกครอบตรงกลางให้พอดีกรอบ';
+  syncForm();update();renderThumbs();idleStatus();
+}
+$('new-listing').onclick=function(){
+  flushNow().then(function(){resetProperty();$('name').focus();toast('เริ่มทรัพย์ใหม่แล้ว ข้อมูลผู้ดูแลทรัพย์ โลโก้ และรูปโปรไฟล์ยังอยู่เหมือนเดิม')});
+};
+function openListing(rec){
+  var mine=++loadSeq;
+  return Promise.all((rec.photos||[]).slice(0,3).map(function(u){
+    return readImage(u,1600).then(function(c){c._u=u;return c},function(){return null});
+  })).then(function(list){
+    if(mine!==loadSeq)return;
+    photos=list.filter(Boolean);
+    var a=document.querySelector('input[name="deal"][value="'+rec.deal+'"]'),b=document.querySelector('input[name="ptype"][value="'+rec.ptype+'"]');
+    if(a)a.checked=true;if(b)b.checked=true;
+    $('unit').value=rec.unit||'ตร.ม.';
+    ['name','price','size','bed','bath','high','value'].forEach(function(k){$(k).value=rec[k]||''});
+    $('exp-rent').value=rec.rent||'';$('rate').value=rec.rate||'3.5';$('years').value=rec.years||'30';$('down').value=rec.down||'0';
+    $('card-yield').checked=!!rec.showYield;
+    curId=rec.id;edited=false;dirty=false;photoOwner=rec.name;last={name:rec.name,deal:radio('deal'),ptype:radio('ptype')};
+    mark('name',false);mark('price',false);$('photo-warn').hidden=true;
+    syncForm();update();renderThumbs();
+    if(rec.caption){edited=true;shownHead='';$('caption').value=rec.caption;grow()}
+    setStatus('เปิดรายการที่บันทึกไว้ · แก้ไขล่าสุด '+stamp(rec.updatedAt));
+  });
+}
+
+var dlg=$('lists');
+function closeLists(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+function renderLists(){
+  return allListings().then(function(list){
+    var ul=$('lists-body');ul.textContent='';
+    $('open-lists').textContent='รายการทรัพย์ที่บันทึกไว้ ('+list.length+')';
+    if(!list.length){var e=document.createElement('li');e.className='empty';e.textContent='ยังไม่มีรายการ ใส่ชื่อโครงการและราคา ระบบจะบันทึกให้เอง';ul.appendChild(e);return}
+    list.forEach(function(rec){
+      var li=document.createElement('li');li.className='li'+(rec.id===curId?' cur':'');
+      var th;
+      if(rec.photos&&rec.photos[0]){th=document.createElement('img');th.src=rec.photos[0];th.alt=''}
+      else{th=document.createElement('div');th.textContent=rec.ptype||'ทรัพย์'}
+      th.className='th';
+      var box=document.createElement('div'),nm=document.createElement('b'),meta=document.createElement('div'),when=document.createElement('div');
+      nm.textContent=rec.name;
+      var p=toNum(rec.price);
+      meta.className='meta';meta.textContent=(rec.deal==='sale'?'ขาย':'ให้เช่า')+(rec.ptype||'')+(p>0?' · '+fmt(p)+' บาท'+(rec.deal==='sale'?'':' / เดือน'):'');
+      when.className='meta';when.textContent='แก้ไขล่าสุด '+stamp(rec.updatedAt)+(rec.id===curId?' · กำลังเปิดอยู่':'');
+      box.append(nm,meta,when);
+      var btns=document.createElement('div');btns.className='btns';
+      function plain(){
+        btns.textContent='';
+        var del=document.createElement('button');del.type='button';del.className='textbtn danger';del.textContent='ลบ';
+        del.setAttribute('aria-label','ลบ '+rec.name);
+        var open=document.createElement('button');open.type='button';open.className='btn solid';open.textContent='เปิดแก้ไข';
+        del.onclick=ask;
+        open.onclick=function(){
+          flushNow().then(function(){return openListing(rec)}).then(function(){
+            closeLists();selectTab(tabs[0]);window.scrollTo({top:0,behavior:'smooth'});
+            toast('เปิดรายการแล้ว แก้ไขข้อมูลได้เลย โบรชัวร์จะอัปเดตตาม');
+          });
+        };
+        btns.append(del,open);
+      }
+      function ask(){
+        btns.textContent='';
+        var q=document.createElement('span');q.className='ask';q.textContent='ลบรายการนี้ถาวร?';
+        var yes=document.createElement('button');yes.type='button';yes.className='btn';yes.textContent='ลบเลย';
+        var no=document.createElement('button');no.type='button';no.className='btn solid';no.textContent='ยกเลิก';
+        no.onclick=plain;
+        yes.onclick=function(){
+          if(rec.id===curId){curId=null;clearTimeout(saveTimer);dirty=false;setStatus('ลบรายการนี้แล้ว ข้อมูลในฟอร์มยังอยู่ ถ้าแก้ไขต่อจะบันทึกเป็นรายการใหม่')}
+          delListing(rec.id).then(renderLists,function(){toast('ลบไม่สำเร็จ ลองอีกครั้ง')});
+        };
+        btns.append(q,yes,no);no.focus();
+      }
+      plain();
+      li.append(th,box,btns);ul.appendChild(li);
+    });
+  });
+}
+$('open-lists').onclick=function(){
+  flushNow().then(renderLists).then(function(){
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  });
+};
+$('lists-close').onclick=closeLists;
+dlg.addEventListener('click',function(e){if(e.target===dlg)closeLists()});
+if(!window.indexedDB)dbOK=false;
+refreshCount();
+
+renderAvatar();
+renderThumbs();
+syncForm();
+update();
+idleStatus();
+})();
+</script>
+</body>
+</html>
