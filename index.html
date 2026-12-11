@@ -160,6 +160,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 .subtab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
 .subtab[aria-pressed="true"] b,.subtab[aria-pressed="true"] span{color:var(--on)}
 .subtab:focus-visible{outline:2px solid var(--aink);outline-offset:2px}
+@media (max-width:520px){.f>label,.f>legend,.hooklabel{padding-inline:6px}}
 @media (max-width:420px){.subtab span{display:none}.subtab{min-height:54px}}
 </style>
 <section aria-label="รายละเอียดทรัพย์">
@@ -208,6 +209,10 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
       <div class="two" id="rooms">
         <div class="f"><label for="bed">ห้องนอน</label><input class="in" id="bed" maxlength="10" inputmode="numeric"></div>
         <div class="f"><label for="bath">ห้องน้ำ</label><input class="in" id="bath" maxlength="10" inputmode="numeric"></div>
+      </div>
+      <div class="two" id="rooms2">
+        <div class="f"><label for="hall">ห้องโถง</label><input class="in" id="hall" maxlength="10" inputmode="numeric" placeholder="เช่น 1"></div>
+        <div class="f"><label for="kitchen">ห้องครัว</label><input class="in" id="kitchen" maxlength="10" inputmode="numeric" placeholder="เช่น 1"></div>
       </div>
       <div class="f" id="floorbox"><label for="floor" id="l-floor">ชั้นที่ของห้อง</label><input class="in" id="floor" maxlength="10" inputmode="numeric"></div>
       <div class="f"><label for="high">จุดขายของทรัพย์</label>
@@ -535,6 +540,8 @@ function toNum(s){
   return /^(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN;
 }
 function fmt(n){return Math.round(n).toLocaleString('en-US')}
+// a room count only counts when it is a number above 0; otherwise it stays hidden everywhere
+function posCount(v){var n=toNum(v);return n>0?String(n):''}
 // 0968607870 -> 096-860-7870, 021234567 -> 02-123-4567; anything else is shown as typed
 function fmtPhone(p){
   var s=String(p||'').trim(),d=s.replace(/\D/g,'');
@@ -635,6 +642,8 @@ function specs(d){
   if(d.ptype!=='ที่ดิน'){
     if(d.bed)a.push(['ห้องนอน',d.bed]);
     if(d.bath)a.push(['ห้องน้ำ',d.bath]);
+    if(d.hall)a.push(['ห้องโถง',d.hall]);
+    if(d.kitchen)a.push(['ห้องครัว',d.kitchen]);
   }
   return a;
 }
@@ -705,6 +714,7 @@ function caption(d){
   L.push('📍 '+verb+d.ptype+' | '+d.name);
   if(d.size)L.push('📐 ขนาด '+d.size+' '+d.unit);
   if(d.ptype!=='ที่ดิน'&&(d.bed||d.bath))L.push([d.bed?'🛏️ '+d.bed+' ห้องนอน':'',d.bath?'🛁 '+d.bath+' ห้องน้ำ':''].filter(Boolean).join(' · '));
+  if(d.ptype!=='ที่ดิน'&&(d.hall||d.kitchen))L.push([d.hall?'🛋️ '+d.hall+' ห้องโถง':'',d.kitchen?'🍳 '+d.kitchen+' ห้องครัว':''].filter(Boolean).join(' · '));
   L.push('💰 '+(isSale?'ราคา ':'ค่าเช่า ')+fmt(d.price)+' บาท'+(isSale?'':' / เดือน'));
   var pay=isSale&&d.ptype!=='ที่ดิน'?monthlyPayment(d.price,3.5,30):NaN;
   if(pay>0)L.push('🏦 ผ่อนประมาณ '+fmt(pay)+' บาท/เดือน*');
@@ -1036,6 +1046,8 @@ function drawCard(){
   if(d.ptype!=='ที่ดิน'){
     if(d.bed)pl.push(['🛏️',d.bed+' นอน']);
     if(d.bath)pl.push(['🚿',d.bath+' น้ำ']);
+    if(d.hall)pl.push(['🛋️',d.hall+' ห้องโถง']);
+    if(d.kitchen)pl.push(['🍳',d.kitchen+' ห้องครัว']);
     if(d.floor)pl.push([d.ptype==='คอนโด'?'🏢':'🏠',d.ptype==='คอนโด'?'ชั้น '+d.floor:d.floor+' ชั้น']);
   }
   marks.specs=y;
@@ -1409,7 +1421,7 @@ function syncForm(){
     var all=Array.from(s.querySelectorAll('input'));
     s.style.setProperty('--i',all.findIndex(function(x){return x.checked}));
   });
-  $('rooms').hidden=$('floorbox').hidden=type==='ที่ดิน';
+  $('rooms').hidden=$('rooms2').hidden=$('floorbox').hidden=type==='ที่ดิน';
   $('l-floor').textContent=type==='คอนโด'?'ชั้นที่ของห้อง':'จำนวนชั้น';
   $('floor').placeholder=type==='คอนโด'?'เช่น 18':'เช่น 2';
   $('l-price').textContent=isSale?'ราคาเสนอขาย (บาท)':'ค่าเช่าต่อเดือน (บาท)';
@@ -1426,7 +1438,7 @@ function commaOnBlur(id){
 }
 ['price','value','exp-rent'].forEach(commaOnBlur);
 function read(){
-  var d={deal:radio('deal'),ptype:radio('ptype'),name:val('name'),price:toNum(val('price')),size:val('size'),unit:$('unit').value,bed:val('bed'),bath:val('bath'),floor:val('floor'),
+  var d={deal:radio('deal'),ptype:radio('ptype'),name:val('name'),price:toNum(val('price')),size:val('size'),unit:$('unit').value,bed:val('bed'),bath:val('bath'),floor:val('floor'),hall:posCount(val('hall')),kitchen:posCount(val('kitchen')),
     high:val('high').split(/\n|,(?!\d{3})|，|•/).map(function(s){return s.trim()}).filter(Boolean),
     company:val('a-company'),aName:val('a-name'),phone:val('a-phone'),line:val('a-line')};
   d.ready=!!d.name&&d.price>0;
@@ -1497,7 +1509,7 @@ $('form').addEventListener('change',function(e){
   if(!/^a-/.test(e.target.id))queueSave();
 });
 // on wide screens the preview scrolls to the part being edited
-var WHERE={name:'title',price:'price',size:'specs',unit:'specs',bed:'specs',bath:'specs',floor:'specs',high:'high','a-name':'foot','a-phone':'foot','a-line':'foot','a-company':'foot',logo:'foot',avatar:'foot'};
+var WHERE={name:'title',price:'price',size:'specs',unit:'specs',bed:'specs',bath:'specs',floor:'specs',hall:'specs',kitchen:'specs',high:'high','a-name':'foot','a-phone':'foot','a-line':'foot','a-company':'foot',logo:'foot',avatar:'foot'};
 function follow(){
   var el=document.activeElement,key=el&&WHERE[el.id],pane=$('p-card'),img=$('card-img');
   if(!key||pane.hidden||!cardCanvas||!window.matchMedia('(min-width:940px)').matches)return;
@@ -1585,7 +1597,7 @@ function cleanLine(t){
 function parseListing(raw){
   var text=String(raw).replace(/[๐-๙]/g,function(d){return '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)}).replace(/\r/g,'').replace(/[ ​]/g,' ');
   var L=text.split('\n').map(cleanLine).filter(Boolean).map(function(t){return {t:t}});
-  var out={deal:null,ptype:null,name:'',price:0,size:'',unit:'',bed:'',bath:'',floor:'',high:[]};
+  var out={deal:null,ptype:null,name:'',price:0,size:'',unit:'',bed:'',bath:'',floor:'',hall:'',kitchen:'',high:[]};
   if(!L.length)return out;
   var all=L.map(function(x){return x.t}).join('\n');
   function cut(li,s,e){var t=L[li].t;L[li].t=(t.slice(0,s)+' '+t.slice(e)).replace(/\s+/g,' ').trim()}
@@ -1678,19 +1690,19 @@ function parseListing(raw){
   out.signals+=(found.m||found.w||found.r||found.lab)?1:0;
   // rooms: a number next to "นอน" / "น้ำ" on either side ("2 นอน 2 น้ำ", "ห้องนอน 3 ห้องน้ำ 2")
   if(out.ptype!=='ที่ดิน')L.forEach(function(ln,li){
-    var t=ln.t,toks=[],m,re=/(\d+(?:\.\d+)?)|ห้องนอน|ห้องน้ำ|นอน|น้ำ|bed(?:room)?s?(?![A-Za-z])|bath(?:room)?s?(?![A-Za-z])|BR(?![A-Za-z])|BA(?![A-Za-z])/gi;
+    var t=ln.t,toks=[],m,re=/(\d+(?:\.\d+)?)|ห้องโถง|ห้องนั่งเล่น|ห้องครัว|ห้องนอน|ห้องน้ำ|นอน|น้ำ|bed(?:room)?s?(?![A-Za-z])|bath(?:room)?s?(?![A-Za-z])|BR(?![A-Za-z])|BA(?![A-Za-z])/gi;
     while((m=re.exec(t)))toks.push({n:m[1]!==undefined?m[1]:null,w:m[0],s:m.index,e:m.index+m[0].length});
     var used={},cuts=[];
     toks.forEach(function(k,i){
       if(k.n!==null)return;
-      var kind=/นอน|bed|BR/i.test(k.w)?'bed':'bath',lab=/^ห้อง/.test(k.w);
+      var kind=/โถง|นั่งเล่น/.test(k.w)?'hall':/ครัว/.test(k.w)?'kitchen':/นอน|bed|BR/i.test(k.w)?'bed':'bath',lab=/^ห้อง/.test(k.w);
       var pv=toks[i-1],nx=toks[i+1];
       function okNum(x,adj){return x&&x.n!==null&&!used[x.s]&&/^\d{1,2}$/.test(x.n)&&adj}
       var pOK=okNum(pv,pv&&/^[\s:：]*$/.test(t.slice(pv.e,k.s))&&!/(ชั้น|ซอย|ซ\.|เลขที่|โทร|ถนน|ตึก|อาคาร|floor|fl|bldg|building)\s*$/i.test(t.slice(0,pv.s)));
       var nOK=lab&&okNum(nx,nx&&/^[\s:：]*$/.test(t.slice(k.e,nx.s)));
       var num=null;
       if(pOK){num=pv;cuts.push([pv.s,k.e])}else if(nOK){num=nx;cuts.push([k.s,nx.e])}
-      if(num){used[num.s]=1;if(!out[kind])out[kind]=num.n}
+      if(num){used[num.s]=1;if(!out[kind]&&((kind!=='hall'&&kind!=='kitchen')||+num.n>0))out[kind]=num.n}
     });
     cuts.sort(function(a,b){return b[0]-a[0]}).forEach(function(c){cut(li,c[0],c[1])});
   });
@@ -1763,7 +1775,7 @@ function applyParsed(r){
     $('name').value=r.name;
     $('price').value=r.price>0?r.price.toLocaleString('en-US',{maximumFractionDigits:2}):'';
     $('size').value=r.size;
-    $('bed').value=land?'':r.bed;$('bath').value=land?'':r.bath;$('floor').value=land?'':(r.floor||'');
+    $('bed').value=land?'':r.bed;$('bath').value=land?'':r.bath;$('hall').value=land?'':(r.hall||'');$('kitchen').value=land?'':(r.kitchen||'');$('floor').value=land?'':(r.floor||'');
     $('card-pay').checked=true;badge=0;showBadge();
     $('high').value=r.high.join('\n');
     $('value').value='';$('exp-rent').value='';$('card-yield').checked=false;
@@ -1775,7 +1787,7 @@ function applyParsed(r){
     r.name?fields.push('ชื่อ'):missing.push('ชื่อโครงการ');
     r.price>0?fields.push('ราคา'):missing.push('ราคา');
     r.size?fields.push('พื้นที่'):missing.push('พื้นที่');
-    if(!land){if(r.bed||r.bath)fields.push('ห้อง');if(r.floor)fields.push('ชั้น');}
+    if(!land){if(r.bed||r.bath)fields.push('ห้อง');if(r.floor)fields.push('ชั้น');if(r.hall||r.kitchen)fields.push('ห้องโถง/ครัว');}
     r.high.length?fields.push('จุดเด่น '+r.high.length+' ข้อ'):0;
     return {fresh:fresh,fields:fields,missing:missing};
   });
@@ -1842,7 +1854,7 @@ function idleStatus(){
 function photoUrl(c){return c._u||(c._u=c.toDataURL('image/jpeg',0.86))}
 function snapshot(){
   return {id:curId,updatedAt:Date.now(),deal:radio('deal'),ptype:radio('ptype'),name:val('name'),price:val('price'),size:val('size'),unit:$('unit').value,
-    bed:val('bed'),bath:val('bath'),floor:val('floor'),high:$('high').value,photos:photos.map(photoUrl),value:$('value').value,rent:$('exp-rent').value,
+    bed:val('bed'),bath:val('bath'),floor:val('floor'),hall:val('hall'),kitchen:val('kitchen'),high:$('high').value,photos:photos.map(photoUrl),value:$('value').value,rent:$('exp-rent').value,
     rate:$('rate').value,promoYears:$('promo-years').value,rate2:$('rate2').value,years:$('years').value,down:$('down').value,showYield:$('card-yield').checked,showPay:$('card-pay').checked,badge:badge,caption:edited?$('caption').value:''};
 }
 function refreshCount(){
@@ -1873,7 +1885,7 @@ function resetProperty(){
   document.querySelector('input[name="deal"][value="sale"]').checked=true;
   document.querySelector('input[name="ptype"][value="คอนโด"]').checked=true;
   $('unit').value='ตร.ม.';
-  ['name','price','size','bed','bath','floor','high','value','exp-rent'].forEach(function(k){$(k).value='';});
+  ['name','price','size','bed','bath','floor','hall','kitchen','high','value','exp-rent'].forEach(function(k){$(k).value='';});
   $('rate').value='3.5';$('promo-years').value='';$('rate2').value='';syncPresets();$('years').value='30';$('down').value='0';$('card-yield').checked=false;$('card-pay').checked=true;badge=0;showBadge();
   photos=[];photoOwner=null;last=null;edited=false;curId=null;dirty=false;
   mark('name',false);mark('price',false);$('photo-warn').hidden=true;
@@ -1893,7 +1905,7 @@ function openListing(rec){
     var a=document.querySelector('input[name="deal"][value="'+rec.deal+'"]'),b=document.querySelector('input[name="ptype"][value="'+rec.ptype+'"]');
     if(a)a.checked=true;if(b)b.checked=true;
     $('unit').value=rec.unit||'ตร.ม.';
-    ['name','price','size','bed','bath','floor','high','value'].forEach(function(k){$(k).value=rec[k]||''});
+    ['name','price','size','bed','bath','floor','hall','kitchen','high','value'].forEach(function(k){$(k).value=rec[k]||''});
     $('exp-rent').value=rec.rent||'';$('rate').value=rec.rate||'3.5';$('promo-years').value=rec.promoYears||'';$('rate2').value=rec.rate2||'';syncPresets();$('years').value=rec.years||'30';$('down').value=rec.down||'0';
     $('card-yield').checked=!!rec.showYield;$('card-pay').checked=rec.showPay!==false;badge=(rec.badge>0&&rec.badge<BADGES.length)?rec.badge:0;showBadge();
     curId=rec.id;edited=false;dirty=false;photoOwner=rec.name;last={name:rec.name,deal:radio('deal'),ptype:radio('ptype')};
