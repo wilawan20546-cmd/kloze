@@ -395,14 +395,14 @@ a.btn{display:flex;align-items:center;justify-content:center;text-align:center;t
           <span class="hint">Facebook ให้กดวางแคปชั่นเอง ส่วน LINE บนมือถือจะใส่ข้อความสรุปให้ ถ้าใช้คอมพิวเตอร์ให้กดวางในแชท</span>
         </div>
         <div class="quick">
-          <h4>เตรียมโพสต์ลงเพจ Facebook</h4>
-          <p class="hint">บันทึกรูปและคัดลอกแคปชันในครั้งเดียว แล้วอัปโหลดรูป วางแคปชัน และตั้งเวลาใน Meta Business Suite ด้วยตัวเอง ยังไม่ส่งโพสต์จาก Kloze</p>
+          <h4>เตรียมโพสต์ลงโปรไฟล์ Facebook</h4>
+          <p class="hint">บันทึกรูปและคัดลอกแคปชันในครั้งเดียว จากนั้นเปิดโปรไฟล์ Facebook สร้างโพสต์ใหม่ วางแคปชัน และแนบรูปที่บันทึกไว้ ตรวจว่าใครเห็นโพสต์ได้ก่อนกดโพสต์ Kloze ไม่ส่งโพสต์ให้เอง</p>
           <div class="f">
             <label><input type="checkbox" id="fb-reviewed"> ตรวจราคา สถานะทรัพย์ สิทธิ์ลงประกาศ และรูปถ่ายจริงแล้ว</label>
           </div>
           <div>
             <button type="button" class="btn solid" id="fb-prepare">บันทึกรูป + คัดลอกแคปชัน</button>
-            <a class="btn" href="https://business.facebook.com/latest/home" target="_blank" rel="noopener noreferrer">เปิด Meta Business Suite</a>
+            <a class="btn" href="https://www.facebook.com/me/" target="_blank" rel="noopener noreferrer">เปิดโปรไฟล์ Facebook</a>
           </div>
           <p class="hint" id="fb-prepare-status" role="status" aria-live="polite"></p>
         </div>
@@ -1433,7 +1433,7 @@ $('fb-prepare').onclick=function(){
   Promise.all([copied,saved]).then(function(r){
     out.textContent=(r[0]?'คัดลอกแคปชันแล้ว':'คัดลอกไม่สำเร็จ ใช้ปุ่มคัดลอกแคปชันหรือลองคัดลอกเอง')+
       ' · '+(r[1]?'ดาวน์โหลดรูปแล้ว':'ดาวน์โหลดไม่สำเร็จ ลองบันทึกจากแท็บโบรชัวร์')+
-      (r[0]&&r[1]?' · เปิด Meta Business Suite เพื่อเลือกเพจและตั้งเวลา':'');
+      (r[0]&&r[1]?' · เปิดโปรไฟล์ Facebook เพื่อวางแคปชัน แนบรูป และกดโพสต์':'');
     btn.disabled=false;
   });
 };
