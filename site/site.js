@@ -42,6 +42,23 @@ var CFG=window.KLOZE_SITE||{};
   document.querySelector('.hero').addEventListener('pointerleave',function(){kids.forEach(function(k){k.style.setProperty('--px','0px');k.style.setProperty('--py','0px')})});
 })();
 
+/* hero headline, second line: soft fade + slide through the phrases (all phrases share one grid cell, so layout never moves) */
+(function(){
+  var items=$$('#rot .rot-i');if(items.length<2||RM)return;
+  var cur=0,paused=false,hero=$('.hero');
+  function show(n){
+    var a=items[cur],b=items[n];
+    a.classList.remove('on');a.classList.add('out');a.setAttribute('aria-hidden','true');
+    b.classList.remove('out');b.classList.add('on');b.setAttribute('aria-hidden','false');
+    setTimeout(function(){a.classList.remove('out')},520);
+    cur=n;
+  }
+  setInterval(function(){if(paused||document.hidden)return;show((cur+1)%items.length)},3800);
+  var h1=$('.hero h1');
+  ['mouseenter','focusin'].forEach(function(e){h1.addEventListener(e,function(){paused=true})});
+  ['mouseleave','focusout'].forEach(function(e){h1.addEventListener(e,function(){paused=false})});
+})();
+
 /* showcase: real screenshots, tabs + device switch */
 (function(){
   var DESK=[['dash','ภาพรวม','/site/img/d_dash.webp','ภาพรวม: จำนวนทรัพย์ ลูกค้า และเส้นทางงานขายหกขั้นตอน'],
