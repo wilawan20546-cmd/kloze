@@ -3742,8 +3742,8 @@ function buildDoc(o){ // gathers records -> shrunk images -> html
     return Promise.all([logo?smallImg(logo,300,''):'',avatar?smallImg(avatar,240,''):'']).then(function(x){
       var showP=o.showPay!==false,showY=o.showYield!==false;
       var cd=(o.mode!=='profile'&&o.showCompare&&items.length>1)?cmpData(o.recs,as):null;
-      var contactOut=Object.assign({},ct);if(o.mode==='profile'){if(!b.showPhone)contactOut.p='';if(!b.showLine)contactOut.l=''}
-      return proposalHtml({mode:o.mode,title:o.title,intro:o.intro,bio:b.bio,customer:o.customer,items:items,compare:cd,showPay:showP,showYield:showY,showQR:o.showQR,brand:b,contact:contactOut,logo:x[0]&&/^data:/.test(x[0])?x[0]:(x[0]||''),avatar:x[1]});
+      var contactOut=Object.assign({},ct);if(o.mode==='profile'){if(!b.showPhone)contactOut.p='';if(!b.showLine)contactOut.l=''}if(o.hideContact){contactOut.p='';contactOut.l=''}
+      return proposalHtml({mode:o.mode,title:o.title,intro:o.intro,bio:b.bio,customer:o.customer,items:items,compare:cd,showPay:showP,showYield:showY,showQR:o.showQR&&!o.hideContact,brand:b,contact:contactOut,logo:x[0]&&/^data:/.test(x[0])?x[0]:(x[0]||''),avatar:x[1]});
     });
   });
 }
@@ -3812,6 +3812,43 @@ function proposalDrawer(pre){
       h('button',{type:'button',class:'btn',onclick:function(){if(!need())return;var o=opt(),txt=proposalText({name:o.customer||'ลูกค้า'},o.recs.map(function(r){return {r:r,src:'inv'}}));(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){after();msg.textContent='คัดลอกข้อความสรุปสำหรับ LINE แล้ว'},function(){msg.textContent='คัดลอกอัตโนมัติไม่ได้ ลองดาวน์โหลดไฟล์แทน'})}},['คัดลอกข้อความ LINE']),
       h('button',{type:'button',class:'textbtn',text:'บันทึกเป็นร่าง',onclick:function(){if(!need())return;after();K.toast('บันทึกร่างข้อเสนอแล้ว');if(cur==='proposals')RENDER.proposals()}})]);
     var markBtn=h('button',{type:'button',class:'btn',hidden:true,onclick:function(){var x=this;after();markSent(cur0,true).then(function(fol){celebrate(x);msg.textContent=fol?'บันทึกว่าส่งแล้ว และตั้งนัดติดตาม '+custName()+' วันที่ '+fol+' ให้แล้ว':'บันทึกว่าส่งแล้ว';x.hidden=true;if(cur==='proposals')RENDER.proposals()})}},[ico('bell',16),' ส่งให้ลูกค้าแล้ว · ตั้งนัดติดตาม']);
+    function onlineBox(){
+      var wrap=h('div',{class:'card online'}),sm=h('span',{class:'hint',role:'status'});
+      wrap.appendChild(h('h4',{text:'ลิงก์ออนไลน์'}));
+      var body=h('div');wrap.appendChild(body);
+      function note(t){clear(body);body.appendChild(h('p',{class:'hint',text:t}))}
+      function loadOnline(){return window.KlozeOnline?Promise.resolve():new Promise(function(res,rej){var sc=document.createElement('script');sc.src='/site/online.js';sc.onload=res;sc.onerror=function(){rej(new Error('x'))};document.head.appendChild(sc)})}
+      function draw(){
+        if(!/^https?:$/.test(location.protocol))return note('ลิงก์ออนไลน์ใช้ได้เมื่อเปิด Kloze จากเว็บไซต์ ตอนนี้ดาวน์โหลดเป็นไฟล์ได้ตามปกติ');
+        note('กำลังตรวจสถานะ…');
+        loadOnline().then(function(){return window.KlozeOnline.state()}).then(function(s){
+          if(s.state==='off')return note('ข้อเสนอเป็นไฟล์ที่คุณส่งให้ลูกค้าเอง ลิงก์ออนไลน์ยังไม่เปิดใช้งาน เพราะเจ้าของระบบยังไม่ได้เชื่อมต่อบริการบัญชีและฐานข้อมูล');
+          if(s.state==='out'){clear(body);body.appendChild(h('p',{class:'hint',text:'เข้าสู่ระบบเพื่อเผยแพร่ข้อเสนอเป็นลิงก์ที่ส่งให้ลูกค้าได้ และยกเลิกได้ทุกเมื่อ'}));body.appendChild(h('a',{class:'btn',href:'/login/?next=/app/',text:'เข้าสู่ระบบ'}));return}
+          if(!saved||!saved.id)return note('บันทึกร่างข้อเสนอก่อน แล้วจึงเผยแพร่เป็นลิงก์ออนไลน์ได้');
+          window.KlozeOnline.status(saved.id).then(function(st){
+            clear(body);
+            if(st.published){
+              var u=h('input',{class:'in',type:'text',readonly:'readonly',value:st.url,'aria-label':'ลิงก์ข้อเสนอออนไลน์'});
+              body.appendChild(h('p',{class:'hint',text:'เผยแพร่อยู่ ใครมีลิงก์นี้ก็เปิดดูได้'+(st.expires_at?' · หมดอายุ '+new Date(st.expires_at).toLocaleDateString('th-TH'):'')}));body.appendChild(u);
+              body.appendChild(h('div',{class:'bar'},[
+                h('button',{type:'button',class:'btn solid',text:'คัดลอกลิงก์',onclick:function(){(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(st.url):Promise.reject()).then(function(){sm.textContent='คัดลอกลิงก์แล้ว'},function(){u.select();sm.textContent='เลือกลิงก์แล้ว กดคัดลอกเอง'})}}),
+                h('a',{class:'btn',href:st.url,target:'_blank',rel:'noopener noreferrer',text:'เปิดดู'}),
+                h('button',{type:'button',class:'btn',text:'อัปเดตข้อมูลบนลิงก์',onclick:function(){go()}}),
+                h('button',{type:'button',class:'textbtn danger',text:'ยกเลิกการเผยแพร่',onclick:function(){sm.textContent='กำลังยกเลิก…';window.KlozeOnline.unpublish(saved.id).then(function(){sm.textContent='ยกเลิกการเผยแพร่แล้ว ลิงก์เดิมเปิดไม่ได้อีก';draw()},function(){sm.textContent='ยกเลิกไม่สำเร็จ ลองใหม่'})}})]));
+            }else{
+              body.appendChild(h('p',{class:'hint',text:(st.expired?'ลิงก์เดิมหมดอายุแล้ว ':'')+'เผยแพร่เป็นหน้าเว็บให้ลูกค้าเปิดดูได้โดยไม่ต้องเข้าสู่ระบบ ใครมีลิงก์ก็เปิดดูได้ และข้อเสนอจะแสดงชื่อลูกค้าที่คุณระบุ ไม่มีข้อมูลเจ้าของทรัพย์ โน้ตส่วนตัว หรือประวัติราคา ยกเลิกได้ทุกเมื่อ'}));
+              body.appendChild(h('div',{class:'bar'},[h('button',{type:'button',class:'btn solid',text:'เผยแพร่ออนไลน์',onclick:function(){go()}})]));
+            }
+          });
+        },function(){note('เชื่อมต่อบริการออนไลน์ไม่ได้ในตอนนี้ ดาวน์โหลดไฟล์แทนได้ตามปกติ')});
+      }
+      function go(){
+        if(!need())return;
+        after();sm.textContent='กำลังเผยแพร่…';
+        window.KlozeOnline.publish(cur0,function(x){return buildDoc(Object.assign(opt(),x))}).then(function(r){sm.textContent='เผยแพร่แล้ว';draw()},function(e){sm.textContent=(e&&e.message==='TOO_BIG')?'ไฟล์ใหญ่เกินไป ลดจำนวนทรัพย์ในข้อเสนอแล้วลองใหม่':'เผยแพร่ไม่สำเร็จ ตรวจอินเทอร์เน็ตและการเข้าสู่ระบบแล้วลองใหม่'});
+      }
+      wrap.appendChild(sm);draw();return wrap;
+    }
     c.appendChild(h('div',{class:'grid2'},[field('ลูกค้า',cs,true),field('ชื่อข้อเสนอ',title,true)]));
     c.appendChild(h('h4',{text:'ทรัพย์ในข้อเสนอ (สูงสุด 6)'}));c.appendChild(list);
     c.appendChild(field('ข้อความถึงลูกค้า',intro,true));
@@ -3819,7 +3856,7 @@ function proposalDrawer(pre){
     c.appendChild(h('div',{class:'privacy'},[h('b',{text:'สิ่งที่ไม่ถูกใส่ในไฟล์เสมอ'}),h('p',{class:'meta',text:'ข้อมูลเจ้าของทรัพย์ เบอร์เจ้าของ โน้ตส่วนตัว ประวัติราคา และแหล่งที่มา ช่องทางติดต่อมีเฉพาะของคุณจากหน้า "แบรนด์"'})]));
     c.appendChild(h('h4',{text:'ตัวอย่าง'}));c.appendChild(prev);
     c.appendChild(actions);c.appendChild(markBtn);c.appendChild(msg);
-    c.appendChild(h('p',{class:'hint',text:'ข้อเสนอเป็นไฟล์ที่คุณส่งให้ลูกค้าเอง ลิงก์ออนไลน์ที่เปิด/ปิดการเผยแพร่ได้ ต้องมีเซิร์ฟเวอร์ ซึ่งยังไม่ได้เชื่อมต่อ'}));
+    c.appendChild(onlineBox());
     openDrawer(saved&&pre.id?'แก้ไขข้อเสนอ':'สร้างข้อเสนอลูกค้า',c,'props').classList.add('wide');
     refresh();
   });
@@ -3980,11 +4017,20 @@ function renderData(note){
     }})]),msg]));
   var OKS=[['สำรอง/กู้คืนข้อมูลเป็นไฟล์ JSON','ข้อมูลทั้งหมดในเครื่องนี้ (ทรัพย์ ลูกค้า ฟีด การตั้งค่า) กู้คืนแบบรวมข้อมูล ไม่ทับของเดิม'],['ข้อมูลอยู่ในเครื่องผู้ใช้เท่านั้น','ยังไม่มีการส่งข้อมูลทรัพย์/ลูกค้าไปเซิร์ฟเวอร์ใด จึงไม่มีข้อมูลของลูกค้าคนอื่นปนกัน (แต่ก็ไม่ซิงก์ข้ามเครื่อง)'],
     ['ข้อเสนอลูกค้า / โปรไฟล์ตัวแทน เป็นไฟล์ HTML','ไม่ใส่ข้อมูลเจ้าของ โน้ตส่วนตัว ประวัติราคา หรือแหล่งที่มา และไม่มีสคริปต์'],['บันทึกข้อผิดพลาดในเครื่อง','เก็บข้อความ error ล่าสุดไว้ในเครื่อง คัดลอกส่งทีมซัพพอร์ตได้ (ด้านล่าง)']];
-  var R=[['สมัครสมาชิก / เข้าสู่ระบบ / จัดการบัญชี','ต้องมีโปรเจกต์ Auth (เช่น Supabase) และคีย์ ยังไม่เชื่อมต่อ'],['ฐานข้อมูลคลาวด์ + แยกข้อมูลตามบัญชี + ซิงก์ข้ามเครื่อง','ต้องมีฐานข้อมูลคลาวด์พร้อม Row Level Security ที่ทดสอบแล้ว ก่อนรับลูกค้าที่จ่ายเงิน'],
+  var R=[['สมัครสมาชิก / เข้าสู่ระบบ / ฐานข้อมูลคลาวด์ / ลิงก์ข้อเสนอออนไลน์','โค้ดพร้อมแล้ว แต่เจ้าของระบบต้องสร้างโปรเจกต์ Supabase รัน SQL และใส่ URL กับ anon key ในไฟล์ตั้งค่า ดูการ์ด "บัญชีและคลาวด์" ด้านบน'],['ฐานข้อมูลคลาวด์ + แยกข้อมูลตามบัญชี + ซิงก์ข้ามเครื่อง','ต้องมีฐานข้อมูลคลาวด์พร้อม Row Level Security ที่ทดสอบแล้ว ก่อนรับลูกค้าที่จ่ายเงิน'],
     ['ชำระเงิน / แพ็กเกจสมาชิก / ขีดจำกัดการใช้งาน','ต้องเลือกผู้ให้บริการชำระเงินและ backend ตรวจสิทธิ์ ยังไม่เชื่อมต่อ'],['ลิงก์ข้อเสนอ/โปรไฟล์ออนไลน์ + เผยแพร่/ยกเลิกเผยแพร่','ต้องมี backend เก็บและเสิร์ฟหน้า ตอนนี้ส่งเป็นไฟล์แทน'],
     ['นโยบายความเป็นส่วนตัว / เงื่อนไขการใช้งาน / ช่องทางซัพพอร์ต','ต้องเป็นข้อความที่คุณหรือที่ปรึกษากฎหมายรับรอง (PDPA) และช่องทางติดต่อจริง ผมไม่ได้เขียนข้อความทางกฎหมายแทน'],
     ['ติดตามข้อผิดพลาดจากเครื่องผู้ใช้ทุกคน','ต้องมีบริการเช่น Sentry พร้อมบัญชีและความยินยอมผู้ใช้ ตอนนี้มีเฉพาะบันทึกในเครื่อง'],
     ['นำเข้าจากลิงก์ประกาศอัตโนมัติ / แหล่งข้อมูล Discover ภายนอก','ต้องมี backend และสิทธิ์ใช้ข้อมูลจากเจ้าของข้อมูล (ฟีดที่ได้รับอนุญาต หรือ API พาร์ตเนอร์)']];
+  var cloudP=h('p',{class:'hint',role:'status',text:'กำลังตรวจสถานะ…'}),cloudBar=h('div',{class:'bar'});
+  box.appendChild(h('div',{class:'card'},[h('h3',{text:'บัญชีและคลาวด์'}),cloudP,cloudBar]));
+  (function(){function lo(s){return new Promise(function(r,j){var e=document.createElement('script');e.src=s;e.onload=r;e.onerror=function(){j(new Error('x'))};document.head.appendChild(e)})}
+    if(!/^https?:$/.test(location.protocol)){cloudP.textContent='ฟีเจอร์บัญชีและคลาวด์ใช้ได้เมื่อเปิด Kloze จากเว็บไซต์ (ไม่ใช่ไฟล์ในเครื่อง) ข้อมูลของคุณยังอยู่ในเครื่องนี้ครบ';return}
+    lo('/site/online.js').then(function(){return window.KlozeOnline.state()}).then(function(s){
+      if(s.state==='off'){cloudP.textContent='ยังไม่เปิดใช้งาน เจ้าของระบบยังไม่ได้เชื่อมต่อบริการบัญชีและฐานข้อมูล ข้อมูลของคุณยังอยู่ในเครื่องนี้และใช้งานได้ครบตามปกติ';return}
+      if(s.state==='out'){cloudP.textContent='เข้าสู่ระบบเพื่อสำรองข้อมูลขึ้นคลาวด์ เผยแพร่ข้อเสนอเป็นลิงก์ และใช้ข้อมูลหลายเครื่อง ข้อมูลในเครื่องนี้ไม่ถูกลบ';cloudBar.appendChild(h('a',{class:'btn solid',href:'/login/?next=/account/',text:'เข้าสู่ระบบ'}));cloudBar.appendChild(h('a',{class:'btn',href:'/register/',text:'สมัครสมาชิก'}));return}
+      cloudP.textContent='เข้าสู่ระบบอยู่ในชื่อ '+s.email+' · ย้ายข้อมูลจากเครื่องนี้ขึ้นคลาวด์ จัดการโปรไฟล์ และลบบัญชีได้ที่หน้าบัญชี';cloudBar.appendChild(h('a',{class:'btn solid',href:'/account/',text:'จัดการบัญชีและย้ายข้อมูล'}));
+    },function(){cloudP.textContent='ยังไม่เปิดใช้งาน ข้อมูลของคุณยังอยู่ในเครื่องนี้และใช้งานได้ครบตามปกติ'})})();
   box.appendChild(h('div',{class:'card'},[h('h3',{text:'สถานะความพร้อมเชิงพาณิชย์'}),h('p',{class:'hint',text:'ส่วนที่ต้องใช้เซิร์ฟเวอร์หรือบัญชีภายนอก ยังไม่ถูกจำลองในแอป นี่คือสถานะจริง เป้าหมาย Paid Beta 31 ธ.ค. 2569 ต้องผ่านรายการ "ยังไม่เชื่อมต่อ" ด้านล่างก่อนรับเงิน'}),
     h('h4',{text:'ทำงานจริงแล้ว'}),h('ul',{class:'ready'},OKS.map(function(x){return h('li',{},[h('b',{text:x[0]}),h('span',{class:'chip ok',text:'ใช้ได้'}),h('span',{class:'meta',text:x[1]})])})),
     h('h4',{text:'ยังไม่เชื่อมต่อ'}),h('ul',{class:'ready'},R.map(function(x){return h('li',{},[h('b',{text:x[0]}),h('span',{class:'chip warn',text:'ยังไม่เชื่อมต่อ'}),h('span',{class:'meta',text:'ขาดอะไร: '+x[1]})])}))]));

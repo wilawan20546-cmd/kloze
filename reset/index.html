@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="th" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตั้งรหัสผ่านใหม่ · Kloze</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8FCFD">
+<link rel="icon" href="/site/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/boot.js"></script>
+</head>
+<body class="auth-body">
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="/" aria-label="Kloze หน้าแรก">Kloze<i></i></a>
+  <span></span>
+  <div class="nav-cta"><a class="btn btn-s" href="/">กลับหน้าแรก</a><a class="btn btn-p btn-s" href="/app/">เปิด Kloze</a></div>
+</div></header>
+<main id="main" class="auth-wrap">
+  <section class="auth-card" aria-labelledby="h-auth">
+    <h1 id="h-auth">ตั้งรหัสผ่านใหม่</h1>
+    <p class="auth-sub">เปิดหน้านี้จากลิงก์ในอีเมลเท่านั้น แล้วตั้งรหัสผ่านใหม่อย่างน้อย 8 ตัวอักษร</p>
+    <div class="auth-notice" id="auth-notice" role="note"><strong>ระบบบัญชียังไม่เปิดใช้งาน</strong> เจ้าของระบบยังไม่ได้เชื่อมต่อบริการบัญชีและฐานข้อมูล หน้านี้จึงยังใช้งานไม่ได้</div>
+    <form id="pw-form" data-mode="reset" novalidate>
+      <label for="f-pw">รหัสผ่านใหม่</label><input id="f-pw" name="password" type="password" autocomplete="new-password" disabled>
+      <label for="f-pw2">ยืนยันรหัสผ่านใหม่</label><input id="f-pw2" name="confirm" type="password" autocomplete="new-password" disabled>
+      <button class="btn btn-p auth-btn" id="pw-submit" type="submit" disabled aria-disabled="true">บันทึกรหัสผ่านใหม่</button>
+      <p class="auth-msg" id="pw-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="auth-alt"><a href="/forgot/">ขอลิงก์ใหม่</a> · <a href="/login/">เข้าสู่ระบบ</a></p>
+  </section>
+  <aside class="auth-art" aria-hidden="true"><img src="/site/img/scene-condo.svg" alt="" width="800" height="600"></aside>
+</main>
+<script src="/site/config.js"></script>
+<script src="/site/auth.js"></script>
+<script src="/site/cloud.js"></script>
+<script src="/site/pw-pages.js"></script>
+</body>
+</html>

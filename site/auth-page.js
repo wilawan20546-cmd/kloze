@@ -30,9 +30,12 @@
     p.then(function (r) {
       form.elements.password.value = ''; if (form.elements.confirm) form.elements.confirm.value = '';
       btn.disabled = false;
-      if (r && r.error) { say(r.error === 'AUTH_NOT_CONFIGURED' ? 'ระบบบัญชียังไม่เปิดใช้งาน' : 'ดำเนินการไม่สำเร็จ ลองใหม่อีกครั้ง', 'err'); return; }
+      if (r && r.error) { say(r.error === 'AUTH_NOT_CONFIGURED' ? 'ระบบบัญชียังไม่เปิดใช้งาน' : (r.message || 'ดำเนินการไม่สำเร็จ ลองใหม่อีกครั้ง'), 'err'); return; }
+      if (r && r.notice) { say(r.notice, 'ok'); form.reset(); return; }
       say(mode === 'register' ? 'สมัครสำเร็จ' : 'เข้าสู่ระบบสำเร็จ', 'ok');
-      if (r && r.redirect && /^\/[^\/]/.test(r.redirect)) location.assign(r.redirect);
+      var nx = new URLSearchParams(location.search).get('next');
+      var to = nx && /^\/(?![\/\\])[A-Za-z0-9\/_.\-?=&%#]*$/.test(nx) ? nx : (r && r.redirect);
+      if (to && /^\/(?![\/\\])/.test(to)) location.assign(to);
     });
   });
 })();
