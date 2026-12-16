@@ -50,7 +50,7 @@ var CFG=window.KLOZE_SITE||{};
     var a=items[cur],b=items[n];
     a.classList.remove('on');a.classList.add('out');a.setAttribute('aria-hidden','true');
     b.classList.remove('out');b.classList.add('on');b.setAttribute('aria-hidden','false');
-    setTimeout(function(){a.classList.remove('out')},520);
+    setTimeout(function(){a.classList.remove('out')},560);
     cur=n;
   }
   setInterval(function(){if(paused||document.hidden)return;show((cur+1)%items.length)},3800);
