@@ -12,7 +12,7 @@
 <title>Kloze · Property Closing Studio</title>
 <meta name="claude:search" content="เครื่องมือภาษาไทยสำหรับนายหน้าอสังหาริมทรัพย์ พิมพ์รายละเอียดทรัพย์แล้วโบรชัวร์ลูกค้าอัปเดตทันที พร้อมแคปชั่น Facebook สคริปต์ TikTok/Reels ค่างวดสินเชื่อและ Gross Rental Yield ใส่รูปทรัพย์และโลโก้บริษัทได้ มีปุ่มคัดลอกแล้วเปิด Facebook, TikTok หรือแชร์เข้า LINE วางข้อความจากโน้ต LINE แล้วแยกข้อมูลเข้าช่องให้อัตโนมัติ บันทึกรายการทรัพย์ไว้แก้ไขภายหลัง โบรชัวร์สไตล์แมกกาซีนพร้อม QR เพิ่มเพื่อน LINE ธีมสีพาสเทล Kloze property closing studio for real estate agents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* pastel desk holds the form; the output is a white sheet lying on it. 42/58 from 940px. Inter draws digits, Plex draws Thai.
    --accent is the pastel fill (dark text on it); --aink is the deeper tone used for text, links and focus rings on white */
@@ -79,7 +79,7 @@ fieldset{border:0;min-width:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body data-view="dash">
 
 <style>
 .top{max-width:1280px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
@@ -101,7 +101,7 @@ main{max-width:1280px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:24px;
   </div>
 </header>
 <nav id="views" class="views" aria-label="เมนูหลัก"></nav>
-<main>
+<main hidden>
 
 <style>
 .group{padding:26px 2px 32px;border-bottom:1px solid var(--line);display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
@@ -392,7 +392,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-align:center;t
   <div class="pane" role="tabpanel" id="p-card" aria-labelledby="t-card">
     <div class="block">
       <div class="tools">
-        <div class="themes" id="themes" role="group" aria-label="สีของโบรชัวร์และหน้าแอป"></div>
+        <div class="themes" id="themes" role="group" aria-label="สีของโบรชัวร์"></div>
       </div>
       <div class="switches">
         <label class="sw" id="sw-pay" for="card-pay"><input type="checkbox" role="switch" id="card-pay" checked><span>แสดงยอดผ่อนต่อเดือนบนโบรชัวร์</span></label>
@@ -510,6 +510,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-align:center;t
   </div>
 </section>
 </main>
+<section class="view" id="v-dash" hidden aria-label="ภาพรวม"></section>
 <section class="view" id="v-props" hidden aria-label="ทรัพย์ของฉัน"></section>
 <section class="view" id="v-import" hidden aria-label="นำเข้า"></section>
 <section class="view" id="v-customers" hidden aria-label="ลูกค้า"></section>
@@ -527,6 +528,296 @@ a.btn{display:flex;align-items:center;justify-content:center;text-align:center;t
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<style id="k3">
+/* =====================================================================
+   KLOZE V3 · Pastel Creative design system
+   Tokens first, then components. Brochure themes keep working: they draw on canvas, the page chrome uses these tokens.
+   ===================================================================== */
+body{
+  --k-lav:#DCD2FA;--k-blush:#F9DCE5;--k-peach:#FFDBD2;--k-mint:#D3EEE2;--k-sky:#D6E8FF;--k-butter:#FFF0BC;
+  --k-bg:#FAF9FF;--k-surface:#FFFFFF;--k-ink:#393244;--k-sub:#756B82;--k-primary:#7861AD;--k-primary-ink:#5B4795;
+  --k-line:#ECE6F8;--k-line2:#DCD3F0;--k-r:20px;--k-r2:14px;--k-dur:220ms;--k-ease:cubic-bezier(.22,.8,.3,1);
+  --k-sh:0 1px 2px rgba(57,50,68,.04),0 10px 28px -12px rgba(120,97,173,.22);--k-sh2:0 2px 4px rgba(57,50,68,.05),0 18px 38px -14px rgba(120,97,173,.34);
+  --mc:var(--k-lav);--mi:#6A55A8;--ms:#F3EFFD;
+  /* map onto the variables the existing components already use, so Studio and forms follow the new palette */
+  --desk:var(--k-bg);--card:var(--k-surface);--ink:var(--k-ink);--sub:var(--k-sub);--line:var(--k-line);--line2:var(--k-line2);
+  --accent:var(--k-primary);--on:#fff;--aink:var(--k-primary-ink);--tint:#F4F0FD;--ph:#8A8197;--r:14px;--ease:var(--k-ease);--danger:#B3345A;
+  font-family:'Plus Jakarta Sans','IBM Plex Sans Thai','Noto Sans Thai',system-ui,sans-serif;color:var(--k-ink);background:var(--k-bg);
+}
+body[data-view="dash"]{--mc:#DCD2FA;--mi:#6A55A8;--ms:#F3EFFD}
+body[data-view="studio"]{--mc:#FFDBD2;--mi:#B5543A;--ms:#FFF1ED}
+body[data-view="props"],body[data-view="import"]{--mc:#D6E8FF;--mi:#2F67A8;--ms:#EDF4FF}
+body[data-view="discover"]{--mc:#D3EEE2;--mi:#23785A;--ms:#EBF8F2}
+body[data-view="customers"]{--mc:#F9DCE5;--mi:#B2476F;--ms:#FDEFF3}
+body[data-view="data"]{--mc:#DCD2FA;--mi:#6A55A8;--ms:#F3EFFD}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 40vmax at 8% -8%,rgba(220,210,250,.55),transparent 60%),radial-gradient(48vmax 34vmax at 104% 6%,rgba(255,219,210,.42),transparent 62%),radial-gradient(52vmax 36vmax at 80% 108%,rgba(211,238,226,.45),transparent 62%),radial-gradient(40vmax 28vmax at -6% 92%,rgba(214,232,255,.5),transparent 60%)}
+h1 b,h2,h3,.gprice,.stat b,.hero h2{font-family:'Plus Jakarta Sans','IBM Plex Sans Thai',sans-serif}
+h1 b{font-weight:800;letter-spacing:-.05em}
+h1 i{background:linear-gradient(135deg,#7861AD,#F4A9C0);width:10px;height:10px}
+h1 span{color:var(--k-sub);font-family:'Plus Jakarta Sans',sans-serif}
+.top{padding-top:18px}
+.textbtn{color:var(--k-primary-ink)}
+
+/* ---------- controls ---------- */
+.btn{border-radius:14px;border:1px solid var(--k-line2);background:#fff;font-weight:600;transition:transform var(--k-dur) var(--k-ease),box-shadow var(--k-dur) var(--k-ease),background-color var(--k-dur),border-color var(--k-dur)}
+.btn:hover{border-color:var(--k-primary);box-shadow:0 6px 16px -8px rgba(120,97,173,.5)}
+.btn:active{transform:scale(.97);box-shadow:none}
+.btn.solid{background:linear-gradient(180deg,#8570BA,#7861AD);border-color:#7861AD;color:#fff;box-shadow:0 8px 18px -8px rgba(120,97,173,.65)}
+.btn.solid:hover{filter:brightness(1.05);box-shadow:0 10px 22px -8px rgba(120,97,173,.75)}
+.btn.small{border-radius:12px}
+.btn .ico{margin-right:6px;vertical-align:-4px}
+.ico{flex:none}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:0;background:transparent;color:var(--k-sub);transition:background-color var(--k-dur),transform var(--k-dur)}
+.iconbtn:hover{background:var(--k-bg);color:var(--k-ink)}.iconbtn:active{transform:scale(.92)}
+.in{border-radius:14px;border:1px solid var(--k-line2);background:#fff;transition:border-color var(--k-dur),box-shadow var(--k-dur)}
+.in:focus{border-color:var(--k-primary);box-shadow:0 0 0 4px rgba(120,97,173,.16)}
+.seg{border-radius:16px;background:#fff;border-color:var(--k-line2)}
+.seg::before{border-radius:13px;background:linear-gradient(180deg,#8570BA,#7861AD)}
+.seg input:checked+span{color:#fff}
+.subtab[aria-pressed="true"],.hook[aria-pressed="true"],.bchip[aria-pressed="true"],.pchip[aria-pressed="true"]{color:#fff}
+.sw input:checked{background:var(--k-primary)}
+.chk input{accent-color:var(--k-primary)}
+.chipbtn,.segx button,.vt button{border:1px solid var(--k-line2);background:#fff;color:var(--k-ink);font-weight:600;font-size:13.5px;min-height:44px;padding:6px 14px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;transition:all var(--k-dur) var(--k-ease)}
+.chipbtn:hover,.segx button:hover,.vt button:hover{border-color:var(--k-primary)}
+.chipbtn:active,.segx button:active,.vt button:active{transform:scale(.96)}
+.chipbtn[aria-pressed="true"]{background:var(--k-blush);border-color:#F2B8CB;color:#9A3A5E}
+.chipbtn[aria-pressed="true"] .ico{fill:currentColor}
+.segx{display:inline-flex;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--k-line2);gap:4px}
+.segx button{border:0;min-height:40px}
+.segx button[aria-pressed="true"]{background:var(--mc);color:var(--mi)}
+.vt{display:inline-flex;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--k-line2);gap:2px}
+.vt button{border:0;padding:6px 12px;min-height:40px;color:var(--k-sub)}
+.vt button[aria-pressed="true"]{background:var(--mc);color:var(--mi)}
+
+/* ---------- navigation: floating pastel pill with a sliding indicator ---------- */
+.views{position:sticky;top:8px;z-index:30;width:fit-content;margin:10px auto 6px;padding:5px;gap:2px;border-radius:999px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--k-line);box-shadow:var(--k-sh);overflow-x:auto;max-width:calc(100% - 24px)}
+.vind{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;z-index:0;transition:transform .34s var(--k-ease),width .34s var(--k-ease),background-color .34s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.vtab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--k-sub);padding:6px 16px 6px 13px;min-height:44px;font-weight:600;font-size:14px;border-radius:999px;transition:color var(--k-dur)}
+.vtab .ico{color:var(--ci);transition:transform var(--k-dur) var(--k-ease)}
+.vtab:hover{color:var(--k-ink);border:0}.vtab:hover .ico{transform:translateY(-1px) scale(1.08)}
+.vtab:active{transform:scale(.96)}
+.vtab[aria-current="page"]{background:transparent;color:var(--k-ink);font-weight:700}
+.view,main{animation:none}
+.vin{animation:vin .32s var(--k-ease) both}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- surfaces ---------- */
+.card{border:1px solid var(--k-line);border-radius:var(--k-r);box-shadow:var(--k-sh);background:#fff;padding:20px}
+.card h3{font-size:16px;font-weight:700}
+.vwrap{max-width:980px}.vwrap.wide{max-width:1180px}
+.vhead{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:22px 24px;border-radius:var(--k-r);background:linear-gradient(120deg,var(--ms) 0%,var(--mc) 160%);border:1px solid rgba(255,255,255,.8);box-shadow:var(--k-sh);overflow:hidden;min-height:112px}
+.vh-t{display:flex;gap:14px;align-items:center;min-width:0;position:relative;z-index:1;max-width:620px}
+.vh-ic{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:16px;background:#fff;color:var(--mi);box-shadow:0 6px 16px -8px rgba(57,50,68,.3)}
+.vhead h2{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.vhead p{font-size:13.5px;color:var(--k-sub);line-height:1.65;margin-top:2px}
+.vhead .bar{position:relative;z-index:1}
+.vh-art{position:absolute;right:8px;bottom:-6px;width:210px;opacity:.95;pointer-events:none}
+.vh-art svg,.illo svg{display:block;width:100%;height:auto}
+.illo{display:block}
+@media (max-width:760px){.vh-art{width:120px;right:-6px;opacity:.55}.vhead{padding:18px}.vh-t{max-width:none}}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar .in{width:auto;flex:1 1 150px;min-height:46px;padding:8px 14px;font-size:14.5px}
+.toolbar input[type=search]{flex:2 1 220px}
+.toolbar select.in{flex:0 1 150px}
+.toolbar.disc input[type=text],.toolbar.disc input[type=number]{flex:0 1 110px}
+.empty-state{display:grid;justify-items:center;gap:6px;text-align:center;padding:26px 14px}
+.empty-state .illo{width:min(220px,64%)}
+.empty-state b{font-size:16px;font-weight:700;margin-top:4px}
+.empty-state p{color:var(--k-sub);font-size:14px;max-width:360px}
+.bar.c{justify-content:center;margin-top:8px}
+.bar.sep{border-top:1px dashed var(--k-line2);padding-top:12px;margin-top:6px}
+.warnbox{border-radius:var(--k-r2)}
+.chip{border-radius:999px;background:var(--ms);border:0;color:var(--mi);font-weight:600;padding:2px 11px}
+.chip.ok{background:var(--k-mint);color:#1D6247}.chip.warn{background:var(--k-butter);color:#7A5A00}
+.chip.st-sold,.chip.st-rented{background:#EFEBF5;color:#6B6378}
+.chip.stg{display:inline-flex;align-items:center;gap:6px;background:var(--sc);color:#393244}
+.chip.stg i{width:8px;height:8px;border-radius:50%;background:rgba(57,50,68,.45)}
+.chip.fol{display:inline-flex;align-items:center;gap:4px}.chip.fol.soon{background:var(--k-peach);color:#8C3F2A}.chip.fol.warn{background:#FBD3DF;color:#8F2147}
+
+/* ---------- photo-first cards ---------- */
+.gridlist{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.gridlist.rows{grid-template-columns:1fr}
+.gridlist .full{grid-column:1/-1}
+.gcard{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--k-r);border:1px solid var(--k-line);box-shadow:var(--k-sh);overflow:hidden;opacity:0;animation:pop .36s var(--k-ease) var(--d,0ms) forwards;transition:transform var(--k-dur) var(--k-ease),box-shadow var(--k-dur) var(--k-ease)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@media (hover:hover){.gcard:hover,.bt:hover{transform:translateY(-4px);box-shadow:var(--k-sh2)}}
+.gcard.dim{filter:saturate(.7)}
+.gm{position:relative;margin:8px 8px 0;border-radius:calc(var(--k-r) - 6px);overflow:hidden;background:var(--ms);cursor:pointer}
+.gb{display:grid;gap:4px;padding:12px 16px 16px;flex:1;align-content:start}
+.gprice{font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--k-ink);line-height:1.3}
+.gname{font-weight:700;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta.loc{display:flex;align-items:center;gap:4px}
+.gb .chips{margin-top:6px}
+.gb .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.gb .btns .btn{min-height:44px;padding:6px 14px;font-size:14px;flex:1 1 auto}
+.gbadge{position:absolute;left:10px;top:10px;padding:3px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.92);color:var(--k-ink);box-shadow:0 4px 10px -4px rgba(57,50,68,.3)}
+.gbadge.ok{background:var(--k-mint);color:#1D6247}.gbadge.done{background:#EFEBF5;color:#6B6378}
+.gsrc{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,255,255,.92);color:var(--k-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favbtn{position:absolute;right:8px;top:8px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#B7AFC4;box-shadow:0 4px 12px -4px rgba(57,50,68,.3);transition:transform var(--k-dur) var(--k-ease),color var(--k-dur)}
+.favbtn:hover{transform:scale(1.08)}.favbtn:active{transform:scale(.9)}
+.favbtn .ico{fill:none}.favbtn[aria-pressed="true"]{color:#E4668E}.favbtn[aria-pressed="true"] .ico{fill:currentColor}
+.favbtn.pop .ico{animation:heart .5s var(--k-ease)}
+@keyframes heart{0%{transform:scale(1)}35%{transform:scale(1.55) rotate(-8deg)}65%{transform:scale(.9)}100%{transform:scale(1)}}
+.gridlist.list{grid-template-columns:1fr;gap:12px}
+.gridlist.list .gcard{flex-direction:row;align-items:stretch}
+.gridlist.list .gm{width:200px;flex:none;margin:8px}
+.gridlist.list .car-t{aspect-ratio:4/3}
+@media (max-width:640px){.gridlist{grid-template-columns:1fr}.gridlist.list .gm{width:116px}.gridlist.list .gb{padding:10px 12px 12px}.gridlist.list .gprice{font-size:17px}}
+
+/* images, skeleton, carousel */
+.pic{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:var(--ms)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .3s}
+.pic.loading img{opacity:0}
+.pic.loading::after,.skel .sk-m::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.75) 50%,transparent 80%);transform:translateX(-100%);animation:shimmer 1.3s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.pic.ph{display:grid;place-items:center;color:#B8AED3;background:linear-gradient(135deg,var(--ms),var(--mc))}
+.car{position:relative;aspect-ratio:4/3;background:var(--ms);border-radius:inherit;overflow:hidden}
+.dcontent>.car{border-radius:var(--k-r2);aspect-ratio:16/10}
+.car-t{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car-t::-webkit-scrollbar{display:none}
+.car-s{flex:0 0 100%;scroll-snap-align:center;height:100%}
+.car>.pic{position:absolute;inset:0}
+.car-b{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--k-ink);box-shadow:0 4px 12px -4px rgba(57,50,68,.35);opacity:0;transition:opacity var(--k-dur),transform var(--k-dur)}
+.car-b.l{left:8px}.car-b.r{right:8px}
+.car:hover .car-b,.car:focus-within .car-b{opacity:1}
+@media (hover:none){.car-b{display:none}}
+.car-b:active{transform:translateY(-50%) scale(.9)}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;z-index:2;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 1px 3px rgba(57,50,68,.3);transition:all var(--k-dur)}
+.dots i.on{width:18px;border-radius:4px;background:#fff}
+.skel{opacity:1;animation:none}
+.skel .sk-m{position:relative;overflow:hidden;margin:8px 8px 0;border-radius:calc(var(--k-r) - 6px);aspect-ratio:4/3;background:var(--ms)}
+.skel .sk-b{display:grid;gap:10px;padding:16px}
+.skel .sk-b i{display:block;height:14px;border-radius:7px;background:var(--ms)}.skel .sk-b i:nth-child(1){width:50%;height:20px}.skel .sk-b i:nth-child(3){width:70%}
+.gridlist.rows .skel{min-height:84px}.gridlist.rows .skel .sk-m{display:none}
+
+/* ---------- slide-over drawer ---------- */
+.dback{position:fixed;inset:0;z-index:60;background:rgba(57,50,68,.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .28s}
+.dback.on{opacity:1}
+.drawer{position:fixed;z-index:61;top:0;right:0;bottom:0;width:min(520px,100%);display:flex;flex-direction:column;background:#fff;border-radius:var(--k-r) 0 0 var(--k-r);box-shadow:-20px 0 50px -20px rgba(57,50,68,.35);transform:translateX(104%);transition:transform .32s var(--k-ease)}
+.drawer.on{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 12px 22px;background:linear-gradient(120deg,var(--ms),var(--mc) 170%);border-radius:var(--k-r) 0 0 0}
+.dhead h3{font-size:17px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.dbody{overflow:auto;padding:18px 22px 32px;flex:1;-webkit-overflow-scrolling:touch}
+.dcontent{display:grid;gap:14px}
+.dcontent h4{font-size:14px;font-weight:700;color:var(--k-primary-ink);margin-top:6px}
+.dsum{display:grid;gap:2px}
+.hl ul{margin:6px 0 0 18px;font-size:14px;line-height:1.8}
+@media (max-width:640px){.drawer{top:auto;width:100%;max-height:92vh;border-radius:var(--k-r) var(--k-r) 0 0;transform:translateY(104%)}.dhead{border-radius:var(--k-r) var(--k-r) 0 0}}
+
+/* ---------- customers ---------- */
+.crows{list-style:none;display:grid;gap:8px}
+.crow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--k-line);border-radius:var(--k-r2);background:#fff;cursor:pointer;opacity:0;animation:pop .32s var(--k-ease) var(--d,0ms) forwards;transition:transform var(--k-dur) var(--k-ease),box-shadow var(--k-dur),border-color var(--k-dur)}
+@media (hover:hover){.crow:hover{transform:translateY(-2px);box-shadow:var(--k-sh);border-color:#F2B8CB}}
+.crow:focus-visible{outline:2px solid var(--k-primary);outline-offset:2px}
+.av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FDE9EF,#F3BDD0);color:#8F2147;font-weight:800}
+.cm{min-width:0;display:grid}.cm b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cm .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+@media (max-width:640px){.crow{grid-template-columns:42px minmax(0,1fr)}.crow .cc{grid-column:2;justify-content:flex-start}.crow .btn{grid-column:2;justify-self:start}}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.bcol{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:var(--k-r);background:color-mix(in srgb,var(--sc) 38%,#fff);border:2px dashed transparent;min-height:180px;transition:border-color var(--k-dur),background-color var(--k-dur)}
+.bcol.over{border-color:var(--k-primary);background:color-mix(in srgb,var(--sc) 62%,#fff)}
+.bcol>header{display:flex;align-items:center;gap:8px;padding:2px 6px}.bcol>header i{width:10px;height:10px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 3px rgba(255,255,255,.8)}.bcol>header b{font-weight:700;font-size:14px}.bcol>header em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:700;background:#fff;border-radius:999px;padding:0 9px;color:var(--k-sub)}
+.bbody{display:grid;gap:8px;align-content:start;flex:1}
+.bempty{font-size:13px;color:var(--k-sub);text-align:center;padding:18px 6px}
+.kcard{display:grid;gap:6px;padding:12px;border-radius:var(--k-r2);background:#fff;box-shadow:0 2px 10px -4px rgba(57,50,68,.18);cursor:grab;transition:transform var(--k-dur) var(--k-ease),box-shadow var(--k-dur),opacity var(--k-dur);animation:pop .3s var(--k-ease) both}
+.kcard:active{cursor:grabbing}
+.kcard.dragging{opacity:.55;transform:rotate(1.5deg) scale(1.02);box-shadow:var(--k-sh2)}
+.kt{display:flex;gap:8px;align-items:center}.kt .av{width:32px;height:32px;font-size:13px}.kt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kcard .meta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kb{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kb .mv{width:auto;min-height:36px;padding:2px 8px;font-size:12.5px;border-radius:10px;border:1px solid var(--k-line2);background:#fff;max-width:130px}
+.mlist li{grid-template-columns:44px 56px minmax(0,1fr)}
+.mth{display:block;width:56px;height:56px;border-radius:12px;overflow:hidden}
+.matches .btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- dashboard bento ---------- */
+.bentowrap{max-width:1180px;margin:0 auto}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.bt{position:relative;background:#fff;border:1px solid var(--k-line);border-radius:var(--k-r);box-shadow:var(--k-sh);padding:20px;min-width:0;opacity:0;animation:pop .4s var(--k-ease) var(--d,0ms) forwards;transition:transform var(--k-dur) var(--k-ease),box-shadow var(--k-dur) var(--k-ease)}
+.bt h3{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.bt-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hero{grid-column:span 8;grid-row:span 2;display:flex;align-items:stretch;gap:12px;overflow:hidden;background:linear-gradient(125deg,#F3EFFD 0%,#DCD2FA 62%,#F9DCE5 130%);border-color:#fff;padding:28px}
+.hero-t{display:grid;gap:8px;align-content:center;position:relative;z-index:1;max-width:420px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--k-primary-ink);text-transform:uppercase}
+.hero h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.hero p{color:var(--k-ink);opacity:.8;font-size:14.5px}
+.hero-paste{display:grid;gap:8px;margin-top:8px}
+.hero-paste .in{background:rgba(255,255,255,.88);min-height:72px;font-size:14.5px}
+.hero-art{position:absolute;right:-4px;bottom:-6px;width:min(50%,380px);pointer-events:none}
+.stat{grid-column:span 2;text-align:left;display:flex;flex-direction:column;gap:4px;border:0;font:inherit;cursor:pointer;min-height:132px;justify-content:flex-end;padding:16px 18px}
+.stat .sl{font-size:12.5px;font-weight:700;color:rgba(57,50,68,.72);line-height:1.4}
+.stat b{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}
+.stat .ss{font-size:12.5px;color:rgba(57,50,68,.65);line-height:1.4}
+.s-sky{background:linear-gradient(160deg,#EDF4FF,#D6E8FF)}.s-mint{background:linear-gradient(160deg,#EBF8F2,#D3EEE2)}.s-butter{background:linear-gradient(160deg,#FFF9DF,#FFF0BC)}.s-blush{background:linear-gradient(160deg,#FDEFF3,#F9DCE5)}
+.stat:nth-of-type(1){grid-column:span 2}
+.qa{grid-column:span 4}
+.qa h3{margin-bottom:10px}
+.qa-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qb{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:0;border-radius:var(--k-r2);background:color-mix(in srgb,var(--mc) 55%,#fff);color:var(--k-ink);font-weight:700;font-size:14px;text-align:left;transition:transform var(--k-dur) var(--k-ease),box-shadow var(--k-dur)}
+.qb:hover{box-shadow:0 8px 18px -10px rgba(57,50,68,.4);transform:translateY(-2px)}.qb:active{transform:scale(.97)}
+.qi{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#fff;color:var(--mi);flex:none}
+.chart{grid-column:span 4}
+.chart .hint{margin:-2px 0 6px}
+.hbar{display:grid;grid-template-columns:76px minmax(0,1fr) 28px;gap:10px;align-items:center;margin-top:10px;font-size:13.5px}
+.hbar i{display:block;height:14px;border-radius:7px;background:#F6F3FC;overflow:hidden}.hbar u{display:block;height:100%;border-radius:7px;animation:grow .7s var(--k-ease) both}
+@keyframes grow{from{width:0!important}}
+.hbar em{font-style:normal;font-weight:800;text-align:right}
+.wk{display:block;width:100%;height:auto;margin-top:8px}.wk rect{animation:rise .6s var(--k-ease) both;transform-origin:bottom;transform-box:fill-box}
+@keyframes rise{from{transform:scaleY(0)}}
+.donutw{display:flex;gap:16px;align-items:center;margin-top:6px}.donut{width:112px;flex:none}
+.legend{list-style:none;display:grid;gap:6px;font-size:13.5px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.recent{grid-column:span 7}.follow{grid-column:span 5}
+.rlist,.flist{list-style:none;display:grid;gap:8px}
+.rrow,.frow{width:100%;display:flex;align-items:center;gap:12px;padding:8px;border:0;border-radius:var(--k-r2);background:transparent;text-align:left;transition:background-color var(--k-dur),transform var(--k-dur)}
+.rrow:hover,.frow:hover{background:var(--k-bg)}.rrow:active,.frow:active{transform:scale(.99)}
+.rth{width:56px;height:56px;flex:none;border-radius:14px;overflow:hidden}
+.rt{display:grid;min-width:0;flex:1}.rt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rt .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .fd{min-width:84px;font-size:12.5px;font-weight:700;color:var(--k-sub)}.frow.late .fd{color:#B3345A}.frow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pipe{display:flex;gap:4px;margin-top:14px;border-radius:12px;overflow:hidden}.pipe span{padding:6px 8px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#393244;min-width:0}
+.chart.w6{grid-column:span 6}
+.bk{grid-column:span 6;display:flex;align-items:center;gap:14px;background:var(--ms);padding:14px 20px;color:var(--mi);flex-wrap:wrap}
+.bk div{flex:1;min-width:200px;color:var(--k-ink)}.bk p{font-size:13px;color:var(--k-sub)}.bk.warn{background:var(--k-butter);color:#7A5A00}
+@media (max-width:1020px){.hero{grid-column:span 12;grid-row:auto}.stat,.stat:nth-of-type(1){grid-column:span 3}.qa{grid-column:span 12}.chart{grid-column:span 6}.recent,.follow{grid-column:span 12}.chart.w6,.bk{grid-column:span 12}}
+@media (max-width:640px){.bento{gap:12px}.stat,.stat:nth-of-type(1){grid-column:span 6;min-height:112px}.chart{grid-column:span 12}.hero{padding:20px}.hero-art{opacity:.35;width:75%}.bt{padding:16px}}
+
+/* ---------- Studio: peach, like a creative desk ---------- */
+body[data-view="studio"] main h2{display:inline;background:linear-gradient(transparent 62%,var(--k-peach) 62%);padding:0 4px;margin:0 -4px;font-weight:800;letter-spacing:-.01em;font-family:'Plus Jakarta Sans','IBM Plex Sans Thai',sans-serif}
+.sheet{border-radius:var(--k-r);border:1px solid var(--k-line);box-shadow:var(--k-sh);background:#fff}
+.tabs{background:linear-gradient(180deg,#FFF1ED,#fff);border-radius:var(--k-r) var(--k-r) 0 0;border-bottom-color:#FFE3DB}
+.tabs::after{height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#F7A692,#F4A9C0)}
+.tabs button{font-weight:600}.tabs button[aria-selected="true"]{color:#B5543A;font-weight:700}
+.paste{background:linear-gradient(135deg,#FFF1ED,#FFF9F7);border-radius:var(--k-r);padding:20px;margin-bottom:10px;border:1px dashed #F6C3B5}
+.paste #paste{background:#fff;border-style:dashed;border-color:#F6C3B5}
+.group{border-bottom-color:var(--k-line)}
+.slot{border-radius:16px;border-color:var(--k-line);transition:transform var(--k-dur) var(--k-ease),box-shadow var(--k-dur),border-color var(--k-dur)}
+button.slot{background:#FFF9F7;border:1.5px dashed #F6C3B5;color:var(--k-sub)}button.slot:hover{border-color:#F29C86;background:#FFF1ED}
+.slot[draggable="true"]{cursor:grab}.slot.dragging{opacity:.5;transform:scale(.97)}.slot.over{border-color:var(--k-primary);box-shadow:0 0 0 3px rgba(120,97,173,.22);transform:scale(1.02)}
+.themes{gap:12px}
+.themes label span{flex-direction:column;align-items:stretch;gap:0;padding:0;min-width:128px;border-radius:16px;overflow:hidden;border:2px solid var(--k-line);background:#fff;font-weight:600;font-size:13px;text-align:center}
+.themes label span::before{content:"";display:block;height:44px;background:linear-gradient(135deg,var(--t1),var(--t2) 60%,var(--t3))}
+.themes label i{display:none}
+.themes label span{padding-bottom:8px}
+.themes input:checked+span{border-color:var(--k-primary);box-shadow:0 0 0 3px rgba(120,97,173,.2)}
+#save-status{display:inline-flex;align-items:center;gap:6px}
+#save-status.saved::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--k-mint);color:#1D6247;font-size:11px;font-weight:800}
+#save-status.pop::before{animation:heart .5s var(--k-ease)}
+.toast{background:#fff;color:var(--k-ink);border:1px solid var(--k-line2);box-shadow:0 14px 34px -12px rgba(120,97,173,.5);border-radius:16px;font-weight:600;z-index:80}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.confetti i{position:absolute;width:9px;height:9px;border-radius:3px;animation:burst .9s var(--k-ease) both}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 36px)) rotate(var(--rt)) scale(1);opacity:0}}
+dialog{border-radius:var(--k-r);border:0;box-shadow:0 24px 60px -20px rgba(57,50,68,.5)}
+.pcard{border-radius:var(--k-r2)}
+/* layout guards */
+html{scroll-padding-bottom:104px;scroll-padding-top:84px}
+.view,.vwrap,.vbody{min-width:0;max-width:100%}
+.vwrap{grid-template-columns:minmax(0,1fr)}
+.board{max-width:100%;width:100%}
+.bk{align-self:start}
+.wk{max-height:170px}
+@media (prefers-reduced-motion:reduce){.gcard,.bt,.crow,.kcard{opacity:1;animation:none!important}.drawer,.dback{transition:none!important}}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
 <script>
@@ -839,7 +1130,7 @@ try{
 Object.keys(THEMES).forEach(function(id){
   var l=document.createElement('label'),i=document.createElement('input'),sp=document.createElement('span'),dot=document.createElement('i');
   i.type='radio';i.name='theme';i.value=id;i.checked=id===themeId;
-  dot.style.background=THEMES[id].fill;
+  dot.style.background=THEMES[id].fill;l.style.setProperty('--t1',THEMES[id].g1);l.style.setProperty('--t2',THEMES[id].g2);l.style.setProperty('--t3',THEMES[id].fill);
   sp.append(dot,THEMES[id].name);
   l.append(i,sp);$('themes').appendChild(l);
   i.onchange=function(){themeId=id;themeChanged()};
@@ -847,7 +1138,7 @@ Object.keys(THEMES).forEach(function(id){
 applyTheme();
 
 /* ---------- photos and logo (stay in this browser) ---------- */
-var LOGO_KEY='proagent.logo.v1',photos=[],logo=null,photoOwner=null;
+var LOGO_KEY='proagent.logo.v1',photos=[],logo=null,photoOwner=null,dragFrom=-1;
 function readImage(src,max){
   return new Promise(function(resolve,reject){
     var url=typeof src==='string'?src:URL.createObjectURL(src),im=new Image();
@@ -885,6 +1176,12 @@ function renderThumbs(){
         del.onclick=function(){photos.splice(i,1);photosChanged()};
         acts.append(main,del);el.append(t,acts);
       }
+      if(src){el.draggable=true;
+        el.addEventListener('dragstart',function(e){dragFrom=i;el.classList.add('dragging');try{e.dataTransfer.setData('text/plain','photo');e.dataTransfer.effectAllowed='move'}catch(x){}});
+        el.addEventListener('dragend',function(){el.classList.remove('dragging');dragFrom=-1;Array.prototype.forEach.call(document.querySelectorAll('.slot.over'),function(n){n.classList.remove('over')})});}
+      el.addEventListener('dragover',function(e){if(dragFrom>=0&&photos[i]&&dragFrom!==i){e.preventDefault();el.classList.add('over')}});
+      el.addEventListener('dragleave',function(){el.classList.remove('over')});
+      el.addEventListener('drop',function(e){if(dragFrom<0||!photos[i])return;e.preventDefault();var mv=photos.splice(dragFrom,1)[0];photos.splice(i,0,mv);dragFrom=-1;photosChanged()});
       box.appendChild(el);
     })(i0);
   });
@@ -1923,8 +2220,8 @@ function mergeMeta(rec,old){
   }else{rec.priceHistory=pn(rec.price)>0?[{t:rec.updatedAt,price:rec.price}]:[];rec.createdAt=rec.updatedAt}
   return rec;
 }
-function patchListing(id,patch){
-  return getListing(id).then(function(r){if(!r)return null;Object.assign(r,patch,{updatedAt:Date.now()});return putListing(r).then(function(){return r})});
+function patchListing(id,patch,keepTime){
+  return getListing(id).then(function(r){if(!r)return null;Object.assign(r,patch,keepTime?{}:{updatedAt:Date.now()});return putListing(r).then(function(){return r})});
 }
 function putMany(arr){
   return openDb().then(function(db){
@@ -2067,6 +2364,7 @@ refreshCount();
 var showViewFn=function(){};
 window.KlozeCore={parseListing:parseListing,openDb:openDb,allListings:allListings,putMany:putMany,patchListing:patchListing,flushNow:flushNow,toast:toast,refreshCount:refreshCount,readImage:readImage,photoUrl:photoUrl,
   setShowView:function(f){showViewFn=f},
+  pasteLine:function(t){showViewFn('studio');$('paste').value=t;$('paste-go').click()},
   openInStudio:function(rec){return flushNow().then(function(){return openListing(rec)}).then(function(){showViewFn('studio');selectTab(tabs[0]);window.scrollTo({top:0});toast('เปิดในสตูดิโอแล้ว สร้างโบรชัวร์ได้เลย')})},
   newInStudio:function(){return flushNow().then(function(){resetProperty();showViewFn('studio');$('name').focus()})},
   deleteListing:function(id){if(id===curId){curId=null;clearTimeout(saveTimer);dirty=false;idleStatus()}return delListing(id)}};
@@ -2155,7 +2453,7 @@ function recFromParsed(p){
   r.high=(p.high||[]).join('\n');
   return finishRec(r);
 }
-var ALIAS=[['ownerPhone',/เบอร์|โทร|phone|tel|mobile/i],['owner',/เจ้าของ|owner|contact/i],['deal',/ประเภทประกาศ|ขาย\/เช่า|ขายเช่า|deal|listing.?type|purpose|for.?(sale|rent)|สถานะประกาศ/i],
+var ALIAS=[['images',/รูป|ภาพ|image|photo|img|thumbnail|picture/i],['ownerPhone',/เบอร์|โทร|phone|tel|mobile/i],['owner',/เจ้าของ|owner|contact/i],['deal',/ประเภทประกาศ|ขาย\/เช่า|ขายเช่า|deal|listing.?type|purpose|for.?(sale|rent)|สถานะประกาศ/i],
   ['ptype',/ประเภท|property.?type|^type$|category/i],['unit',/หน่วย|^unit/i],['size',/พื้นที่|ขนาด|size|sqm|sq\.?m|ตร\.?ม|ตร\.?ว/i],['bed',/ห้องนอน|bed/i],['bath',/ห้องน้ำ|bath/i],
   ['floor',/ชั้น|floor/i],['hall',/ห้องโถง|ห้องนั่งเล่น|hall|living/i],['kitchen',/ห้องครัว|kitchen/i],['price',/ราคา|price|บาท|thb/i],['url',/ลิงก์|ลิงค์|url|link|href/i],
   ['source',/แหล่ง|ต้นทาง|source|เว็บไซต์|website/i],['posted',/วันที่|posted|date|ลงประกาศ|updated/i],['prov',/จังหวัด|province/i],['dist',/เขต|อำเภอ|district|amphoe/i],
@@ -2185,6 +2483,7 @@ function recFromObject(o,fileName){ // o: {key: value} with Kloze keys
   var m={};
   ['prov','dist','area','source','posted','owner','ownerPhone','notes'].forEach(function(k){if(t(k))m[k]=t(k)});
   m.sourceUrl=safeUrl(t('url'));
+  var ims=t('images').split(/[|\s;]+|,(?=https?:)/).map(safeUrl).filter(Boolean).slice(0,8);if(ims.length)m.images=ims;
   m.importedFrom=fileName||'';
   return {rec:r,meta:m};
 }
@@ -2351,100 +2650,281 @@ function rowsFromFile(file,opt,say){
 /* ---------- duplicate keys ---------- */
 function dupKey(r){return [norm(r.name),r.deal,norm(r.size),r.bed||'',r.bath||''].join('|')}
 
+/* ---------- V3 design helpers: icons, illustrations, drawer, motion ---------- */
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ICONS={
+  dash:'<rect x="3" y="3" width="7" height="9" rx="2.2"/><rect x="14" y="3" width="7" height="5" rx="2.2"/><rect x="14" y="12" width="7" height="9" rx="2.2"/><rect x="3" y="16" width="7" height="5" rx="2.2"/>',
+  studio:'<path d="M12 3.2l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+  props:'<path d="M3.5 11.2L12 4l8.5 7.2V19a1.5 1.5 0 0 1-1.5 1.5h-4v-5.2h-5v5.2H5A1.5 1.5 0 0 1 3.5 19z"/>',
+  discover:'<circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>',
+  customers:'<circle cx="9" cy="8.2" r="3.4"/><path d="M2.8 19.8c.6-3.5 3.1-5.3 6.2-5.3s5.6 1.8 6.2 5.3"/><circle cx="17.2" cy="9.2" r="2.5"/><path d="M17.6 14.6c2.3.2 3.8 1.6 4.2 4.4"/>',
+  import:'<path d="M12 15.5V4.2m0 0L8 8.2m4-4l4 4"/><path d="M4 14.5v3.3A2.2 2.2 0 0 0 6.2 20h11.6a2.2 2.2 0 0 0 2.2-2.2v-3.3"/>',
+  data:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  heart:'<path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.5 3.6 4.5 6.8 4.5c1.9 0 3.5 1 5.2 3 1.7-2 3.3-3 5.2-3 3.2 0 5.3 3 4.1 6.3C19.5 15.4 12 20 12 20z"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+  list:'<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1"/><circle cx="4.8" cy="12" r="1"/><circle cx="4.8" cy="17.5" r="1"/>',
+  board:'<rect x="3.5" y="4" width="5.2" height="16" rx="1.8"/><rect x="9.8" y="4" width="5.2" height="10" rx="1.8"/><rect x="16.1" y="4" width="4.4" height="13" rx="1.8"/>',
+  left:'<path d="M14.5 5.5L8 12l6.5 6.5"/>',right:'<path d="M9.5 5.5L16 12l-6.5 6.5"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+  out:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
+  pin:'<path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  check:'<path d="M5 12.5l4.2 4.2L19 7"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  img:'<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/>'
+};
+function ico(name,size){
+  var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('width',size||20);s.setAttribute('height',size||20);s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');
+  s.setAttribute('fill',name==='heart'?'currentColor':'none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');
+  s.innerHTML=ICONS[name]||'';s.setAttribute('class','ico');return s; // ICONS is static markup written in this file, never user data
+}
+var MOD={dash:['#DCD2FA','#6A55A8','#F3EFFD'],studio:['#FFDBD2','#B5543A','#FFF1ED'],props:['#D6E8FF','#2F67A8','#EDF4FF'],discover:['#D3EEE2','#23785A','#EBF8F2'],customers:['#F9DCE5','#B2476F','#FDEFF3'],import:['#D6E8FF','#2F67A8','#EDF4FF'],data:['#DCD2FA','#6A55A8','#F3EFFD'],deals:['#FFF0BC','#8F6A00','#FFF9DF']};
+/* soft isometric illustrations, drawn once as inline SVG (static strings, no user data) */
+var defsDone=false;
+function ensureDefs(){ // shared gradients live in one always-rendered svg: a display:none view must not own them
+  if(defsDone)return;defsDone=true;
+  var d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+  d.innerHTML='<svg width="0" height="0" focusable="false"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEE8FD"/><stop offset="1" stop-color="#CBBDF3"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEDE8"/><stop offset="1" stop-color="#FFCFC2"/></linearGradient><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F6EE"/><stop offset="1" stop-color="#BFE5D3"/></linearGradient><linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F1FF"/><stop offset="1" stop-color="#BBD6F7"/></linearGradient><linearGradient id="gE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE9EF"/><stop offset="1" stop-color="#F3BDD0"/></linearGradient></defs></svg>';document.body.appendChild(d);
+}
+function illo(kind,cls){
+  ensureDefs();var g='';
+  var star=function(x,y,s,c){return '<path d="M'+x+' '+(y-s)+'l'+(s*.28)+' '+(s*.72)+' '+(s*.72)+' '+(s*.28)+'-'+(s*.72)+' '+(s*.28)+'-'+(s*.28)+' '+(s*.72)+'-'+(s*.28)+'-'+(s*.72)+'-'+(s*.72)+'-'+(s*.28)+' '+(s*.72)+'-'+(s*.28)+'z" fill="'+c+'"/>'};
+  var tower=function(x,y,w,hh,fill,sideFill,topFill){
+    var dx=w*.4,dy=w*.2,s='<polygon points="'+(x+w)+','+y+' '+(x+w+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y+hh-dy)+' '+(x+w)+','+(y+hh)+'" fill="'+sideFill+'"/><polygon points="'+x+','+y+' '+(x+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y-dy)+' '+(x+w)+','+y+'" fill="'+topFill+'"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="2" fill="'+fill+'"/>';
+    var cols=3,rows=Math.floor((hh-14)/22);
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)s+='<rect x="'+(x+8+c*((w-16)/cols))+'" y="'+(y+10+r*22)+'" width="'+((w-16)/cols-6)+'" height="12" rx="3" fill="#fff" opacity="'+(((r*3+c)%5===1)?.95:.62)+'"/>';
+    return s;
+  };
+  var house=function(x,y,fill,side,roof,roofSide){
+    return '<polygon points="'+(x+70)+','+(y+40)+' '+(x+94)+','+(y+28)+' '+(x+94)+','+(y+98)+' '+(x+70)+','+(y+110)+'" fill="'+side+'"/><rect x="'+x+'" y="'+(y+40)+'" width="70" height="70" rx="3" fill="'+fill+'"/><polygon points="'+(x+35)+','+y+' '+(x+78)+','+(y+40)+' '+(x+102)+','+(y+28)+' '+(x+59)+','+(y-12)+'" fill="'+roofSide+'"/><polygon points="'+(x-8)+','+(y+40)+' '+(x+35)+','+y+' '+(x+78)+','+(y+40)+'" fill="'+roof+'"/><rect x="'+(x+12)+'" y="'+(y+68)+'" width="20" height="42" rx="5" fill="#fff" opacity=".85"/><circle cx="'+(x+27)+'" cy="'+(y+90)+'" r="1.8" fill="#E7A99A"/><rect x="'+(x+42)+'" y="'+(y+62)+'" width="19" height="19" rx="4" fill="#fff" opacity=".7"/>';
+  };
+  var tree=function(x,y,s){return '<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+(14*s)+'" rx="2" fill="#B9CDBF"/><circle cx="'+x+'" cy="'+(y-6*s)+'" r="'+(15*s)+'" fill="url(#gC)"/><circle cx="'+(x+9*s)+'" cy="'+(y-1*s)+'" r="'+(10*s)+'" fill="#CBEBDC"/>'};
+  var body;
+  if(kind==='hero'){
+    body='<svg viewBox="0 0 380 230" role="img" aria-label="ภาพประกอบอาคารสีพาสเทล">'+g+'<circle cx="300" cy="52" r="30" fill="#FFF0BC"/><ellipse cx="190" cy="208" rx="176" ry="13" fill="#7861AD" opacity=".10"/><g opacity=".95"><rect x="28" y="40" width="68" height="20" rx="10" fill="#fff"/><rect x="48" y="28" width="40" height="20" rx="10" fill="#fff"/><rect x="250" y="96" width="62" height="18" rx="9" fill="#fff"/></g>'+tower(222,48,62,158,'url(#gA)','#B7A5EE','#F5F1FE')+tower(150,98,42,108,'url(#gD)','#A9C9F1','#F1F7FF')+house(40,100,'url(#gB)','#F6B9A8','#F9C9D9','#F3AFC6')+tree(24,170,1)+tree(352,176,.9)+star(120,50,9,'#FFF0BC')+star(336,128,7,'#fff')+star(196,36,6,'#F9DCE5')+'</svg>';
+  }else if(kind==='props'){
+    body='<svg viewBox="0 0 200 150" role="img" aria-label="ภาพประกอบบ้านสีพาสเทล">'+g+'<circle cx="150" cy="38" r="20" fill="#FFF0BC"/><ellipse cx="100" cy="134" rx="84" ry="9" fill="#7861AD" opacity=".10"/>'+house(48,44,'url(#gD)','#A9C9F1','#C9DDF8','#B1CDF1')+tree(30,116,.85)+star(160,88,7,'#fff')+star(34,48,6,'#D6E8FF')+'</svg>';
+  }else if(kind==='customers'){
+    body='<svg viewBox="0 0 200 150" role="img" aria-label="ภาพประกอบลูกค้า">'+g+'<ellipse cx="100" cy="134" rx="84" ry="9" fill="#7861AD" opacity=".10"/><circle cx="78" cy="58" r="22" fill="url(#gE)"/><path d="M38 128c2-28 18-42 40-42s38 14 40 42z" fill="url(#gE)"/><circle cx="130" cy="66" r="17" fill="url(#gA)"/><path d="M98 128c2-22 14-34 32-34s30 12 32 34z" fill="url(#gA)"/><path d="M150 30c-4-8-16-4-12 5 3 6 12 11 12 11s9-5 12-11c4-9-8-13-12-5z" transform="translate(-4 -6)" fill="#F3BDD0"/>'+star(40,52,6,'#FFF0BC')+star(170,96,6,'#fff')+'</svg>';
+  }else if(kind==='discover'){
+    body='<svg viewBox="0 0 200 150" role="img" aria-label="ภาพประกอบการค้นหาทรัพย์">'+g+'<ellipse cx="100" cy="134" rx="84" ry="9" fill="#7861AD" opacity=".10"/>'+tower(54,52,44,82,'url(#gC)','#A9D8C1','#EEFAF4')+house(112,66,'url(#gB)','#F6B9A8','#F9C9D9','#F3AFC6')+'<circle cx="112" cy="62" r="30" fill="#fff" opacity=".35" stroke="#7861AD" stroke-width="6"/><path d="M134 84l22 22" stroke="#7861AD" stroke-width="8" stroke-linecap="round"/>'+star(30,48,7,'#FFF0BC')+star(170,40,6,'#fff')+'</svg>';
+  }else if(kind==='import'){
+    body='<svg viewBox="0 0 200 150" role="img" aria-label="ภาพประกอบการนำเข้าไฟล์">'+g+'<ellipse cx="100" cy="134" rx="84" ry="9" fill="#7861AD" opacity=".10"/><rect x="58" y="26" width="76" height="98" rx="10" fill="url(#gD)"/><rect x="70" y="42" width="52" height="7" rx="3.5" fill="#fff" opacity=".9"/><rect x="70" y="58" width="40" height="7" rx="3.5" fill="#fff" opacity=".7"/><rect x="70" y="74" width="48" height="7" rx="3.5" fill="#fff" opacity=".7"/><circle cx="142" cy="96" r="24" fill="url(#gA)"/><path d="M142 106V86m0 0l-8 8m8-8l8 8" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'+star(42,50,7,'#FFF0BC')+star(166,40,6,'#F9DCE5')+'</svg>';
+  }else{
+    body='<svg viewBox="0 0 200 150" role="img" aria-label="ภาพประกอบ">'+g+'<ellipse cx="100" cy="134" rx="84" ry="9" fill="#7861AD" opacity=".10"/>'+tower(64,40,50,94,'url(#gA)','#B7A5EE','#F5F1FE')+tree(150,112,1)+star(40,52,7,'#FFF0BC')+star(168,50,6,'#fff')+'</svg>';
+  }
+  var w=document.createElement('span');w.className='illo'+(cls?' '+cls:'');w.innerHTML=body;return w; // static strings above, no user data
+}
+function emptyState(kind,title,text,actions){
+  return h('div',{class:'empty-state'},[illo(kind),h('b',{text:title}),h('p',{text:text}),actions&&actions.length?h('div',{class:'bar c'},actions):null]);
+}
+function vhead(view,title,sub,kind,actions){
+  var m=MOD[view]||MOD.dash;
+  var e=h('header',{class:'vhead',style:'--mc:'+m[0]+';--mi:'+m[1]+';--ms:'+m[2]},[h('div',{class:'vh-t'},[h('span',{class:'vh-ic'},[ico(view==='deals'?'dash':view,22)]),h('div',{},[h('h2',{text:title}),sub?h('p',{text:sub}):null])]),actions&&actions.length?h('div',{class:'bar'},actions):null]);
+  if(kind)e.appendChild(illo(kind,'vh-art'));
+  return e;
+}
+/* image with shimmer while it loads; falls back to a pastel placeholder */
+function pic(src,alt,cls){
+  var w=h('span',{class:'pic loading'+(cls?' '+cls:'')});
+  if(!src){w.className='pic ph'+(cls?' '+cls:'');w.appendChild(ico('img',26));return w}
+  var im=new Image();im.alt=alt||'';im.decoding='async';im.loading='lazy';im.referrerPolicy='no-referrer';
+  im.onload=function(){w.classList.remove('loading')};
+  im.onerror=function(){w.className='pic ph'+(cls?' '+cls:'');clear(w);w.appendChild(ico('img',26))};
+  im.src=src;w.appendChild(im);return w;
+}
+/* scroll-snap carousel with arrows and dots */
+function carousel(urls,alt){
+  var wrap=h('div',{class:'car'});
+  if(!urls.length){wrap.appendChild(pic('',alt));return wrap}
+  var track=h('div',{class:'car-t',tabindex:'0','aria-label':'รูปภาพ '+urls.length+' รูป'});
+  urls.forEach(function(u,i){track.appendChild(h('div',{class:'car-s'},[pic(u,alt+' รูปที่ '+(i+1))]))});
+  wrap.appendChild(track);
+  if(urls.length>1){
+    var dots=h('div',{class:'dots','aria-hidden':'true'},urls.map(function(_,i){return h('i',{class:i?'':'on'})}));
+    function go(d){track.scrollBy({left:d*track.clientWidth,behavior:REDUCED?'auto':'smooth'})}
+    var l=h('button',{type:'button',class:'car-b l','aria-label':'รูปก่อนหน้า',onclick:function(e){e.stopPropagation();go(-1)}},[ico('left',16)]),
+        r=h('button',{type:'button',class:'car-b r','aria-label':'รูปถัดไป',onclick:function(e){e.stopPropagation();go(1)}},[ico('right',16)]);
+    track.addEventListener('scroll',function(){var i=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));Array.prototype.forEach.call(dots.children,function(d,k){d.className=k===i?'on':''})},{passive:true});
+    track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+    wrap.appendChild(l);wrap.appendChild(r);wrap.appendChild(dots);
+  }
+  return wrap;
+}
+function skeletons(n,cls){var u=h('div',{class:cls||'gridlist','aria-busy':'true','aria-label':'กำลังโหลด'});for(var i=0;i<n;i++)u.appendChild(h('div',{class:'gcard skel'},[h('div',{class:'sk-m'}),h('div',{class:'sk-b'},[h('i'),h('i'),h('i')])]));return u}
+/* slide-over panel: right side on desktop, full width sheet on phones */
+var drawerEl=null,drawerBack=null,drawerFocus=null;
+function closeDrawer(){
+  if(!drawerEl)return;
+  var d=drawerEl,b=drawerBack;drawerEl=drawerBack=null;
+  d.classList.remove('on');b.classList.remove('on');
+  ['views','mainwrap'].forEach(function(id){var e=$(id);if(e)e.inert=false});
+  Array.prototype.forEach.call(document.querySelectorAll('.view,main,header.top,footer.appnote'),function(e){e.inert=false});
+  setTimeout(function(){d.remove();b.remove()},REDUCED?0:300);
+  if(drawerFocus&&document.contains(drawerFocus))drawerFocus.focus();
+  document.removeEventListener('keydown',drawerKey);
+}
+function drawerKey(e){if(e.key==='Escape'&&drawerEl){e.preventDefault();closeDrawer()}}
+function openDrawer(title,content,view){
+  closeDrawer();
+  var m=MOD[view]||MOD.dash;drawerFocus=document.activeElement;
+  var b=h('div',{class:'dback',onclick:closeDrawer});
+  var d=h('aside',{class:'drawer',role:'dialog','aria-modal':'true','aria-label':title,style:'--mc:'+m[0]+';--mi:'+m[1]+';--ms:'+m[2]},[
+    h('div',{class:'dhead'},[h('h3',{text:title}),h('button',{type:'button',class:'iconbtn','aria-label':'ปิด',onclick:closeDrawer},[ico('close',20)])]),
+    h('div',{class:'dbody'},[content])]);
+  document.body.appendChild(b);document.body.appendChild(d);drawerEl=d;drawerBack=b;
+  Array.prototype.forEach.call(document.querySelectorAll('.view,main,header.top,footer.appnote,#views'),function(e){e.inert=true});
+  requestAnimationFrame(function(){b.classList.add('on');d.classList.add('on');var f=d.querySelector('input,select,textarea,button:not(.iconbtn)');(f||d.querySelector('.iconbtn')).focus({preventScroll:true})});
+  document.addEventListener('keydown',drawerKey);
+  return d;
+}
+/* a few pastel specks for a finished action; skipped for reduced motion */
+function celebrate(anchor){
+  if(REDUCED)return;
+  var r=(anchor&&anchor.getBoundingClientRect)?anchor.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/3,width:0,height:0};
+  var cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['#DCD2FA','#F9DCE5','#FFDBD2','#D3EEE2','#D6E8FF','#FFF0BC'];
+  var box=h('div',{class:'confetti','aria-hidden':'true'});
+  for(var i=0;i<16;i++){
+    var a=(Math.PI*2*i)/16+Math.random()*.4,d=44+Math.random()*50,s=h('i',{});
+    s.style.cssText='left:'+cx+'px;top:'+cy+'px;background:'+cols[i%cols.length]+';--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d-18)+'px;--rt:'+Math.round(Math.random()*240-120)+'deg;animation-delay:'+(i*8)+'ms';
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);setTimeout(function(){box.remove()},1100);
+}
+
 /* ---------- views / navigation ---------- */
-var VIEWS=[['studio','สตูดิโอ'],['props','ทรัพย์ของฉัน','props'],['import','นำเข้า','import'],['customers','ลูกค้า & จับคู่','customers'],['discover','ค้นหาทรัพย์','discover'],['data','ข้อมูล & สำรอง','data']];
-var RENDER={},cur='studio',nav=$('views');
+var VIEWS=[['dash','ภาพรวม','dash'],['studio','สตูดิโอ','studio'],['props','ทรัพย์ของฉัน','props','props'],['discover','ค้นหาทรัพย์','discover','discover'],['customers','ลูกค้า','customers','customers'],['import','นำเข้า','import','import'],['data','ข้อมูล & สำรอง','data','data']];
+FLAGS.dash=1;
+var RENDER={},cur='dash',nav=$('views'),ind=h('span',{class:'vind','aria-hidden':'true'});
+nav.appendChild(ind);
+function moveInd(){
+  var b=nav.querySelector('[aria-current="page"]');if(!b||!b.offsetWidth)return;
+  ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)';ind.style.background=MOD[b.dataset.m][0];
+  var want=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2;if(nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:Math.max(0,want),behavior:REDUCED?'auto':'smooth'});
+}
 function showView(v){
-  if(!RENDER[v]&&v!=='studio')v='studio';
-  cur=v;
+  if(!RENDER[v]&&v!=='studio')v='dash';
+  cur=v;closeDrawer();document.body.setAttribute('data-view',v);
   document.querySelector('main').hidden=v!=='studio';
   VIEWS.forEach(function(x){var s=$('v-'+x[0]);if(s)s.hidden=x[0]!==v});
-  Array.prototype.forEach.call(nav.children,function(b){b.setAttribute('aria-current',b.dataset.v===v?'page':'false')});
-  try{history.replaceState(null,'',v==='studio'?location.pathname+location.search:'#'+v)}catch(e){}
-  if(v!=='studio'){RENDER[v]();window.scrollTo({top:0})}
+  Array.prototype.forEach.call(nav.querySelectorAll('.vtab'),function(b){b.setAttribute('aria-current',b.dataset.v===v?'page':'false')});
+  moveInd();
+  try{history.replaceState(null,'',v==='dash'?location.pathname+location.search:'#'+v)}catch(e){}
+  if(v!=='studio')RENDER[v]();
+  var t=v==='studio'?document.querySelector('main'):$('v-'+v);
+  if(t){t.classList.remove('vin');void t.offsetWidth;t.classList.add('vin')}
+  window.scrollTo({top:0});
 }
 VIEWS.forEach(function(x){
-  if(x[2]&&!FLAGS[x[2]])return;
-  nav.appendChild(h('button',{type:'button',class:'vtab','data-v':x[0],text:x[1],onclick:function(){K.flushNow().then(function(){showView(x[0])})}}));
+  if(x[3]&&!FLAGS[x[3]])return;
+  var m=MOD[x[2]];
+  nav.appendChild(h('button',{type:'button',class:'vtab','data-v':x[0],'data-m':x[2],style:'--ci:'+m[1],onclick:function(){K.flushNow().then(function(){showView(x[0])})}},[ico(x[2],18),h('span',{text:x[1]})]));
 });
 K.setShowView(showView);
+window.addEventListener('resize',moveInd);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
 // the header buttons (sample listing, saved listings dialog) act on the Studio, so bring it back first
 $('sample').addEventListener('click',function(){showView('studio')});
+// autosave confirmation: a small check pops beside the status text
+(function(){
+  var st=$('save-status');if(!st||!window.MutationObserver)return;
+  new MutationObserver(function(){
+    var ok=/^บันทึกอัตโนมัติแล้ว/.test(st.textContent);st.classList.toggle('saved',ok);
+    if(ok&&!REDUCED){st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop')}
+  }).observe(st,{childList:true,characterData:true,subtree:true});
+})();
 
-/* ---------- MY PROPERTIES ---------- */
-var P={q:'',type:'',deal:'',status:'',cat:'',fav:false,sort:'new'};
-var openDetail={};
+/* ---------- DASHBOARD (real data only) ---------- */
+var STAGES=[['new','ใหม่','#DCD2FA'],['contact','กำลังติดต่อ','#D6E8FF'],['viewing','นัดชมทรัพย์','#D3EEE2'],['nego','เจรจา','#FFDBD2'],['won','ปิดดีล','#FFF0BC'],['hold','พักไว้','#E9E4F0']];
+function stageOf(c){return STAGES.filter(function(s){return s[0]===(c.stage||'new')})[0]||STAGES[0]}
+var OPEN_CUSTOMER=null;
+function sv(tag,a,kids){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(a||{}).forEach(function(k){e.setAttribute(k,a[k])});(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+function dayDiff(s){var d=new Date(s+'T00:00:00');if(isNaN(d))return NaN;var t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)}
+function followInfo(c){
+  if(!c.follow)return null;var d=dayDiff(c.follow);if(isNaN(d))return null;
+  var txt=d<0?'เลยกำหนด '+(-d)+' วัน':d===0?'วันนี้':d===1?'พรุ่งนี้':dateStr(Date.parse(c.follow+'T00:00:00'));
+  return {d:d,txt:txt,late:d<0,soon:d>=0&&d<=2};
+}
+function bigMoney(v){return v>=1e6?(v/1e6).toLocaleString('en-US',{maximumFractionDigits:1})+' ล้านบาท':money(v)+' บาท'}
+function lastBackup(){try{return parseInt(localStorage.getItem('kloze.lastBackup'),10)||0}catch(e){return 0}}
+function renderDash(){
+  var root=clear($('v-dash')),box=h('div',{class:'bentowrap'});root.appendChild(box);
+  Promise.all([K.allListings(),xAll('customers'),xAll('feed')]).then(function(a){
+    var L=a[0],Cu=a[1],F=a[2],ct=contact(),now=new Date();
+    var ready=L.filter(function(r){return !r.status||r.status==='ready'}),done=L.length-ready.length;
+    var value=0;ready.forEach(function(r){if(r.deal==='sale'){var p=num(r.price);if(p>0)value+=p}});
+    var matched=Cu.filter(function(c){return L.some(function(r){return matchOne(c,r,'inv')})}).length;
+    var greet=now.getHours()<12?'อรุณสวัสดิ์':now.getHours()<17?'สวัสดีตอนบ่าย':'สวัสดีตอนเย็น';
+    var dateTxt='';try{dateTxt=now.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+    // hero
+    var paste=h('textarea',{class:'in',rows:'3',placeholder:'วางข้อความทรัพย์จาก LINE ที่นี่ ระบบแยกข้อมูลแล้วพาไปสตูดิโอให้เลย','aria-label':'วางข้อความจาก LINE'});
+    var hero=h('section',{class:'bt hero'},[h('div',{class:'hero-t'},[h('span',{class:'eyebrow',text:dateTxt}),h('h2',{text:greet+(ct.n?' '+ct.n:'')}),
+      h('p',{text:L.length?'วันนี้มีทรัพย์พร้อมเสนอ '+ready.length+' รายการ'+(Cu.length?' และลูกค้า '+Cu.length+' คน':''):'เริ่มจากวางข้อความจาก LINE แล้ว Kloze จะทำโพสต์ โบรชัวร์ และตัวเลขผ่อนให้ในที่เดียว'}),
+      h('div',{class:'hero-paste'},[paste,h('button',{type:'button',class:'btn solid',text:'แยกข้อมูลแล้วไปสตูดิโอ',onclick:function(){if(!paste.value.trim()){paste.focus();return}K.pasteLine(paste.value)}})])]),illo('hero','hero-art')]);
+    // stats
+    function stat(cls,label,val,sub,onclick){return h('button',{type:'button',class:'bt stat '+cls,onclick:onclick},[h('span',{class:'sl',text:label}),h('b',{text:val}),h('span',{class:'ss',text:sub})])}
+    var nSale=L.filter(function(r){return r.deal==='sale'}).length;
+    var stats=[stat('s-sky','ทรัพย์ทั้งหมด',String(L.length),'ขาย '+nSale+' · เช่า '+(L.length-nSale),function(){showView('props')}),
+      stat('s-mint','พร้อมเสนอ',String(ready.length),done?'ปิดแล้ว '+done+' รายการ':'ยังไม่มีรายการที่ปิดแล้ว',function(){P.status='ready';showView('props')}),
+      stat('s-butter','มูลค่าทรัพย์ขายที่พร้อมขาย',value?bigMoney(value):'–',value?'รวมจากราคาที่ระบุไว้':'ยังไม่มีราคาทรัพย์ขาย',function(){showView('props')}),
+      stat('s-blush','ลูกค้าที่มีทรัพย์ตรงเงื่อนไข',String(matched),'จากลูกค้าทั้งหมด '+Cu.length+' คน',function(){showView('customers')})];
+    // quick actions
+    var qa=h('section',{class:'bt qa'},[h('h3',{text:'ทางลัด'}),h('div',{class:'qa-g'},[
+      qbtn('studio','ทรัพย์ใหม่',function(){K.newInStudio()}),qbtn('import','นำเข้าไฟล์',function(){showView('import')}),qbtn('customers','เพิ่มลูกค้า',function(){OPEN_CUSTOMER='new';showView('customers')}),qbtn('discover','ค้นหาทรัพย์',function(){showView('discover')})])]);
+    function qbtn(ic,label,fn){var m=MOD[ic];return h('button',{type:'button',class:'qb',style:'--mc:'+m[0]+';--mi:'+m[1],onclick:fn},[h('span',{class:'qi'},[ico(ic,20)]),label])}
+    // charts
+    var types={};L.forEach(function(r){types[r.ptype||'อื่นๆ']=(types[r.ptype||'อื่นๆ']||0)+1});
+    var tkeys=Object.keys(types).sort(function(x,y){return types[y]-types[x]}),tmax=Math.max.apply(null,tkeys.map(function(k){return types[k]}).concat([1]));
+    var tcol=['#DCD2FA','#D6E8FF','#D3EEE2','#FFDBD2','#F9DCE5'];
+    var chT=h('section',{class:'bt chart'},[h('h3',{text:'ประเภททรัพย์ในคลัง'})]);
+    if(!L.length)chT.appendChild(h('p',{class:'hint',text:'กราฟจะขึ้นเมื่อมีทรัพย์ในคลัง'}));
+    else tkeys.forEach(function(k,i){chT.appendChild(h('div',{class:'hbar'},[h('span',{text:k}),h('i',{},[h('u',{style:'width:'+Math.max(6,Math.round(types[k]/tmax*100))+'%;background:'+tcol[i%tcol.length]})]),h('em',{text:String(types[k])})]))});
+    // weekly additions (createdAt, or last edit for older records)
+    var wk=[],i;for(i=7;i>=0;i--)wk.push(0);
+    L.forEach(function(r){var w=Math.floor((Date.now()-(r.createdAt||r.updatedAt))/6048e5);if(w>=0&&w<8)wk[7-w]++});
+    var wmax=Math.max.apply(null,wk.concat([1]));
+    var chW=h('section',{class:'bt chart w6'},[h('h3',{text:'ทรัพย์ที่เพิ่มต่อสัปดาห์'}),h('p',{class:'hint',text:'8 สัปดาห์ล่าสุด นับจากวันที่บันทึก'})]);
+    var bars=sv('svg',{viewBox:'0 0 240 80',class:'wk',role:'img','aria-label':'ทรัพย์ที่เพิ่มต่อสัปดาห์ '+wk.join(', ')});
+    wk.forEach(function(n,k){var hh=n?Math.max(6,n/wmax*62):3;bars.appendChild(sv('rect',{x:k*30+4,y:70-hh,width:22,height:hh,rx:8,fill:k===7?'#7861AD':'#DCD2FA'}));if(n)bars.appendChild(sv('text',{x:k*30+15,y:64-hh,'text-anchor':'middle','font-size':'10',fill:'#756B82'},[document.createTextNode(String(n))]))});
+    chW.appendChild(bars);
+    // donut by status
+    var parts=[['พร้อม',ready.length,'#D3EEE2'],['ขายแล้ว',L.filter(function(r){return r.status==='sold'}).length,'#FFDBD2'],['ให้เช่าแล้ว',L.filter(function(r){return r.status==='rented'}).length,'#D6E8FF']];
+    var chS=h('section',{class:'bt chart'},[h('h3',{text:'สถานะพอร์ต'})]);
+    if(!L.length)chS.appendChild(h('p',{class:'hint',text:'ยังไม่มีข้อมูล'}));
+    else{
+      var C0=2*Math.PI*36,off=0,dn=sv('svg',{viewBox:'0 0 100 100',class:'donut',role:'img','aria-label':parts.map(function(p){return p[0]+' '+p[1]}).join(' ')},[sv('circle',{cx:50,cy:50,r:36,fill:'none',stroke:'#F3EFFD','stroke-width':14})]);
+      parts.forEach(function(p){if(!p[1])return;var len=p[1]/L.length*C0;dn.appendChild(sv('circle',{cx:50,cy:50,r:36,fill:'none',stroke:p[2],'stroke-width':14,'stroke-dasharray':(len-1.5)+' '+(C0-len+1.5),'stroke-dashoffset':-off,transform:'rotate(-90 50 50)','stroke-linecap':'round'}));off+=len});
+      dn.appendChild(sv('text',{x:50,y:55,'text-anchor':'middle','font-size':'18','font-weight':'800',fill:'#393244'},[document.createTextNode(String(L.length))]));
+      chS.appendChild(h('div',{class:'donutw'},[dn,h('ul',{class:'legend'},parts.map(function(p){return h('li',{},[h('i',{style:'background:'+p[2]}),p[0]+' '+p[1]])}))]));
+    }
+    // recent properties
+    var rec=L.slice(0,4),recT=h('section',{class:'bt recent'},[h('div',{class:'bt-h'},[h('h3',{text:'ทรัพย์ล่าสุด'}),L.length?h('button',{type:'button',class:'textbtn',text:'ดูทั้งหมด',onclick:function(){showView('props')}}):null])]);
+    if(!rec.length)recT.appendChild(emptyState('props','ยังไม่มีทรัพย์ในคลัง','ใส่ชื่อและราคาในสตูดิโอ ระบบจะบันทึกให้เอง หรือนำเข้าจากไฟล์',[h('button',{type:'button',class:'btn solid',text:'เริ่มที่สตูดิโอ',onclick:function(){K.newInStudio()}}),h('button',{type:'button',class:'btn',text:'นำเข้าไฟล์',onclick:function(){showView('import')}})]));
+    else{var rl=h('ul',{class:'rlist'});rec.forEach(function(r){rl.appendChild(h('li',{},[h('button',{type:'button',class:'rrow',onclick:function(){K.openInStudio(r)}},[pic(r.photos&&r.photos[0],'', 'rth'),h('span',{class:'rt'},[h('b',{text:r.name||'(ไม่มีชื่อ)'}),h('span',{class:'meta',text:metaLine(r)})]),h('span',{class:'chip st-'+(r.status||'ready'),text:statusText(r)})])]))});recT.appendChild(rl)}
+    // follow-ups + pipeline
+    var fu=Cu.map(function(c){return {c:c,f:followInfo(c)}}).filter(function(x){return x.f&&x.c.stage!=='won'&&x.c.stage!=='hold'}).sort(function(x,y){return x.f.d-y.f.d});
+    var fuT=h('section',{class:'bt follow'},[h('div',{class:'bt-h'},[h('h3',{text:'ติดตามลูกค้า'}),Cu.length?h('button',{type:'button',class:'textbtn',text:'ลูกค้าทั้งหมด',onclick:function(){showView('customers')}}):null])]);
+    if(!Cu.length)fuT.appendChild(emptyState('customers','ยังไม่มีลูกค้า','บันทึกความต้องการของลูกค้า แล้วให้ Kloze จับคู่ทรัพย์ให้',[h('button',{type:'button',class:'btn solid',text:'เพิ่มลูกค้า',onclick:function(){OPEN_CUSTOMER='new';showView('customers')}})]));
+    else{
+      if(!fu.length)fuT.appendChild(h('p',{class:'hint',text:'ยังไม่มีนัดติดตาม ตั้งวันติดตามได้ในการ์ดลูกค้า'}));
+      else{var fl=h('ul',{class:'flist'});fu.slice(0,5).forEach(function(x){fl.appendChild(h('li',{},[h('button',{type:'button',class:'frow'+(x.f.late?' late':''),onclick:function(){OPEN_CUSTOMER=x.c.id;showView('customers')}},[h('span',{class:'fd',text:x.f.txt}),h('b',{text:x.c.name}),h('span',{class:'chip',style:'background:'+stageOf(x.c)[2],text:stageOf(x.c)[1]})])]))});fuT.appendChild(fl)}
+      var cnt={};Cu.forEach(function(c){var s=stageOf(c)[0];cnt[s]=(cnt[s]||0)+1});
+      fuT.appendChild(h('div',{class:'pipe','aria-label':'ลูกค้าตามขั้นตอน'},STAGES.filter(function(s){return cnt[s[0]]}).map(function(s){return h('span',{style:'flex:'+cnt[s[0]]+';background:'+s[2],title:s[1]+' '+cnt[s[0]],text:s[1]+' '+cnt[s[0]]})})));
+    }
+    // backup reminder (real: last export time kept on this device)
+    var lb=lastBackup(),bk=h('section',{class:'bt bk'+((!lb&&L.length)?' warn':'')},[ico('data',22),h('div',{},[h('b',{text:lb?'สำรองข้อมูลล่าสุด '+dateStr(lb):'ยังไม่เคยสำรองข้อมูล'}),h('p',{text:L.length?'ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้ ดาวน์โหลดไฟล์สำรองเก็บไว้กันข้อมูลหาย':'เมื่อมีทรัพย์แล้ว อย่าลืมสำรองข้อมูลเป็นระยะ'})]),h('button',{type:'button',class:'btn',text:'ไปสำรองข้อมูล',onclick:function(){showView('data')}})]);
+    var grid=h('div',{class:'bento'},[hero].concat(stats,[qa,chT,chS,recT,fuT,chW,bk]));
+    box.appendChild(grid);
+    Array.prototype.forEach.call(grid.children,function(e,k){e.style.setProperty('--d',Math.min(k,12)*35+'ms')});
+  });
+}
+RENDER.dash=renderDash;
+
 function statusText(r){var s=r.status||'ready';return s==='sold'?'ขายแล้ว':s==='rented'?'ให้เช่าแล้ว':(r.deal==='rent'?'พร้อมให้เช่า':'พร้อมขาย')}
 function locText(r){return [r.area,r.dist,r.prov].filter(Boolean).join(' · ')}
 function priceText(r){var p=num(r.price);return p>0?money(p)+' บาท'+(r.deal==='rent'?'/เดือน':''):'ไม่ระบุราคา'}
 function sizeText(r){return r.size?r.size+' '+(r.unit||''):''}
 function metaLine(r){return [(r.deal==='rent'?'ให้เช่า':'ขาย')+(r.ptype||''),priceText(r),sizeText(r),r.bed?r.bed+' นอน':'',r.bath?r.bath+' น้ำ':''].filter(Boolean).join(' · ')}
-function renderProps(){
-  var root=clear($('v-props'));
-  var box=h('div',{class:'vwrap'});root.appendChild(box);
-  box.appendChild(h('h2',{text:'ทรัพย์ของฉัน'}));
-  box.appendChild(h('p',{class:'hint',text:'คลังทรัพย์ส่วนตัวของคุณ เก็บในเบราว์เซอร์เครื่องนี้ ทรัพย์ที่ทำในสตูดิโอจะเข้ามาที่นี่อัตโนมัติ ข้อมูลเจ้าของ โน้ตส่วนตัว และราคาย้อนหลังไม่ถูกใส่ในโบรชัวร์หรือโพสต์'}));
-  K.allListings().then(function(all){
-    var cats={};all.forEach(function(r){if(r.cat)cats[r.cat]=1});
-    var q=inp('search','ชื่อโครงการ / ทำเล / จุดเด่น / เจ้าของ',P.q);q.oninput=function(){P.q=q.value;list()};
-    var type=sel([['','ทุกประเภท']].concat(PT.map(function(t){return [t,t]})),P.type);type.onchange=function(){P.type=type.value;list()};
-    var deal=sel([['','ขาย/เช่า'],['sale','ขาย'],['rent','ให้เช่า']],P.deal);deal.onchange=function(){P.deal=deal.value;list()};
-    var st=sel([['','ทุกสถานะ'],['ready','พร้อมขาย/พร้อมให้เช่า'],['sold','ขายแล้ว'],['rented','ให้เช่าแล้ว']],P.status);st.onchange=function(){P.status=st.value;list()};
-    var cat=sel([['','ทุกหมวด']].concat(Object.keys(cats).sort().map(function(c){return [c,c]})),P.cat);cat.onchange=function(){P.cat=cat.value;list()};
-    var sort=sel([['new','แก้ไขล่าสุด'],['price','ราคาต่ำ→สูง'],['priceD','ราคาสูง→ต่ำ'],['name','ชื่อ ก-ฮ']],P.sort);sort.onchange=function(){P.sort=sort.value;list()};
-    var fav=h('input',{type:'checkbox',checked:P.fav});fav.onchange=function(){P.fav=fav.checked;list()};
-    box.appendChild(h('div',{class:'filters'},[field('ค้นหา',q,true),field('ประเภท',type),field('ขาย/เช่า',deal),field('สถานะ',st),field('หมวด',cat),field('เรียง',sort),
-      h('label',{class:'chk'},[fav,' เฉพาะรายการโปรด'])]));
-    var info=h('p',{class:'hint',role:'status'});box.appendChild(info);
-    var ul=h('ul',{class:'plist'});box.appendChild(ul);
-    box.appendChild(h('div',{class:'bar'},[h('button',{type:'button',class:'btn solid',text:'+ ทรัพย์ใหม่ในสตูดิโอ',onclick:function(){K.newInStudio()}}),
-      h('button',{type:'button',class:'btn',text:'นำเข้าทรัพย์',onclick:function(){showView('import')}})]));
-    var dups={};all.forEach(function(r){var k=dupKey(r);(dups[k]=dups[k]||[]).push(r.id)});
-    function list(){
-      var q2=norm(P.q),rows=all.filter(function(r){
-        if(P.type&&r.ptype!==P.type)return false;if(P.deal&&r.deal!==P.deal)return false;if(P.status&&(r.status||'ready')!==P.status)return false;
-        if(P.cat&&r.cat!==P.cat)return false;if(P.fav&&!r.fav)return false;
-        if(q2){var hay=norm([r.name,r.cat,locText(r),r.high,r.owner,r.ownerPhone,r.source,r.notes].join(' '));if(hay.indexOf(q2)<0)return false}
-        return true;
-      });
-      rows.sort(function(a,b){return P.sort==='price'?(num(a.price)||1e15)-(num(b.price)||1e15):P.sort==='priceD'?(num(b.price)||0)-(num(a.price)||0):P.sort==='name'?String(a.name).localeCompare(String(b.name),'th'):b.updatedAt-a.updatedAt});
-      info.textContent='แสดง '+rows.length+' จาก '+all.length+' รายการ';
-      clear(ul);
-      if(!rows.length)ul.appendChild(h('li',{class:'empty',text:all.length?'ไม่พบรายการที่ตรงกับตัวกรอง':'ยังไม่มีทรัพย์ในคลัง เริ่มจากสตูดิโอ (ใส่ชื่อและราคา ระบบบันทึกให้เอง) หรือกดนำเข้าทรัพย์'}));
-      rows.forEach(function(r){ul.appendChild(card(r,dups[dupKey(r)].length>1,reload))});
-    }
-    function reload(){K.allListings().then(function(n){all=n;dups={};all.forEach(function(r){var k=dupKey(r);(dups[k]=dups[k]||[]).push(r.id)});list();K.refreshCount()})}
-    list();
-  });
-}
-function card(r,isDup,reload){
-  var li=h('li',{class:'pcard'+((r.status&&r.status!=='ready')?' done':'')});
-  var th=r.photos&&r.photos[0]?h('img',{class:'th',src:r.photos[0],alt:''}):h('div',{class:'th',text:r.ptype||'ทรัพย์'});
-  var star=h('button',{type:'button',class:'star','aria-pressed':String(!!r.fav),'aria-label':(r.fav?'เอาออกจากรายการโปรด ':'เพิ่มเป็นรายการโปรด ')+r.name,text:r.fav?'★':'☆',onclick:function(){
-    K.patchListing(r.id,{fav:!r.fav}).then(reload)}});
-  var chips=h('div',{class:'chips'},[h('span',{class:'chip st-'+(r.status||'ready'),text:statusText(r)})]);
-  if(r.cat)chips.appendChild(h('span',{class:'chip',text:r.cat}));
-  if(isDup)chips.appendChild(h('span',{class:'chip warn',text:'อาจซ้ำ'}));
-  if(r.source)chips.appendChild(h('span',{class:'chip',text:'ที่มา: '+r.source}));
-  var head=h('div',{class:'pmain'},[h('b',{text:r.name||'(ไม่มีชื่อ)'}),h('div',{class:'meta',text:metaLine(r)}),locText(r)?h('div',{class:'meta',text:'ทำเล: '+locText(r)}):null,chips]);
-  var btns=h('div',{class:'btns'});
-  function plain(){
-    clear(btns);
-    btns.appendChild(h('button',{type:'button',class:'textbtn danger',text:'ลบ','aria-label':'ลบ '+r.name,onclick:ask}));
-    btns.appendChild(h('button',{type:'button',class:'btn',text:openDetail[r.id]?'ซ่อนรายละเอียด':'รายละเอียด / แก้ไขข้อมูล',onclick:function(){openDetail[r.id]=!openDetail[r.id];reload()}}));
-    btns.appendChild(h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){K.openInStudio(r)}}));
-  }
-  function ask(){
-    clear(btns);btns.appendChild(h('span',{class:'ask',text:'ลบรายการนี้ถาวร?'}));
-    btns.appendChild(h('button',{type:'button',class:'btn',text:'ลบเลย',onclick:function(){K.deleteListing(r.id).then(reload)}}));
-    var no=h('button',{type:'button',class:'btn solid',text:'ยกเลิก',onclick:plain});btns.appendChild(no);no.focus();
-  }
-  plain();
-  li.appendChild(th);li.appendChild(head);li.appendChild(star);
-  if(openDetail[r.id])li.appendChild(detail(r,reload));
-  li.appendChild(btns);
-  return li;
-}
+
 function detail(r,reload){
   var d=h('div',{class:'pdetail'});
   var st=sel([['ready','พร้อมขาย / พร้อมให้เช่า'],['sold','ขายแล้ว'],['rented','ให้เช่าแล้ว']],r.status||'ready');
@@ -2472,6 +2952,96 @@ function detail(r,reload){
       .then(function(){K.toast('บันทึกรายละเอียดแล้ว');openDetail[r.id]=false;reload()});
   }})]));
   return d;
+}
+
+/* ---------- MY PROPERTIES ---------- */
+var P={q:'',type:'',deal:'',status:'',cat:'',fav:false,sort:'new',view:'grid'};
+try{P.view=localStorage.getItem('kloze.pview')==='list'?'list':'grid'}catch(e){}
+var openDetail={};
+function viewToggle(get,set){
+  var b=h('div',{class:'vt',role:'group','aria-label':'รูปแบบการแสดงผล'});
+  [['grid','grid','การ์ด'],['list','list','รายการ']].forEach(function(o){
+    b.appendChild(h('button',{type:'button','aria-pressed':String(get()===o[0]),'aria-label':'แสดงแบบ'+o[2],onclick:function(){set(o[0]);Array.prototype.forEach.call(b.children,function(x,i){x.setAttribute('aria-pressed',String(['grid','list'][i]===o[0]))})}},[ico(o[1],18)]));
+  });
+  return b;
+}
+/* one listing card for inventory and feed: photo first */
+function lcard(o){
+  var li=h('li',{class:'gcard'+(o.dim?' dim':'')});
+  var media=h('div',{class:'gm'},[carousel(o.imgs||[],o.alt||o.name)]);
+  if(o.badge)media.appendChild(h('span',{class:'gbadge '+(o.tone||''),text:o.badge}));
+  var fav=h('button',{type:'button',class:'favbtn','aria-pressed':String(!!o.fav),'aria-label':'รายการโปรด: '+o.name},[ico('heart',20)]);
+  fav.onclick=function(e){e.stopPropagation();var on=fav.getAttribute('aria-pressed')!=='true';fav.setAttribute('aria-pressed',String(on));if(on){fav.classList.remove('pop');void fav.offsetWidth;fav.classList.add('pop')}o.onFav&&o.onFav(on)};
+  media.appendChild(fav);
+  if(o.src)media.appendChild(h('span',{class:'gsrc',text:o.src}));
+  var body=h('div',{class:'gb'},[h('div',{class:'gprice',text:o.price}),h('b',{class:'gname',text:o.name}),h('div',{class:'meta',text:o.meta}),o.loc?h('div',{class:'meta loc'},[ico('pin',14),o.loc]):null,
+    (o.chips&&o.chips.length)?h('div',{class:'chips'},o.chips):null,h('div',{class:'btns'},o.actions||[])]);
+  li.appendChild(media);li.appendChild(body);
+  if(o.onOpen){media.addEventListener('click',function(e){if(!e.target.closest('button'))o.onOpen()})}
+  return li;
+}
+function chipEl(t,cls){return h('span',{class:'chip'+(cls?' '+cls:''),text:t})}
+function listAnim(ul){Array.prototype.forEach.call(ul.children,function(e,i){e.style.setProperty('--d',Math.min(i,10)*28+'ms')})}
+
+function renderProps(){
+  var root=clear($('v-props')),box=h('div',{class:'vwrap wide'});root.appendChild(box);
+  box.appendChild(vhead('props','ทรัพย์ของฉัน','คลังทรัพย์ส่วนตัว เก็บในเบราว์เซอร์เครื่องนี้ ข้อมูลเจ้าของ โน้ต และราคาย้อนหลังไม่ถูกใส่ในโบรชัวร์หรือโพสต์','props',
+    [h('button',{type:'button',class:'btn solid',onclick:function(){K.newInStudio()}},[ico('plus',16),' ทรัพย์ใหม่']),h('button',{type:'button',class:'btn',text:'นำเข้า',onclick:function(){showView('import')}})]));
+  var sk=skeletons(6);box.appendChild(sk);
+  K.allListings().then(function(all){
+    sk.remove();
+    var cats={};all.forEach(function(r){if(r.cat)cats[r.cat]=1});
+    var q=inp('search','ค้นหา ชื่อโครงการ ทำเล จุดเด่น เจ้าของ',P.q);q.setAttribute('aria-label','ค้นหาทรัพย์');q.oninput=function(){P.q=q.value;list()};
+    var type=sel([['','ทุกประเภท']].concat(PT.map(function(t){return [t,t]})),P.type);type.setAttribute('aria-label','ประเภท');type.onchange=function(){P.type=type.value;list()};
+    var deal=sel([['','ขาย/เช่า'],['sale','ขาย'],['rent','ให้เช่า']],P.deal);deal.setAttribute('aria-label','ขายหรือเช่า');deal.onchange=function(){P.deal=deal.value;list()};
+    var st=sel([['','ทุกสถานะ'],['ready','พร้อมขาย/พร้อมให้เช่า'],['sold','ขายแล้ว'],['rented','ให้เช่าแล้ว']],P.status);st.setAttribute('aria-label','สถานะ');st.onchange=function(){P.status=st.value;list()};
+    var cat=sel([['','ทุกหมวด']].concat(Object.keys(cats).sort().map(function(c){return [c,c]})),P.cat);cat.setAttribute('aria-label','หมวดหมู่');cat.onchange=function(){P.cat=cat.value;list()};
+    var sort=sel([['new','แก้ไขล่าสุด'],['price','ราคาต่ำ→สูง'],['priceD','ราคาสูง→ต่ำ'],['name','ชื่อ ก-ฮ']],P.sort);sort.setAttribute('aria-label','เรียงตาม');sort.onchange=function(){P.sort=sort.value;list()};
+    var fav=h('button',{type:'button',class:'chipbtn','aria-pressed':String(P.fav)},[ico('heart',16),' รายการโปรด']);fav.onclick=function(){P.fav=!P.fav;fav.setAttribute('aria-pressed',String(P.fav));list()};
+    var tog=viewToggle(function(){return P.view},function(v){P.view=v;try{localStorage.setItem('kloze.pview',v)}catch(e){}list()});
+    box.appendChild(h('div',{class:'toolbar'},[q,type,deal,st,cat,sort,fav,tog]));
+    var info=h('p',{class:'hint',role:'status'});box.appendChild(info);
+    var ul=h('ul',{class:'gridlist'});box.appendChild(ul);
+    var dups={};
+    function reindex(){dups={};all.forEach(function(r){var k=dupKey(r);(dups[k]=dups[k]||[]).push(r.id)})}
+    reindex();
+    function reload(){return K.allListings().then(function(n){all=n;reindex();list();K.refreshCount()})}
+    function list(){
+      ul.className='gridlist'+(P.view==='list'?' list':'');
+      var q2=norm(P.q),rows=all.filter(function(r){
+        if(P.type&&r.ptype!==P.type)return false;if(P.deal&&r.deal!==P.deal)return false;if(P.status&&(r.status||'ready')!==P.status)return false;
+        if(P.cat&&r.cat!==P.cat)return false;if(P.fav&&!r.fav)return false;
+        if(q2){var hay=norm([r.name,r.cat,locText(r),r.high,r.owner,r.ownerPhone,r.source,r.notes].join(' '));if(hay.indexOf(q2)<0)return false}
+        return true;
+      });
+      rows.sort(function(a,b){return P.sort==='price'?(num(a.price)||1e15)-(num(b.price)||1e15):P.sort==='priceD'?(num(b.price)||0)-(num(a.price)||0):P.sort==='name'?String(a.name).localeCompare(String(b.name),'th'):b.updatedAt-a.updatedAt});
+      info.textContent='แสดง '+rows.length+' จาก '+all.length+' รายการ';
+      clear(ul);
+      if(!rows.length){ul.className='';ul.appendChild(h('li',{class:'full'},[all.length?emptyState('props','ไม่พบรายการที่ตรงกับตัวกรอง','ลองล้างคำค้นหาหรือเปลี่ยนตัวกรอง',[h('button',{type:'button',class:'btn',text:'ล้างตัวกรอง',onclick:function(){P.q=P.type=P.deal=P.status=P.cat='';P.fav=false;renderProps()}})])
+        :emptyState('props','ยังไม่มีทรัพย์ในคลัง','เริ่มจากสตูดิโอ (ใส่ชื่อและราคา ระบบบันทึกให้เอง) หรือนำเข้าจากไฟล์',[h('button',{type:'button',class:'btn solid',text:'เริ่มที่สตูดิโอ',onclick:function(){K.newInStudio()}}),h('button',{type:'button',class:'btn',text:'นำเข้า',onclick:function(){showView('import')}})])]));return}
+      rows.forEach(function(r){ul.appendChild(propCard(r,dups[dupKey(r)].length>1,reload))});
+      listAnim(ul);
+    }
+    list();
+  });
+}
+function propCard(r,isDup,reload){
+  var chips=[];if(r.cat)chips.push(chipEl(r.cat));if(isDup)chips.push(chipEl('อาจซ้ำ','warn'));if(r.sourceUrl||r.source)chips.push(chipEl('ที่มา: '+(r.source||'ลิงก์')));
+  var st=r.status||'ready';
+  return lcard({imgs:r.photos||[],alt:r.name,name:r.name||'(ไม่มีชื่อ)',fav:r.fav,dim:st!=='ready',badge:statusText(r),tone:st==='ready'?'ok':'done',price:priceText(r),meta:[(r.deal==='rent'?'ให้เช่า':'ขาย')+(r.ptype||''),sizeText(r),r.bed?r.bed+' นอน':'',r.bath?r.bath+' น้ำ':''].filter(Boolean).join(' · '),loc:locText(r),chips:chips,
+    onFav:function(on){r.fav=on;K.patchListing(r.id,{fav:on},true)},onOpen:function(){propDrawer(r,reload)},
+    actions:[h('button',{type:'button',class:'btn',text:'รายละเอียด',onclick:function(){propDrawer(r,reload)}}),h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){K.openInStudio(r)}})]});
+}
+function propDrawer(r,reload){
+  var c=h('div',{class:'dcontent'});
+  c.appendChild(carousel(r.photos||[],r.name));
+  c.appendChild(h('div',{class:'dsum'},[h('div',{class:'gprice',text:priceText(r)}),h('b',{class:'gname',text:r.name}),h('div',{class:'meta',text:metaLine(r)})]));
+  var delBox=h('div',{class:'bar'});
+  function plain(){clear(delBox);delBox.appendChild(h('button',{type:'button',class:'btn solid',onclick:function(){closeDrawer();K.openInStudio(r)}},[ico('studio',16),' สร้างโบรชัวร์']));delBox.appendChild(h('button',{type:'button',class:'textbtn danger',text:'ลบทรัพย์นี้',onclick:ask}))}
+  function ask(){clear(delBox);delBox.appendChild(h('span',{class:'ask',text:'ลบรายการนี้ถาวร?'}));delBox.appendChild(h('button',{type:'button',class:'btn',text:'ลบเลย',onclick:function(){K.deleteListing(r.id).then(function(){closeDrawer();K.toast('ลบทรัพย์แล้ว');reload()})}}));var no=h('button',{type:'button',class:'btn solid',text:'ยกเลิก',onclick:plain});delBox.appendChild(no);no.focus()}
+  plain();c.appendChild(delBox);
+  c.appendChild(detail(r,function(){closeDrawer();reload()}));
+  openDrawer(r.name||'ทรัพย์',c,'props');
 }
 RENDER.props=renderProps;
 
@@ -2507,14 +3077,14 @@ function previewInto(box,rows,target,meta,done){
     box.appendChild(msg);
   });
 }
-function toastDone(n,target){K.toast('บันทึกแล้ว '+n+' รายการ'+(target==='feed'?' เข้าฟีด Discover':' เข้าทรัพย์ของฉัน'))}
+function toastDone(n,target){celebrate(document.querySelector('.prev button.solid')||null);K.toast('บันทึกแล้ว '+n+' รายการ'+(target==='feed'?' เข้าฟีด Discover':' เข้าทรัพย์ของฉัน'))}
 function save(xs,target,meta){
   var now=Date.now();
   if(target==='feed'){
     return xPutMany('feed',xs.map(function(x,i){return Object.assign({id:uid('f'),importedAt:now+i,srcName:meta.source||x.meta.source||'ไม่ระบุแหล่ง',rights:true},x.rec,x.meta,{source:meta.source||x.meta.source||'ไม่ระบุแหล่ง'})})).then(function(){return xs.length});
   }
   var recs=xs.map(function(x,i){
-    var r=Object.assign({},x.rec,x.meta);
+    var r=Object.assign({},x.rec,x.meta);delete r.images;
     r.id=uid('l');r.updatedAt=now+i;r.createdAt=now;
     if(meta.sourceUrl&&xs.length===1&&!r.sourceUrl)r.sourceUrl=safeUrl(meta.sourceUrl);
     r.priceHistory=num(r.price)>0?[{t:now,price:r.price}]:[];
@@ -2524,8 +3094,7 @@ function save(xs,target,meta){
 }
 function renderImport(){
   var root=clear($('v-import')),box=h('div',{class:'vwrap'});root.appendChild(box);
-  box.appendChild(h('h2',{text:'Smart Import · นำเข้าทรัพย์'}));
-  box.appendChild(h('p',{class:'hint',text:'ข้อมูลที่นำเข้าจะถูกแยกลงช่องเดียวกับฟอร์มในสตูดิโอ แล้วให้คุณตรวจก่อนบันทึกทุกครั้ง ไฟล์ Excel ใช้เป็นช่องทางนำเข้าเท่านั้น'}));
+  box.appendChild(vhead('import','Smart Import · นำเข้าทรัพย์','ข้อมูลที่นำเข้าจะถูกแยกลงช่องเดียวกับฟอร์มในสตูดิโอ แล้วให้คุณตรวจก่อนบันทึกทุกครั้ง ไฟล์ Excel ใช้เป็นช่องทางนำเข้าเท่านั้น','import'));
   var txt=h('textarea',{class:'in',rows:'6',placeholder:'วางข้อความทรัพย์จาก LINE ที่นี่ (วางได้ทีละหลายรายการ คั่นด้วยบรรทัดว่างสองบรรทัดหรือเส้น ---)'});
   var surl=inp('url','ลิงก์ประกาศต้นฉบับ (ถ้ามี) เก็บไว้เป็นแหล่งที่มา');
   var fi=h('input',{class:'in',type:'file',multiple:true,accept:'.csv,.tsv,.xlsx,.xls,.json,.pdf,.txt,image/*'});
@@ -2562,8 +3131,8 @@ function renderImport(){
 }
 RENDER.import=renderImport;
 
+
 /* ---------- CUSTOMERS + MATCHING ---------- */
-var editingC=null;
 function contact(){try{return JSON.parse(localStorage.getItem('proagent.contact.v1'))||{}}catch(e){return {}}}
 function matchOne(c,r,src){
   var p=num(r.price),score=0,why=[],soft=[];
@@ -2592,38 +3161,109 @@ function proposalText(c,picks){
   L.push('','สนใจนัดชมทรัพย์ ติดต่อ '+[ct.n,ct.p].filter(Boolean).join(' '));
   return L.join('\n');
 }
-function renderCustomers(){
-  var root=clear($('v-customers')),box=h('div',{class:'vwrap'});root.appendChild(box);
-  box.appendChild(h('h2',{text:'ลูกค้า & จับคู่ทรัพย์'}));
-  box.appendChild(h('p',{class:'hint',text:'บันทึกความต้องการของลูกค้า ระบบเทียบกับทรัพย์ในคลังของคุณ (และฟีด Discover ที่นำเข้าไว้) ด้วยเงื่อนไขที่เห็นได้ชัด ไม่ใช่การคาดเดา เก็บในเครื่องนี้เท่านั้น'}));
-  xAll('customers').then(function(cs){
+
+/* ---------- CUSTOMERS: compact list, Kanban board, detail drawer, matching ---------- */
+var C={q:'',stage:'',view:'list'};
+try{C.view=localStorage.getItem('kloze.cview')==='board'?'board':'list'}catch(e){}
+function needText(x){return [x.deal==='rent'?'เช่า':x.deal==='sale'?'ซื้อ':'',x.ptype,(x.bmin||x.bmax)?'งบ '+(x.bmin||'0')+'–'+(x.bmax||'ไม่จำกัด'):'',x.loc?'ทำเล '+x.loc:'',x.bed?'≥'+x.bed+' นอน':'',x.bath?'≥'+x.bath+' น้ำ':'',x.extra].filter(Boolean).join(' · ')}
+function stageChip(c){var s=stageOf(c);return h('span',{class:'chip stg',style:'--sc:'+s[2]},[h('i'),s[1]])}
+function followChip(c){var f=followInfo(c);if(!f)return null;return h('span',{class:'chip fol'+(f.late?' warn':f.soon?' soon':'')},[ico('bell',13),' '+f.txt])}
+function setStage(c,stage,anchor){
+  if((c.stage||'new')===stage)return Promise.resolve();
+  var rec=Object.assign({},c,{stage:stage,updatedAt:Date.now()});
+  return xPutMany('customers',[rec]).then(function(){K.toast('ย้าย '+c.name+' ไป "'+STAGES.filter(function(s){return s[0]===stage})[0][1]+'"');if(stage==='won')celebrate(anchor);return renderCustomers(true)});
+}
+function renderCustomers(keepScroll){
+  var y=window.scrollY,root=clear($('v-customers')),box=h('div',{class:'vwrap wide'});root.appendChild(box);
+  box.appendChild(vhead('customers','ลูกค้า & จับคู่ทรัพย์','บันทึกความต้องการ ติดตามผลตามขั้นตอน แล้วให้ Kloze จับคู่กับทรัพย์ในคลัง เก็บในเครื่องนี้เท่านั้น','customers',
+    [h('button',{type:'button',class:'btn solid',onclick:function(){customerDrawer(null)}},[ico('plus',16),' เพิ่มลูกค้า'])]));
+  var sk=skeletons(3,'gridlist rows');box.appendChild(sk);
+  return xAll('customers').then(function(cs){
+    sk.remove();
     cs.sort(function(a,b){return b.updatedAt-a.updatedAt});
-    var c=editingC?cs.filter(function(x){return x.id===editingC})[0]||{}:{};
-    var nm=inp('text','ชื่อลูกค้า',c.name),ph=inp('tel','เบอร์/LINE',c.phone),deal=sel([['','ขาย/เช่า (ไม่ระบุ)'],['sale','ซื้อ'],['rent','เช่า']],c.deal||''),
-      pt=sel([['','ทุกประเภท']].concat(PT.map(function(t){return [t,t]})),c.ptype||''),bmin=inp('text','งบต่ำสุด (บาท)',c.bmin),bmax=inp('text','งบสูงสุด (บาท)',c.bmax),
-      loc=inp('text','ทำเล/จังหวัด/โครงการ คั่นด้วยเว้นวรรคหรือ ,',c.loc),bed=inp('number','ห้องนอนอย่างน้อย',c.bed),bath=inp('number','ห้องน้ำอย่างน้อย',c.bath),
-      ex=inp('text','ต้องการเพิ่มเติม เช่น ใกล้ BTS, เลี้ยงสัตว์ได้ (คั่นด้วย ,)',c.extra),nt=h('textarea',{class:'in',rows:'2',placeholder:'โน้ตส่วนตัวเกี่ยวกับลูกค้า'});nt.value=c.notes||'';
-    var msg=h('p',{class:'hint',role:'status'});
-    box.appendChild(h('div',{class:'card'},[h('h3',{text:editingC?'แก้ไขลูกค้า':'เพิ่มลูกค้า'}),
-      h('div',{class:'grid2'},[field('ชื่อ',nm),field('ติดต่อ',ph),field('ต้องการ',deal),field('ประเภททรัพย์',pt),field('งบต่ำสุด',bmin),field('งบสูงสุด',bmax),field('ทำเล',loc,true),field('ห้องนอน',bed),field('ห้องน้ำ',bath),field('ความต้องการเพิ่มเติม',ex,true),field('โน้ต',nt,true)]),
-      h('div',{class:'bar'},[h('button',{type:'button',class:'btn solid',text:'บันทึกลูกค้า',onclick:function(){
-        if(!nm.value.trim()){msg.textContent='ใส่ชื่อลูกค้าก่อน';nm.focus();return}
-        var rec=Object.assign({},c,{id:c.id||uid('c'),name:nm.value.trim(),phone:ph.value.trim(),deal:deal.value,ptype:pt.value,bmin:bmin.value.trim(),bmax:bmax.value.trim(),loc:loc.value.trim(),bed:bed.value,bath:bath.value,extra:ex.value.trim(),notes:nt.value.trim(),updatedAt:Date.now(),createdAt:c.createdAt||Date.now()});
-        xPutMany('customers',[rec]).then(function(){editingC=null;K.toast('บันทึกลูกค้าแล้ว');renderCustomers()});
-      }}),editingC?h('button',{type:'button',class:'btn',text:'ยกเลิกการแก้ไข',onclick:function(){editingC=null;renderCustomers()}}):null]),msg]));
-    var ul=h('ul',{class:'plist'});box.appendChild(h('h3',{text:'ลูกค้าทั้งหมด ('+cs.length+')'}));box.appendChild(ul);
-    if(!cs.length)ul.appendChild(h('li',{class:'empty',text:'ยังไม่มีลูกค้า'}));
-    cs.forEach(function(x){
-      var res=h('div',{class:'matches'});
-      var need=[x.deal==='rent'?'เช่า':x.deal==='sale'?'ซื้อ':'',x.ptype,(x.bmin||x.bmax)?'งบ '+(x.bmin||'0')+'–'+(x.bmax||'ไม่จำกัด'):'',x.loc?'ทำเล '+x.loc:'',x.bed?'≥'+x.bed+' นอน':'',x.bath?'≥'+x.bath+' น้ำ':'',x.extra].filter(Boolean).join(' · ');
-      var li=h('li',{class:'pcard cust'},[h('div',{class:'pmain'},[h('b',{text:x.name}),h('div',{class:'meta',text:[x.phone,need].filter(Boolean).join(' · ')||'ยังไม่ระบุความต้องการ'}),x.notes?h('div',{class:'meta',text:'โน้ต: '+x.notes}):null]),
-        h('div',{class:'btns'},[h('button',{type:'button',class:'textbtn danger',text:'ลบ','aria-label':'ลบลูกค้า '+x.name,onclick:function(){
-          if(!confirm('ลบลูกค้า '+x.name+' ถาวร?'))return;xDel('customers',x.id).then(renderCustomers)}}),
-          h('button',{type:'button',class:'btn',text:'แก้ไข',onclick:function(){editingC=x.id;renderCustomers();window.scrollTo({top:0})}}),
-          h('button',{type:'button',class:'btn solid',text:'จับคู่ทรัพย์',onclick:function(){runMatch(x,res)}})]),res]);
-      ul.appendChild(li);
-    });
+    var q=inp('search','ค้นหาชื่อ เบอร์ ความต้องการ',C.q);q.setAttribute('aria-label','ค้นหาลูกค้า');q.oninput=function(){C.q=q.value;draw()};
+    var sg=sel([['','ทุกขั้นตอน']].concat(STAGES.map(function(s){return [s[0],s[1]]})),C.stage);sg.setAttribute('aria-label','ขั้นตอน');sg.onchange=function(){C.stage=sg.value;draw()};
+    var tog=h('div',{class:'vt',role:'group','aria-label':'รูปแบบการแสดงผล'});
+    [['list','list','รายการ'],['board','board','บอร์ด']].forEach(function(o){tog.appendChild(h('button',{type:'button','aria-pressed':String(C.view===o[0]),'aria-label':'แสดงแบบ'+o[2],onclick:function(){C.view=o[0];try{localStorage.setItem('kloze.cview',o[0])}catch(e){}Array.prototype.forEach.call(tog.children,function(x,i){x.setAttribute('aria-pressed',String(['list','board'][i]===o[0]))});draw()}},[ico(o[1],18)]))});
+    box.appendChild(h('div',{class:'toolbar'},[q,sg,tog]));
+    var info=h('p',{class:'hint',role:'status'}),out=h('div',{class:'cout'});box.appendChild(info);box.appendChild(out);
+    function match(c){var t=norm([c.name,c.phone,needText(c),c.notes].join(' '));return (!C.q||t.indexOf(norm(C.q))>=0)&&(!C.stage||(c.stage||'new')===C.stage)}
+    function draw(){
+      var rows=cs.filter(match);info.textContent=cs.length?'แสดง '+rows.length+' จาก '+cs.length+' คน':'';
+      clear(out);
+      if(!cs.length){out.appendChild(emptyState('customers','ยังไม่มีลูกค้า','เพิ่มลูกค้าคนแรก แล้วลองกดจับคู่ทรัพย์ดู',[h('button',{type:'button',class:'btn solid',text:'เพิ่มลูกค้า',onclick:function(){customerDrawer(null)}})]));return}
+      if(!rows.length){out.appendChild(emptyState('customers','ไม่พบลูกค้าที่ตรงกับตัวกรอง','ลองล้างคำค้นหาหรือเปลี่ยนขั้นตอน'));return}
+      if(C.view==='board')out.appendChild(board(rows));else out.appendChild(clist(rows));
+    }
+    draw();
+    if(OPEN_CUSTOMER){var oc=OPEN_CUSTOMER;OPEN_CUSTOMER=null;if(oc==='new')customerDrawer(null);else{var f=cs.filter(function(x){return x.id===oc})[0];if(f)customerDrawer(f)}}
+    if(keepScroll)window.scrollTo({top:y});
   });
+}
+function avatar(c){return h('span',{class:'av',text:(String(c.name||'?').replace(/^คุณ/,'').trim().charAt(0)||'?').toUpperCase()})}
+function clist(rows){
+  var ul=h('ul',{class:'crows'});
+  rows.forEach(function(c){
+    ul.appendChild(h('li',{},[h('div',{class:'crow',role:'button',tabindex:'0','aria-label':'เปิดรายละเอียด '+c.name,onclick:function(e){if(!e.target.closest('button,select'))customerDrawer(c)},onkeydown:function(e){if((e.key==='Enter'||e.key===' ')&&e.target===e.currentTarget){e.preventDefault();customerDrawer(c)}}},[avatar(c),
+      h('div',{class:'cm'},[h('b',{text:c.name}),h('span',{class:'meta',text:[c.phone,needText(c)].filter(Boolean).join(' · ')||'ยังไม่ระบุความต้องการ'})]),
+      h('div',{class:'cc'},[stageChip(c),followChip(c)]),
+      h('button',{type:'button',class:'btn small',text:'จับคู่',onclick:function(){customerDrawer(c,true)}})])]));
+  });
+  listAnim(ul);return ul;
+}
+function board(rows){
+  var wrap=h('div',{class:'board'});
+  STAGES.forEach(function(s){
+    var items=rows.filter(function(c){return stageOf(c)[0]===s[0]});
+    var col=h('section',{class:'bcol','aria-label':s[1],style:'--sc:'+s[2]},[h('header',{},[h('i'),h('b',{text:s[1]}),h('em',{text:String(items.length)})])]);
+    var body=h('div',{class:'bbody'});col.appendChild(body);
+    items.forEach(function(c){
+      var sel2=sel(STAGES.map(function(x){return [x[0],x[1]]}),stageOf(c)[0]);sel2.className='mv';sel2.setAttribute('aria-label','ย้าย '+c.name+' ไปขั้นตอน');
+      var card=h('article',{class:'kcard',draggable:'true'},[h('div',{class:'kt'},[avatar(c),h('b',{text:c.name})]),h('div',{class:'meta',text:needText(c)||'ยังไม่ระบุความต้องการ'}),h('div',{class:'cc'},[followChip(c)]),
+        h('div',{class:'kb'},[h('button',{type:'button',class:'textbtn',text:'เปิด',onclick:function(){customerDrawer(c)}}),sel2])]);
+      sel2.onchange=function(){setStage(c,sel2.value,card)};
+      card.addEventListener('dragstart',function(e){card.classList.add('dragging');try{e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move'}catch(x){}});
+      card.addEventListener('dragend',function(){card.classList.remove('dragging');Array.prototype.forEach.call(wrap.querySelectorAll('.over'),function(e){e.classList.remove('over')})});
+      body.appendChild(card);
+    });
+    if(!items.length)body.appendChild(h('p',{class:'bempty',text:'ลากการ์ดมาวางที่นี่'}));
+    col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over')});
+    col.addEventListener('dragleave',function(e){if(!col.contains(e.relatedTarget))col.classList.remove('over')});
+    col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');var id='';try{id=e.dataTransfer.getData('text/plain')}catch(x){}var c=rows.filter(function(r){return r.id===id})[0];if(c)setStage(c,s[0],col)});
+    wrap.appendChild(col);
+  });
+  return wrap;
+}
+function customerDrawer(c,runNow){
+  var isNew=!c;c=c||{};
+  var nm=inp('text','ชื่อลูกค้า',c.name),ph=inp('tel','เบอร์/LINE',c.phone),deal=sel([['','ขาย/เช่า (ไม่ระบุ)'],['sale','ซื้อ'],['rent','เช่า']],c.deal||''),
+    pt=sel([['','ทุกประเภท']].concat(PT.map(function(t){return [t,t]})),c.ptype||''),bmin=inp('text','งบต่ำสุด (บาท)',c.bmin),bmax=inp('text','งบสูงสุด (บาท)',c.bmax),
+    loc=inp('text','ทำเล/จังหวัด/โครงการ คั่นด้วยเว้นวรรคหรือ ,',c.loc),bed=inp('number','ห้องนอนอย่างน้อย',c.bed),bath=inp('number','ห้องน้ำอย่างน้อย',c.bath),
+    ex=inp('text','ต้องการเพิ่มเติม เช่น ใกล้ BTS, เลี้ยงสัตว์ได้ (คั่นด้วย ,)',c.extra),nt=h('textarea',{class:'in',rows:'2',placeholder:'โน้ตส่วนตัวเกี่ยวกับลูกค้า'}),
+    stg=sel(STAGES.map(function(s){return [s[0],s[1]]}),c.stage||'new'),fol=inp('date','',c.follow||'');
+  nt.value=c.notes||'';
+  var msg=h('p',{class:'hint',role:'status'}),res=h('div',{class:'matches'});
+  var form=h('div',{class:'dcontent'},[
+    h('div',{class:'grid2'},[field('ชื่อ',nm,true),field('ติดต่อ',ph),field('ขั้นตอน',stg),field('นัดติดตามวันที่',fol)]),
+    h('h4',{text:'ความต้องการ'}),
+    h('div',{class:'grid2'},[field('ต้องการ',deal),field('ประเภททรัพย์',pt),field('งบต่ำสุด',bmin),field('งบสูงสุด',bmax),field('ทำเล',loc,true),field('ห้องนอน',bed),field('ห้องน้ำ',bath),field('ความต้องการเพิ่มเติม',ex,true),field('โน้ตส่วนตัว',nt,true)]),
+    h('div',{class:'bar'},[h('button',{type:'button',class:'btn solid',text:'บันทึกลูกค้า',onclick:function(){
+      if(!nm.value.trim()){msg.textContent='ใส่ชื่อลูกค้าก่อน';nm.focus();return}
+      var rec=Object.assign({},c,{id:c.id||uid('c'),name:nm.value.trim(),phone:ph.value.trim(),deal:deal.value,ptype:pt.value,bmin:bmin.value.trim(),bmax:bmax.value.trim(),loc:loc.value.trim(),bed:bed.value,bath:bath.value,extra:ex.value.trim(),notes:nt.value.trim(),stage:stg.value,follow:fol.value,updatedAt:Date.now(),createdAt:c.createdAt||Date.now()});
+      var btn=this;xPutMany('customers',[rec]).then(function(){if(isNew)celebrate(btn);closeDrawer();K.toast('บันทึกลูกค้าแล้ว');if(rec.stage==='won'&&c.stage!=='won')celebrate(btn);renderCustomers(true)});
+    }})]),msg]);
+  if(!isNew){
+    form.appendChild(h('h4',{text:'ทรัพย์ที่ตรงเงื่อนไข'}));
+    form.appendChild(h('p',{class:'hint',text:'จับคู่จากข้อมูลที่บันทึกล่าสุดของลูกค้าคนนี้ ถ้าเพิ่งแก้เงื่อนไขให้กดบันทึกก่อน'}));
+    form.appendChild(h('div',{class:'bar'},[h('button',{type:'button',class:'btn',text:'จับคู่ทรัพย์',onclick:function(){runMatch(c,res)}})]));
+    form.appendChild(res);
+    var delBox=h('div',{class:'bar sep'});
+    (function plain(){clear(delBox);delBox.appendChild(h('button',{type:'button',class:'textbtn danger',text:'ลบลูกค้าคนนี้',onclick:ask}))})();
+    function ask(){clear(delBox);delBox.appendChild(h('span',{class:'ask',text:'ลบลูกค้า '+c.name+' ถาวร?'}));delBox.appendChild(h('button',{type:'button',class:'btn',text:'ลบเลย',onclick:function(){xDel('customers',c.id).then(function(){closeDrawer();K.toast('ลบลูกค้าแล้ว');renderCustomers(true)})}}));var no=h('button',{type:'button',class:'btn solid',text:'ยกเลิก',onclick:function(){clear(delBox);delBox.appendChild(h('button',{type:'button',class:'textbtn danger',text:'ลบลูกค้าคนนี้',onclick:ask}))}});delBox.appendChild(no);no.focus()}
+    form.appendChild(delBox);
+  }
+  openDrawer(isNew?'เพิ่มลูกค้า':c.name,form,'customers');
+  if(runNow&&!isNew)runMatch(c,res);
 }
 function runMatch(c,res){
   clear(res);res.appendChild(h('p',{class:'hint',text:'กำลังจับคู่…'}));
@@ -2631,44 +3271,50 @@ function runMatch(c,res){
     var ms=[],have={};a[0].forEach(function(r){have[dupKey(r)]=1;var m=matchOne(c,r,'inv');if(m)ms.push(m)});a[1].forEach(function(r){if(have[dupKey(r)])return;var m=matchOne(c,r,'feed');if(m)ms.push(m)}); // a feed item already saved to the inventory is shown once
     ms.sort(function(x,y){return y.score-x.score||(num(x.r.price)||0)-(num(y.r.price)||0)});
     clear(res);
-    if(!ms.length){res.appendChild(h('p',{class:'hint',text:'ยังไม่มีทรัพย์ที่ตรงเงื่อนไข ('+a[0].length+' รายการในคลัง, '+a[1].length+' ในฟีด) ลองขยายงบ ลดเงื่อนไข หรือนำเข้าทรัพย์เพิ่ม'}));return}
+    if(!ms.length){res.appendChild(emptyState('discover','ยังไม่มีทรัพย์ที่ตรงเงื่อนไข','ในคลัง '+a[0].length+' รายการ และฟีด '+a[1].length+' รายการ ลองขยายงบ ลดเงื่อนไข หรือนำเข้าทรัพย์เพิ่ม'));return}
     ms=ms.slice(0,20);var on={};
     res.appendChild(h('p',{class:'hint',text:'พบ '+ms.length+' รายการที่ตรงเงื่อนไข เรียงตามความตรง เลือกรายการที่จะเสนอลูกค้า'}));
     var ul=h('ul',{class:'mlist'});res.appendChild(ul);
     ms.forEach(function(m,i){
       var cb=h('input',{type:'checkbox','aria-label':'เลือก '+m.r.name});cb.onchange=function(){on[i]=cb.checked};
-      ul.appendChild(h('li',{},[h('label',{class:'chk sel'},[cb]),h('div',{class:'pvf'},[h('b',{text:m.r.name}),h('div',{class:'meta',text:metaLine(m.r)+(m.src==='feed'?' · จากฟีด: '+(m.r.source||''):'')}),
+      var th=pic(m.r.photos&&m.r.photos[0]||(m.r.images&&m.r.images[0])||'','', 'mth');
+      ul.appendChild(h('li',{},[h('label',{class:'chk sel'},[cb]),th,h('div',{class:'pvf'},[h('b',{text:m.r.name}),h('div',{class:'meta',text:metaLine(m.r)+(m.src==='feed'?' · จากฟีด: '+(m.r.source||''):'')}),
         h('div',{class:'chips'},m.why.map(function(w){return h('span',{class:'chip ok',text:w})}).concat(m.soft.map(function(w){return h('span',{class:'chip warn',text:w})}))),
-        h('div',{class:'btns'},[m.src==='inv'?h('button',{type:'button',class:'btn',text:'สร้างโบรชัวร์',onclick:function(){K.openInStudio(m.r)}}):h('button',{type:'button',class:'btn',text:'บันทึกเข้าคลัง + สร้างโบรชัวร์',onclick:function(){feedToInventory(m.r).then(function(rec){K.openInStudio(rec)})}})])])]));
+        h('div',{class:'btns'},[m.src==='inv'?h('button',{type:'button',class:'btn',text:'สร้างโบรชัวร์',onclick:function(){closeDrawer();K.openInStudio(m.r)}}):h('button',{type:'button',class:'btn',text:'บันทึกเข้าคลัง + สร้างโบรชัวร์',onclick:function(){feedToInventory(m.r).then(function(rec){closeDrawer();K.openInStudio(rec)})}})])])]));
     });
     var out=h('p',{class:'hint',role:'status'});
     res.appendChild(h('div',{class:'bar'},[h('button',{type:'button',class:'btn solid',text:'คัดลอกข้อความเสนอลูกค้า',onclick:function(){
       var picks=ms.filter(function(m,i){return on[i]});if(!picks.length){out.textContent='เลือกอย่างน้อย 1 รายการก่อน';return}
-      var t=proposalText(c,picks);
-      (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){out.textContent='คัดลอกข้อความเสนอ '+picks.length+' รายการแล้ว วางใน LINE ได้เลย'},function(){out.textContent='คัดลอกอัตโนมัติไม่ได้ ข้อความอยู่ด้านล่าง';res.appendChild(h('textarea',{class:'in',rows:'8',readonly:true,value:t}))});
+      var t=proposalText(c,picks),btn=this;
+      (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){celebrate(btn);out.textContent='คัดลอกข้อความเสนอ '+picks.length+' รายการแล้ว วางใน LINE ได้เลย'},function(){out.textContent='คัดลอกอัตโนมัติไม่ได้ ข้อความอยู่ด้านล่าง';res.appendChild(h('textarea',{class:'in',rows:'8',readonly:true,value:t}))});
     }})]));
     res.appendChild(out);
   });
 }
 RENDER.customers=renderCustomers;
 
-/* ---------- DISCOVER (authorized feeds only) ---------- */
-var D={q:'',pmin:'',pmax:'',type:'',deal:'',bed:'',bath:'',src:''};
+/* ---------- DISCOVER: image-first, authorized feeds and my own inventory ---------- */
+var D={q:'',pmin:'',pmax:'',type:'',deal:'',bed:'',bath:'',src:'',set:'feed',fav:false,view:'grid'};
+try{D.view=localStorage.getItem('kloze.dview')==='list'?'list':'grid'}catch(e){}
+function feedImgs(r){var a=Array.isArray(r.images)?r.images:(r.images?[r.images]:[]);return a.map(safeUrl).filter(Boolean).slice(0,8)}
 function feedToInventory(f){
   var now=Date.now(),r=Object.assign({},f);
-  ['importedAt','srcName','rights'].forEach(function(k){delete r[k]});
+  ['importedAt','srcName','rights','images'].forEach(function(k){delete r[k]});
   r.sourceUrl=safeUrl(f.sourceUrl||f.url);r.id=uid('l');r.updatedAt=now;r.createdAt=now;r.photos=[];
   r.priceHistory=num(r.price)>0?[{t:now,price:r.price}]:[];
   return K.putMany([r]).then(function(){K.refreshCount();K.toast('บันทึกเข้าทรัพย์ของฉันแล้ว');return r});
 }
 function renderDiscover(){
-  var root=clear($('v-discover')),box=h('div',{class:'vwrap'});root.appendChild(box);
-  box.appendChild(h('h2',{text:'ค้นหาทรัพย์ (Discover)'}));
+  var root=clear($('v-discover')),box=h('div',{class:'vwrap wide'});root.appendChild(box);
+  box.appendChild(vhead('discover','ค้นหาทรัพย์','ดูทรัพย์จากแหล่งที่คุณมีสิทธิ์ใช้และนำเข้าเอง หรือจากคลังของคุณ เน้นรูปภาพ ไม่มีข้อมูลจำลองและไม่ดึงข้อมูลจากเว็บอื่นอัตโนมัติ','discover'));
+  var sk=skeletons(6);box.appendChild(sk);
   Promise.all([xAll('feed'),K.allListings()]).then(function(ab){
-    var feed=ab[0],haveInv={};ab[1].forEach(function(r){haveInv[dupKey(r)]=1});
+    sk.remove();
+    var feed=ab[0],mine=ab[1],haveInv={};mine.forEach(function(r){haveInv[dupKey(r)]=1});
     var srcs={};feed.forEach(function(f){var s=srcs[f.source]=srcs[f.source]||{n:0,t:0};s.n++;s.t=Math.max(s.t,f.importedAt||0)});
-    var st=h('div',{class:'card status'},[h('h3',{text:'สถานะแหล่งข้อมูล'})]);
-    if(!feed.length)st.appendChild(h('p',{class:'warnbox',text:'ยังไม่มีแหล่งข้อมูลภายนอกเชื่อมต่อ หน้านี้จะแสดงเฉพาะรายการจากแหล่งที่คุณมีสิทธิ์ใช้และนำเข้าเอง (ฟีด CSV/Excel/JSON หรือ API ของพาร์ตเนอร์) ไม่มีข้อมูลจำลองและไม่มีการดึงข้อมูลจากเว็บอื่นแบบอัตโนมัติ'}));
+    // sources and connection (collapsed once feeds exist)
+    var st=h('details',{class:'card status',open:!feed.length},[h('summary',{},[h('b',{text:'แหล่งข้อมูลและการเชื่อมต่อ'}),h('span',{class:'chip '+(feed.length?'ok':'warn'),text:feed.length?Object.keys(srcs).length+' แหล่ง · '+feed.length+' รายการ':'ยังไม่เชื่อมต่อ'})])]);
+    if(!feed.length)st.appendChild(h('p',{class:'warnbox',text:'ยังไม่มีแหล่งข้อมูลภายนอกเชื่อมต่อ หน้านี้จะแสดงเฉพาะรายการจากแหล่งที่คุณมีสิทธิ์ใช้และนำเข้าเอง (ฟีด CSV/Excel/JSON หรือ API ของพาร์ตเนอร์) ส่วนคลังของคุณดูได้ที่แท็บ "คลังของฉัน"'}));
     Object.keys(srcs).forEach(function(s){
       st.appendChild(h('div',{class:'srcrow'},[h('span',{text:s+' · '+srcs[s].n+' รายการ · นำเข้าล่าสุด '+dateStr(srcs[s].t)}),
         h('button',{type:'button',class:'textbtn danger',text:'ลบรายการของแหล่งนี้','aria-label':'ลบรายการของแหล่ง '+s,onclick:function(){
@@ -2680,6 +3326,7 @@ function renderDiscover(){
     var rights=h('input',{type:'checkbox'}),msg=h('p',{class:'hint',role:'status'}),prev=h('div',{class:'prev'});
     function need(){if(!sname.value.trim()){msg.textContent='ใส่ชื่อแหล่งข้อมูลก่อน';sname.focus();return false}if(!rights.checked){msg.textContent='ต้องยืนยันว่ามีสิทธิ์ใช้ข้อมูลนี้ก่อน (สัญญาพาร์ตเนอร์/ได้รับอนุญาต)';return false}return true}
     imp.appendChild(h('div',{class:'grid2'},[field('ชื่อแหล่งข้อมูล',sname,true),field('ไฟล์ฟีด (CSV / Excel / JSON)',fi,true),field('หรือ ลิงก์ฟีด JSON',url,true)]));
+    imp.appendChild(h('p',{class:'hint',text:'คอลัมน์รูปภาพ (ไม่บังคับ): ใส่ลิงก์รูป https:// หลายรูปคั่นด้วย | หรือเว้นวรรค หัวคอลัมน์ เช่น images, image, รูปภาพ รูปจะถูกโหลดจากเซิร์ฟเวอร์ของแหล่งนั้นโดยตรง ไม่ถูกคัดลอกมาเก็บ'}));
     imp.appendChild(h('label',{class:'chk'},[rights,' ยืนยันว่าฉันมีสิทธิ์นำข้อมูลนี้มาใช้เชิงพาณิชย์ และไม่ได้ได้มาจากการเลี่ยงระบบป้องกันของเว็บไซต์ใด']));
     imp.appendChild(h('div',{class:'bar'},[h('button',{type:'button',class:'btn solid',text:'อ่านไฟล์ฟีด',onclick:function(){
       if(!need())return;var f=fi.files&&fi.files[0];if(!f){msg.textContent='ยังไม่ได้เลือกไฟล์';return}
@@ -2695,36 +3342,70 @@ function renderDiscover(){
     }})]));
     imp.appendChild(msg);imp.appendChild(prev);
     st.appendChild(imp);
-    st.appendChild(h('p',{class:'hint',text:'แหล่งตัวอย่างที่ต้องมี API/Partner feed หรือข้อตกลงอนุญาตก่อนจึงจะเชื่อมได้: DDproperty, LivingInsider, Kaidee, FazWaz ยังไม่ได้เชื่อมต่อ และ Kloze ไม่ดึงข้อมูลจากเว็บเหล่านี้โดยการสแกนหน้าเว็บ'}));
+    st.appendChild(h('p',{class:'hint',text:'แหล่งตัวอย่างที่ต้องมี API/Partner feed หรือข้อตกลงอนุญาตก่อนจึงจะเชื่อมได้: DDproperty, LivingInsider, Kaidee, FazWaz ยังไม่ได้เชื่อมต่อ และ Kloze ไม่ดึงข้อมูลจากเว็บเหล่านี้โดยการสแกนหน้าเว็บ แผนที่ยังไม่เปิดใช้ เพราะฟีดยังไม่มีพิกัดและยังไม่ได้เชื่อมบริการแผนที่'}));
     box.appendChild(st);
-    // filters
+    // set switch: feed / mine
+    var setSeg=h('div',{class:'segx',role:'group','aria-label':'แหล่งที่แสดง'});
+    [['feed','ฟีดที่เชื่อมต่อ ('+feed.length+')'],['mine','คลังของฉัน ('+mine.length+')']].forEach(function(o){setSeg.appendChild(h('button',{type:'button','aria-pressed':String(D.set===o[0]),text:o[1],onclick:function(){D.set=o[0];Array.prototype.forEach.call(setSeg.children,function(x,i){x.setAttribute('aria-pressed',String(['feed','mine'][i]===o[0]))});list()}}))});
     var q=inp('search','จังหวัด / เขต / ทำเล / ชื่อโครงการ',D.q),pmin=inp('text','ราคาต่ำสุด',D.pmin),pmax=inp('text','ราคาสูงสุด',D.pmax),
       pt=sel([['','ทุกประเภท']].concat(PT.map(function(t){return [t,t]})),D.type),dl=sel([['','ขาย/เช่า'],['sale','ขาย'],['rent','เช่า']],D.deal),
-      bed=inp('number','ห้องนอนอย่างน้อย',D.bed),bath=inp('number','ห้องน้ำอย่างน้อย',D.bath),
+      bed=inp('number','นอน ≥',D.bed),bath=inp('number','น้ำ ≥',D.bath),
       src=sel([['','ทุกแหล่ง']].concat(Object.keys(srcs).map(function(s){return [s,s]})),D.src);
-    var info=h('p',{class:'hint',role:'status'}),ul=h('ul',{class:'plist'});
+    [[q,'ค้นหา'],[pmin,'ราคาต่ำสุด'],[pmax,'ราคาสูงสุด'],[pt,'ประเภท'],[dl,'ขายหรือเช่า'],[bed,'ห้องนอนอย่างน้อย'],[bath,'ห้องน้ำอย่างน้อย'],[src,'แหล่งข้อมูล']].forEach(function(x){x[0].setAttribute('aria-label',x[1])});
+    var favb=h('button',{type:'button',class:'chipbtn','aria-pressed':String(D.fav)},[ico('heart',16),' โปรด']);favb.onclick=function(){D.fav=!D.fav;favb.setAttribute('aria-pressed',String(D.fav));list()};
+    var tog=viewToggle(function(){return D.view},function(v){D.view=v;try{localStorage.setItem('kloze.dview',v)}catch(e){}list()});
+    box.appendChild(h('div',{class:'toolbar disc'},[setSeg,q,pmin,pmax,pt,dl,bed,bath,src,favb,tog]));
+    var info=h('p',{class:'hint',role:'status'}),ul=h('ul',{class:'gridlist'});
+    function norm2(r,kind){return {kind:kind,r:r}}
     function list(){
       D.q=q.value;D.pmin=pmin.value;D.pmax=pmax.value;D.type=pt.value;D.deal=dl.value;D.bed=bed.value;D.bath=bath.value;D.src=src.value;
-      var n=norm(D.q),a=num(D.pmin),b=num(D.pmax),rows=feed.filter(function(r){
-        if(D.type&&r.ptype!==D.type)return false;if(D.deal&&r.deal!==D.deal)return false;if(D.src&&r.source!==D.src)return false;
+      ul.className='gridlist'+(D.view==='list'?' list':'');
+      var n=norm(D.q),a=num(D.pmin),b=num(D.pmax),pool=D.set==='mine'?mine.map(function(r){return norm2(r,'mine')}):feed.map(function(r){return norm2(r,'feed')});
+      var rows=pool.filter(function(it){
+        var r=it.r;
+        if(D.type&&r.ptype!==D.type)return false;if(D.deal&&r.deal!==D.deal)return false;if(D.fav&&!r.fav)return false;if(D.src&&it.kind==='feed'&&r.source!==D.src)return false;
         var p=num(r.price);if(a>0&&!(p>=a))return false;if(b>0&&!(p<=b))return false;
         if(num(D.bed)>0&&!(num(r.bed)>=num(D.bed)))return false;if(num(D.bath)>0&&!(num(r.bath)>=num(D.bath)))return false;
         if(n&&norm([r.name,r.prov,r.dist,r.area,r.high].join(' ')).indexOf(n)<0)return false;return true;
       });
-      rows.sort(function(x,y){return (Date.parse(y.posted)||y.importedAt||0)-(Date.parse(x.posted)||x.importedAt||0)});
-      info.textContent=feed.length?'แสดง '+rows.length+' จาก '+feed.length+' รายการในฟีดที่นำเข้า':'ยังไม่มีรายการในฟีด';
+      rows.sort(function(x,y){return (Date.parse(y.r.posted)||y.r.importedAt||y.r.updatedAt||0)-(Date.parse(x.r.posted)||x.r.importedAt||x.r.updatedAt||0)});
+      info.textContent=(D.set==='mine'?'แสดง '+rows.length+' จาก '+mine.length+' รายการในคลังของคุณ':(feed.length?'แสดง '+rows.length+' จาก '+feed.length+' รายการในฟีดที่นำเข้า':''));
       clear(ul);
-      rows.slice(0,100).forEach(function(r){
-        var u=safeUrl(r.sourceUrl||r.url),btns=h('div',{class:'btns'},[u?h('a',{class:'btn',href:u,target:'_blank',rel:'noopener noreferrer',text:'เปิดประกาศต้นฉบับ'}):null,
-          h('button',{type:'button',class:'btn',text:'บันทึกเข้าคลัง',onclick:function(){feedToInventory(r)}}),
-          h('button',{type:'button',class:'btn solid',text:'ส่งไปทำโบรชัวร์',onclick:function(){feedToInventory(r).then(function(rec){K.openInStudio(rec)})}})]);
-        ul.appendChild(h('li',{class:'pcard'},[h('div',{class:'th',text:r.ptype||'ทรัพย์'}),h('div',{class:'pmain'},[h('b',{text:r.name}),h('div',{class:'meta',text:metaLine(r)}),locText(r)?h('div',{class:'meta',text:'ทำเล: '+locText(r)}):null,
-          h('div',{class:'chips'},[h('span',{class:'chip',text:'แหล่ง: '+r.source}),haveInv[dupKey(r)]?h('span',{class:'chip ok',text:'อยู่ในคลังของคุณแล้ว'}):null,r.posted?h('span',{class:'chip',text:'ลงประกาศ '+(isFinite(Date.parse(r.posted))?dateStr(Date.parse(r.posted)):r.posted)}):h('span',{class:'chip',text:'นำเข้า '+dateStr(r.importedAt)})])]),btns]));
-      });
-      if(rows.length>100)ul.appendChild(h('li',{class:'empty',text:'แสดง 100 รายการแรก ใช้ตัวกรองเพื่อจำกัดผล'}));
+      if(!rows.length){ul.className='';
+        ul.appendChild(h('li',{class:'full'},[(D.set==='feed'&&!feed.length)?emptyState('discover','ยังไม่มีฟีดที่เชื่อมต่อ','เชื่อมต่อไฟล์หรือฟีดที่คุณมีสิทธิ์ใช้ได้ที่ด้านบน หรือดูทรัพย์ในคลังของคุณ',[h('button',{type:'button',class:'btn solid',text:'ดูคลังของฉัน',onclick:function(){setSeg.lastChild.click()}})]):(D.set==='mine'&&!mine.length)?emptyState('props','คลังยังว่าง','เพิ่มทรัพย์ในสตูดิโอหรือนำเข้าจากไฟล์',[h('button',{type:'button',class:'btn solid',text:'เริ่มที่สตูดิโอ',onclick:function(){K.newInStudio()}})]):emptyState('discover','ไม่พบรายการที่ตรงกับตัวกรอง','ลองขยายช่วงราคาหรือล้างคำค้นหา')]));return}
+      rows.slice(0,120).forEach(function(it){ul.appendChild(it.kind==='mine'?dcardMine(it.r):dcardFeed(it.r))});
+      if(rows.length>120)ul.appendChild(h('li',{class:'full'},[h('p',{class:'hint',text:'แสดง 120 รายการแรก ใช้ตัวกรองเพื่อจำกัดผล'})]));
+      listAnim(ul);
     }
-    [q,pmin,pmax,bed,bath].forEach(function(e){e.oninput=list});[pt,dl,src].forEach(function(e){e.onchange=list});
-    box.appendChild(h('div',{class:'filters'},[field('ค้นหา',q,true),field('ราคาต่ำสุด',pmin),field('ราคาสูงสุด',pmax),field('ประเภท',pt),field('ขาย/เช่า',dl),field('ห้องนอน',bed),field('ห้องน้ำ',bath),field('แหล่งข้อมูล',src)]));
+    function dcardMine(r){
+      return lcard({imgs:r.photos||[],alt:r.name,name:r.name,fav:r.fav,src:'คลังของฉัน',price:priceText(r),meta:[(r.deal==='rent'?'ให้เช่า':'ขาย')+(r.ptype||''),sizeText(r),r.bed?r.bed+' นอน':'',r.bath?r.bath+' น้ำ':''].filter(Boolean).join(' · '),loc:locText(r),
+        onFav:function(on){r.fav=on;K.patchListing(r.id,{fav:on},true)},onOpen:function(){quick(r,'mine')},
+        actions:[h('button',{type:'button',class:'btn',text:'ดูด่วน',onclick:function(){quick(r,'mine')}}),h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){K.openInStudio(r)}})]});
+    }
+    function dcardFeed(r){
+      var u=safeUrl(r.sourceUrl||r.url),chips=[];
+      if(haveInv[dupKey(r)])chips.push(chipEl('อยู่ในคลังของคุณแล้ว','ok'));
+      chips.push(chipEl(r.posted?'ลงประกาศ '+(isFinite(Date.parse(r.posted))?dateStr(Date.parse(r.posted)):r.posted):'นำเข้า '+dateStr(r.importedAt)));
+      return lcard({imgs:feedImgs(r),alt:r.name,name:r.name,fav:r.fav,src:'แหล่ง: '+r.source,price:priceText(r),meta:[(r.deal==='rent'?'ให้เช่า':'ขาย')+(r.ptype||''),sizeText(r),r.bed?r.bed+' นอน':'',r.bath?r.bath+' น้ำ':''].filter(Boolean).join(' · '),loc:locText(r),chips:chips,
+        onFav:function(on){r.fav=on;xPutMany('feed',[r])},onOpen:function(){quick(r,'feed')},
+        actions:[h('button',{type:'button',class:'btn',text:'ดูด่วน',onclick:function(){quick(r,'feed')}}),h('button',{type:'button',class:'btn solid',text:'ส่งไปทำโบรชัวร์',onclick:function(){feedToInventory(r).then(function(rec){K.openInStudio(rec)})}})]});
+    }
+    function quick(r,kind){
+      var u=safeUrl(r.sourceUrl||r.url),c=h('div',{class:'dcontent'});
+      c.appendChild(carousel(kind==='mine'?(r.photos||[]):feedImgs(r),r.name));
+      c.appendChild(h('div',{class:'dsum'},[h('div',{class:'gprice',text:priceText(r)}),h('b',{class:'gname',text:r.name}),h('div',{class:'meta',text:metaLine(r)}),locText(r)?h('div',{class:'meta loc'},[ico('pin',14),locText(r)]):null]));
+      c.appendChild(h('div',{class:'chips'},[chipEl(kind==='mine'?'คลังของฉัน':'แหล่ง: '+r.source),r.posted?chipEl('ลงประกาศ '+(isFinite(Date.parse(r.posted))?dateStr(Date.parse(r.posted)):r.posted)):null,r.cat?chipEl(r.cat):null]));
+      if(r.high)c.appendChild(h('div',{class:'hl'},[h('h4',{text:'จุดเด่น'}),h('ul',{},String(r.high).split('\n').filter(Boolean).slice(0,9).map(function(x){return h('li',{text:x})}))]));
+      var bar=h('div',{class:'bar'});
+      if(kind==='mine'){bar.appendChild(h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){closeDrawer();K.openInStudio(r)}}))}
+      else{
+        bar.appendChild(h('button',{type:'button',class:'btn solid',text:'ส่งไปทำโบรชัวร์',onclick:function(){feedToInventory(r).then(function(rec){closeDrawer();K.openInStudio(rec)})}}));
+        bar.appendChild(h('button',{type:'button',class:'btn',text:'บันทึกเข้าคลัง',onclick:function(){feedToInventory(r)}}));
+        if(u)bar.appendChild(h('a',{class:'btn',href:u,target:'_blank',rel:'noopener noreferrer'},[ico('out',16),' เปิดประกาศต้นฉบับ']));
+      }
+      c.appendChild(bar);
+      openDrawer(r.name,c,'discover');
+    }
     box.appendChild(info);box.appendChild(ul);list();
   });
 }
@@ -2740,13 +3421,13 @@ function buildBackup(){
 }
 function renderData(note){
   var root=clear($('v-data')),box=h('div',{class:'vwrap'});root.appendChild(box);
-  box.appendChild(h('h2',{text:'ข้อมูล & สำรอง'}));
+  box.appendChild(vhead('data','ข้อมูล & สำรอง','ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์เครื่องนี้ สำรองและกู้คืนได้จากหน้านี้','dash'));
   var counts=h('p',{class:'hint',role:'status',text:'กำลังนับข้อมูล…'}),msg=h('p',{class:'hint',role:'status',text:note||''});
   buildBackup().then(function(b){counts.textContent='ในเครื่องนี้: ทรัพย์ '+b.listings.length+' · ลูกค้า '+b.customers.length+' · ฟีด Discover '+b.feed.length+' รายการ · รูปแบบข้อมูล v'+SCHEMA});
   var fi=h('input',{class:'in',type:'file',accept:'.json,application/json'});
   box.appendChild(h('div',{class:'card'},[h('h3',{text:'สำรองข้อมูล'}),counts,
     h('p',{class:'hint',text:'ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์เครื่องนี้ ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่องจะหาย ควรดาวน์โหลดไฟล์สำรองเก็บไว้เป็นประจำ ไฟล์สำรองมีรูปและข้อมูลเจ้าของ เก็บให้ปลอดภัย'}),
-    h('div',{class:'bar'},[h('button',{type:'button',class:'btn solid',text:'ดาวน์โหลดไฟล์สำรอง (.json)',onclick:function(){K.flushNow().then(buildBackup).then(function(b){download('kloze-backup-'+stampName()+'.json',JSON.stringify(b));msg.textContent='ดาวน์โหลดไฟล์สำรองแล้ว'})}})])]));
+    h('div',{class:'bar'},[h('button',{type:'button',class:'btn solid',text:'ดาวน์โหลดไฟล์สำรอง (.json)',onclick:function(){K.flushNow().then(buildBackup).then(function(b){download('kloze-backup-'+stampName()+'.json',JSON.stringify(b));try{localStorage.setItem('kloze.lastBackup',String(Date.now()))}catch(e){}msg.textContent='ดาวน์โหลดไฟล์สำรองแล้ว';celebrate(document.querySelector('#v-data .btn.solid'))})}})])]));
   box.appendChild(h('div',{class:'card'},[h('h3',{text:'กู้คืน / ย้ายข้อมูลจากไฟล์สำรอง'}),
     h('p',{class:'hint',text:'การกู้คืนเป็นการรวมข้อมูล ไม่ลบอะไรที่มีอยู่ ถ้า id ซ้ำจะเก็บฉบับที่แก้ไขใหม่กว่า ก่อนรวมระบบจะดาวน์โหลดไฟล์สำรองของสถานะปัจจุบันให้ก่อนอัตโนมัติ เพื่อย้อนกลับได้ (rollback)'}),
     field('ไฟล์สำรอง Kloze',fi,true),
@@ -2779,8 +3460,8 @@ RENDER.data=renderData;
 
 /* ---------- boot ---------- */
 var hv=(location.hash||'').replace('#','');
-if(hv&&RENDER[hv]&&FLAGS[hv])showView(hv);else showView('studio');
-window.addEventListener('hashchange',function(){var v=(location.hash||'').replace('#','')||'studio';if(v==='studio'||(RENDER[v]&&FLAGS[v]))K.flushNow().then(function(){showView(v)})});
+if(hv&&(RENDER[hv]||hv==='studio')&&FLAGS[hv]!==0)showView(hv);else showView('dash');
+window.addEventListener('hashchange',function(){var v=(location.hash||'').replace('#','')||'dash';if(v==='studio'||v==='dash'||(RENDER[v]&&FLAGS[v]))K.flushNow().then(function(){showView(v)})});
 window.KlozeV2={pdfText:pdfText,showView:showView,parseCSV:parseCSV,rowsFromTable:rowsFromTable,matchOne:matchOne,dupKey:dupKey,recFromParsed:recFromParsed};
 })();
 </script>
