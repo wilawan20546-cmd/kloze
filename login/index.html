@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เข้าสู่ระบบ · Kloze</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8FCFD">
+<link rel="icon" href="/site/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/boot.js"></script>
+</head>
+<body class="auth-body">
+<header class="nav" id="nav"><div class="nav-in">
+  <a class="brand" href="/" aria-label="Kloze หน้าแรก">Kloze<i></i></a>
+  <span></span>
+  <div class="nav-cta"><a class="btn btn-s" href="/">กลับหน้าแรก</a><a class="btn btn-p btn-s" href="/app/">เปิดโปรแกรม</a></div>
+</div></header>
+<main id="main" class="auth-wrap">
+  <section class="auth-card" aria-labelledby="h-auth">
+    <h1 id="h-auth">เข้าสู่ระบบ</h1>
+    <p class="auth-sub">เข้าสู่ระบบเพื่อใช้งานข้อมูลของคุณบนทุกเครื่องในอนาคต</p>
+    <div class="auth-notice" id="auth-notice" role="note"><strong>ระบบบัญชียังไม่เปิดใช้งาน</strong> หน้านี้เตรียมไว้สำหรับเวอร์ชันถัดไป ตอนนี้ยังกรอกและส่งข้อมูลไม่ได้ ไม่มีข้อมูลใดถูกบันทึกหรือส่งออกจากหน้านี้</div>
+    <form id="auth-form" data-mode="login" novalidate>
+      <label for="f-email">อีเมล</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" disabled>
+      <label for="f-pw">รหัสผ่าน</label><input id="f-pw" name="password" type="password" autocomplete="current-password" disabled>
+      <button class="btn btn-p auth-btn" id="auth-submit" type="submit" disabled aria-disabled="true">เข้าสู่ระบบ</button>
+      <p class="auth-msg" id="auth-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="auth-alt"><a href="/register/">ยังไม่มีบัญชี? สมัครสมาชิก</a></p>
+    <hr class="auth-hr">
+    <p class="auth-use">ใช้งานได้เลยโดยไม่ต้องมีบัญชี ข้อมูลเก็บในเบราว์เซอร์ของคุณ</p>
+    <a class="btn auth-btn" href="/app/">เปิดโปรแกรมทดลอง</a>
+  </section>
+  <aside class="auth-art" aria-hidden="true"><img src="/site/img/scene-condo.svg" alt="" width="800" height="600"></aside>
+</main>
+<script src="/site/auth.js"></script>
+<script src="/site/auth-page.js"></script>
+</body>
+</html>
