@@ -136,3 +136,11 @@ html.lc-still .lc-bird *,html.lc-still .lc-bird{animation:none!important;transit
 html.lc-still .mb-heart{animation:mbHeartStill 1.8s linear forwards!important;transform:translate3d(var(--dx,0),calc(var(--up,100px)*-.6),0)}
 @keyframes mbHeartStill{0%,70%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){html:not(.lc-still) .lc-bird *{animation-duration:.01ms!important}}
+
+/* short windows (laptops at 125-150% zoom): keep the whole card on screen */
+@media (max-height:800px) and (min-width:441px){
+  .lc-main{padding-top:84px;padding-bottom:20px}
+  .lc-card{padding-top:20px;padding-bottom:18px}.lc-card .auth-sub{display:none}.lc-card h1{margin-top:6px}
+  .lc-card .auth-notice{margin:10px 0 0;padding:8px 12px;font-size:.8rem}
+  #auth-form label{margin-top:9px}.lc-card .auth-btn{margin-top:12px}.lc-trial{margin-top:10px;padding-top:10px}
+}
