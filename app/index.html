@@ -434,7 +434,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-align:center;t
             <button type="button" class="hook" data-i="2" aria-pressed="false">เน้นตัวเลข/ความคุ้มค่า</button>
             <button type="button" class="hook" data-i="3" aria-pressed="false">เล่าเรื่องสไตล์นายหน้า</button>
           </div>
-          <button type="button" class="btn small" id="hook-shuffle">🔄 สุ่มคำใหม่</button>
+          <button type="button" class="btn small" id="hook-shuffle">สุ่มคำใหม่</button>
         </div>
         <div class="notice" id="edit-note" style="margin:0" role="status" hidden>รายละเอียดทรัพย์เปลี่ยนหลังจากที่คุณแก้ข้อความไว้ ตรวจก่อนคัดลอก <button type="button" class="textbtn" id="rewrite">เขียนใหม่จากข้อมูลล่าสุด</button></div>
         <textarea class="in out" id="caption"></textarea>
@@ -899,14 +899,14 @@ table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:560px;f
   --soft:6px 6px 16px rgba(64,92,102,.09),-6px -6px 16px rgba(255,255,255,.95);
   --glass:rgba(255,255,255,.78);
   /* motion tokens: micro 120-200, component 180-300, page 200-350, stagger 50-100 */
-  --t-micro:160ms;--t-comp:260ms;--t-page:300ms;--t-stagger:60ms;
-  --spring:cubic-bezier(.34,1.56,.64,1);--spring-soft:cubic-bezier(.22,1.2,.36,1);
+  --t-micro:160ms;--t-comp:340ms;--t-page:320ms;--t-stagger:45ms;
+  --spring:cubic-bezier(.3,1.18,.42,1);--spring-soft:cubic-bezier(.25,1.04,.4,1);
   --sbw:0px;--dock-h:92px;
 }
 @supports (transition-timing-function:linear(0,1)){
   :root{
-    --spring:linear(0,.18 3%,.58 7.5%,.9 12.5%,1.07 17%,1.12 20%,1.09 24%,1.03 30%,.99 37%,.995 46%,1.002 58%,1);
-    --spring-soft:linear(0,.3 4%,.72 9%,.97 14%,1.035 19%,1.03 25%,1.008 33%,.998 45%,1);
+    --spring:linear(0,.066 5.6%,.182 10.0%,.311 14.1%,.437 18.0%,.554 21.8%,.657 25.5%,.745 29.0%,.818 32.5%,.878 35.9%,.925 39.3%,.962 42.6%,.989 45.9%,1.009 49.1%,1.023 52.3%,1.031 55.5%,1.036 58.6%,1.038 61.7%,1.038 64.8%,1.036 67.8%,1.034 70.8%,1.030 73.8%,1.027 76.8%,1.023 79.8%,1.019 82.7%,1.016 85.6%,1.013 88.5%,1.010 91.4%,1.008 94.3%,1.006 97.2%,1);
+    --spring-soft:linear(0,.060 5.6%,.163 10.0%,.275 14.1%,.385 18.0%,.487 21.8%,.577 25.5%,.655 29.0%,.722 32.5%,.778 35.9%,.825 39.3%,.864 42.6%,.896 45.9%,.921 49.1%,.942 52.3%,.958 55.5%,.971 58.6%,.980 61.7%,.988 64.8%,.993 67.8%,.997 70.8%,1.000 73.8%,1.002 76.8%,1.004 79.8%,1.005 82.7%,1.005 85.6%,1.005 88.5%,1.005 91.4%,1.005 94.3%,1.004 97.2%,1);
   }
 }
 body{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
@@ -1120,6 +1120,200 @@ body{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
   .bt,.q-it{opacity:1!important;animation:none!important;transform:none}
   .qmenu.on .q-it{transition:none}
 }
+
+/* =====================================================================
+   V7 Phase A · Final layout & motion polish
+   (layout: desktop without dock, compact bento · motion: softer spring, continuous transitions)
+   ===================================================================== */
+:root{
+  /* quieter light: tighter, lower shadows and less gradient than the first pass */
+  --clay:inset 0 1.5px 0 rgba(255,255,255,.95),0 1px 2px rgba(64,92,102,.07),0 10px 18px -14px rgba(47,127,122,.30);
+  --clay-lift:inset 0 1.5px 0 rgba(255,255,255,.95),0 2px 4px rgba(64,92,102,.07),0 16px 26px -16px rgba(47,127,122,.38);
+  --soft:0 1px 2px rgba(64,92,102,.08),0 4px 10px -6px rgba(64,92,102,.14);
+  --k-sub:#4B666F;
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.clay{filter:drop-shadow(0 4px 4px rgba(64,92,102,.12))}
+.meta,.hint{color:#4B666F}
+
+/* ---- page transition: new view rises in, old view fades out as a ghost (never an empty frame) ---- */
+.vin{animation:vinO .2s ease-out backwards,vinT var(--t-page) var(--spring-soft) backwards}
+@keyframes vinO{from{opacity:0}}
+@keyframes vinT{from{transform:translateY(14px) scale(.992)}}
+.vghost{animation:vout .2s cubic-bezier(.4,0,.8,.6) forwards;will-change:opacity,transform}
+@keyframes vout{to{opacity:0;transform:translateY(-8px) scale(.994)}}
+.vghost *{animation:none!important;transition:none!important}
+.vghost .bt,.vghost .gcard,.vghost .crow,.vghost .prow,.vghost li{opacity:1!important}
+body.fastnav .vin{animation-duration:.14s,.2s}
+body.fastnav .bt,body.fastnav .gcard,body.fastnav .crow,body.fastnav .prow,body.fastnav .bt li,body.fastnav .hbar,body.fastnav .seg{animation-delay:0ms!important;animation-duration:.2s!important}
+
+/* ---- cards: small translate + scale as well as opacity, soft spring, staggered by --d ---- */
+.bt{opacity:1;animation:bpop .5s var(--spring-soft) var(--d,0ms) backwards}
+.bt.sk{animation:none}
+@keyframes bpop{from{opacity:0;transform:translateY(16px) scale(.965)}}
+.gcard,.crow,.prow{animation-timing-function:var(--spring-soft);animation-duration:.46s}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+/* list rows and chart parts arrive one after another inside their card */
+.bt .rlist>li,.bt .dmlist>li,.bt .flist>li,.bt .wkstrip>li,.bt .legend>li,.bt .flow-l>li,.bt .hbar{animation:rowin .4s var(--spring-soft) calc(var(--d,0ms) + 160ms + var(--n,0)*42ms) backwards}
+.bt :is(.rlist,.dmlist,.flist,.wkstrip,.legend,.flow-l)>li:nth-child(1),.bt .hbar:nth-of-type(1){--n:0}
+.bt :is(.rlist,.dmlist,.flist,.wkstrip,.legend,.flow-l)>li:nth-child(2),.bt .hbar:nth-of-type(2){--n:1}
+.bt :is(.rlist,.dmlist,.flist,.wkstrip,.legend,.flow-l)>li:nth-child(3),.bt .hbar:nth-of-type(3){--n:2}
+.bt :is(.rlist,.dmlist,.flist,.wkstrip,.legend,.flow-l)>li:nth-child(4),.bt .hbar:nth-of-type(4){--n:3}
+.bt :is(.rlist,.dmlist,.flist,.wkstrip,.legend,.flow-l)>li:nth-child(5),.bt .hbar:nth-of-type(5){--n:4}
+.bt :is(.rlist,.dmlist,.flist,.wkstrip,.legend,.flow-l)>li:nth-child(6),.bt .hbar:nth-of-type(6){--n:5}
+.bt .wkstrip>li:nth-child(7){--n:6}
+@keyframes rowin{from{opacity:0;transform:translateY(9px)}}
+.donut{animation:donutIn .7s var(--spring-soft) calc(var(--d,0ms) + 140ms) backwards}
+@keyframes donutIn{from{opacity:0;transform:rotate(-50deg) scale(.86)}}
+.donut .seg{animation:segIn .5s ease-out calc(var(--d,0ms) + 260ms + var(--i)*140ms) backwards}
+@keyframes segIn{from{opacity:0}}
+.spark .sp-l{animation-duration:.7s}
+
+/* ---- sidebar indicator: one soft glide with a tiny overshoot, no slide-in on first paint ---- */
+.vind{will-change:transform}
+.vind.nt{transition:none!important}
+@media (min-width:1024px){
+  .vind{transition:transform .46s var(--spring),height .3s var(--k-ease),background-color .35s}
+  .vtab{transition:background-color .2s,color .2s}
+  .vtab .ico{transition:transform var(--t-comp) var(--spring),fill-opacity var(--t-micro)}
+  .vtab:hover .ico{transform:scale(1.1) translateX(1px)}
+}
+
+/* ---- illustration: every part moves on its own, very gently ---- */
+.illo .il{transform-box:fill-box;transform-origin:50% 100%}
+.il-tw{animation:ilBob 7.2s ease-in-out infinite;--a:3px}
+.il-tw:nth-child(odd){animation-duration:8.4s;animation-delay:-3.1s}
+.il-hs{animation:ilBob 5.8s ease-in-out -1.4s infinite;--a:4px}
+.il-tr{animation:ilSway 4.6s ease-in-out infinite;--r:2.2deg}
+.il-tr:nth-child(even){animation-duration:5.7s;animation-delay:-2s}
+.il-st{transform-origin:50% 50%;animation:ilTwinkle 3.4s ease-in-out infinite}
+.il-st:nth-child(2n){animation-delay:-1.1s}.il-st:nth-child(3n){animation-delay:-2.2s;animation-duration:4.1s}
+.il-cl{transform-origin:50% 50%;animation:ilDrift 12s ease-in-out infinite alternate}
+.il-cl2{animation-duration:15s;animation-delay:-6s}
+.il-sun{transform-origin:50% 50%;animation:ilPulse 6.5s ease-in-out infinite}
+@keyframes ilBob{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--a,3px)*-1))}}
+@keyframes ilSway{0%,100%{transform:rotate(calc(var(--r)*-1))}50%{transform:rotate(var(--r))}}
+@keyframes ilTwinkle{0%,100%{transform:scale(.72);opacity:.55}50%{transform:scale(1.14);opacity:1}}
+@keyframes ilDrift{from{transform:translateX(-5px)}to{transform:translateX(9px)}}
+@keyframes ilPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.hero-art svg{animation:none!important;filter:none}
+
+/* ---- drawers and dialogs: soft spring in, quicker ease out; content rises in after the panel ---- */
+.dback{transition:opacity .3s ease}
+.drawer{transition:transform .26s cubic-bezier(.5,0,.75,0)}
+.drawer.on{transition:transform .5s var(--spring-soft)}
+.drawer .dcontent>*,.drawer .dbody>*:not(.dcontent){animation:rowin .42s var(--spring-soft) backwards}
+.drawer .dcontent>*:nth-child(1){animation-delay:.12s}.drawer .dcontent>*:nth-child(2){animation-delay:.17s}.drawer .dcontent>*:nth-child(3){animation-delay:.22s}.drawer .dcontent>*:nth-child(4){animation-delay:.27s}.drawer .dcontent>*:nth-child(n+5){animation-delay:.32s}
+@media (max-width:640px){.drawer{transition:transform .24s cubic-bezier(.5,0,.75,0)}.drawer.on{transition:transform .46s var(--spring-soft)}}
+dialog{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .2s ease,transform .26s cubic-bezier(.5,0,.75,0),overlay .26s allow-discrete,display .26s allow-discrete}
+dialog[open]{opacity:1;transform:none;transition:opacity .22s ease,transform .46s var(--spring-soft),overlay .46s allow-discrete,display .46s allow-discrete}
+@starting-style{dialog[open]{opacity:0;transform:translateY(14px) scale(.97)}}
+dialog::backdrop{background:rgba(64,92,102,.26);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .26s ease,overlay .26s allow-discrete,display .26s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+.q-it{transition:background-color .15s}
+
+/* =========================== DESKTOP (≥1024px): no dock, compact bento =========================== */
+.top-add{display:none}
+@media (min-width:1024px){
+  :root{--dock-h:0px}
+  .dock{display:none}
+  body{padding-bottom:28px}
+  .top{padding-top:12px;padding-bottom:0}
+  .topact{flex-wrap:nowrap}
+  .top-add{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px 0 14px}
+  .top-add .ico{transition:transform var(--t-comp) var(--spring)}
+  .top-add.open .ico{transform:rotate(135deg)}
+  .qmenu{bottom:auto;left:auto;top:64px;right:24px;transform-origin:top right;transform:translateY(-10px) scale(.95)}
+  .qmenu.on{transform:none}
+  .tray{bottom:18px}
+  /* page width follows the screen instead of leaving a wide empty gutter at 1366 */
+  .bentowrap{max-width:1240px}
+  .bento{gap:14px}
+  .bt{padding:16px 18px;border-radius:24px}
+  /* hero: ~45% shorter, same content */
+  .hero{padding:22px 26px;min-height:0;display:block}
+  .hero::before{display:none}
+  .hero-t{max-width:min(660px,66%);gap:6px}
+  .hero h2{font-size:clamp(24px,2.3vw,30px);line-height:1.2}
+  .hero p{font-size:14px;line-height:1.5}
+  .hero .eyebrow{font-size:12px}
+  .hchips{margin:2px 0 1px}.hchips li{padding:3px 11px;font-size:12px}
+  .hero-paste{grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:10px;margin-top:6px}
+  .hero-paste .in{min-height:0;height:56px;padding:9px 13px;resize:none;font-size:14px;line-height:1.45}
+  .hero-paste .btn{white-space:nowrap;padding:0 20px;min-height:56px}
+  .hero-art{width:min(32%,320px);right:20px;bottom:0}
+  /* stat cards: ~100px, icon beside the label, mini chart beside the number */
+  .stats-g{gap:14px}
+  .stat{min-height:0;padding:13px 16px 12px;gap:1px}
+  .stat .st-i{top:11px;right:12px}.stat .st-i svg{width:38px;height:38px}
+  .stat .sl{min-height:0;max-width:calc(100% - 52px);font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat b{font-size:clamp(26px,2.3vw,31px);margin-top:3px;line-height:1.15}
+  .stat .ss{font-size:12px;line-height:1.4;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat .spark{position:absolute;right:16px;top:38px;width:38%;height:26px;margin:0}
+  .stat .mpipe{position:absolute;right:16px;top:50px;width:44%;margin:0}
+  /* shortcuts: one slim row of tiles */
+  .qa{padding:8px}
+  .qa-g{gap:8px}
+  .qt{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i b" "i s";justify-items:start;align-items:center;column-gap:10px;row-gap:0;padding:7px 10px;text-align:left;min-height:56px;border-radius:18px}
+  .qt .clay{grid-area:i}.qt .clay svg{width:38px;height:38px}
+  .qt b{grid-area:b;margin:0;font-size:13.5px;line-height:1.3;align-self:end}
+  .qt span:not(.clay){grid-area:s;font-size:11.5px;line-height:1.3;align-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  /* data area: wider lists, charts and follow-ups get the room the hero and dock gave back */
+  .recent{grid-column:span 7;grid-row:span 2}.follow,.upcoming{grid-column:span 5}
+  .match{grid-column:span 7;grid-row:span 2}.deals,.cmsum{grid-column:span 5}
+  .chart,.chart:last-of-type{grid-column:span 6}
+  .flow{grid-column:span 12}
+  .bt h3{font-size:14.5px}
+  .rth{width:48px;height:48px;border-radius:14px}
+  .rlist,.flist{gap:4px}.dmlist{gap:2px}
+  .rrow{padding:6px 8px}.frow{padding:7px 8px}.mrow{padding:6px 8px}
+  .bt-h{margin-bottom:4px}
+  .hbar{margin-top:7px}
+  .donutw{gap:14px}.donut{width:96px}
+  .cm-body{gap:14px;margin:4px 0 2px}.ringw,.ringc{width:80px;height:80px}.rg-t{font-size:15px}
+  .cmsum .cm-fig{gap:5px;min-width:130px}.cmsum .btn{margin-top:6px}
+  .wkstrip{margin:6px 0 8px}
+  .flow-l{gap:8px!important;margin-top:4px}
+  .fstep{min-height:0;padding:9px 12px}.fv{font-size:21px}
+  .bk{padding:12px 18px}
+  .empty-state{padding:10px 8px}.empty-state .illo{width:120px}
+  /* the sidebar must fit on a 657px-high viewport (1366×768 minus browser chrome) */
+  .views{top:12px;bottom:12px;padding:12px 10px 8px}
+  .sb-head{padding:2px 12px 8px}
+  .vgroup{margin:8px 14px 2px}
+  .vtab{min-height:44px}
+  .sb-foot{padding-top:6px;gap:2px}
+  .sb-acct{padding:6px 8px}.sb-av{width:34px;height:34px}
+  .sb-tog{min-height:38px}
+}
+@media (min-width:1024px) and (max-height:760px){
+  .vtab{min-height:40px;font-size:14px}
+  .vgroup{margin:6px 14px 0}
+  .sb-head{padding-bottom:4px}
+  .sb-tag{display:none}
+  .sb-tog{min-height:34px}
+}
+@media (min-width:1024px) and (max-width:1279.98px){
+  .qt span:not(.clay){display:none}.qt{min-height:50px}
+  .hero-art{width:min(30%,280px)}
+}
+@media (min-width:1024px) and (max-width:1279.98px) and (max-height:900px){.hero-t{max-width:66%}}
+@media (prefers-reduced-motion:reduce){
+  .illo .il,.donut,.donut .seg,.bt .rlist>li,.bt .dmlist>li,.bt .flist>li,.bt .wkstrip>li,.bt .legend>li,.bt .flow-l>li,.bt .hbar,.drawer .dcontent>*,.vin,.vghost{animation:none!important}
+  .drawer,.drawer.on,dialog,dialog[open],dialog::backdrop,.vind,.top-add .ico{transition-duration:.01ms!important}
+}
+
+/* tablet / phone: single or two-column flow in the new card order */
+@media (max-width:1023.98px){
+  .recent,.match{grid-column:span 12;grid-row:auto}
+  .follow,.upcoming,.deals,.cmsum,.chart{grid-column:span 6}
+}
+@media (max-width:860px){.follow,.upcoming,.deals,.cmsum,.chart{grid-column:span 12}}
+/* clearer primary buttons: white text on teal reaches >=4.5:1 over the whole gradient */
+.btn.solid{background:linear-gradient(180deg,#2F7F7A,#27706B);border-color:#27706B;box-shadow:0 6px 14px -8px rgba(39,112,107,.6)}
+.btn.solid:hover{box-shadow:0 8px 18px -8px rgba(39,112,107,.7)}
+.wkstrip i{font-size:11px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
@@ -1880,7 +2074,7 @@ function loadFonts(){
 var BADGES=['','✨ ห้องแต่งใหม่พร้อมอยู่','🔥 ราคาต่ำกว่าตลาด','💎 ห้องมุมวิวสวย','📍 ทำเลดีเดินทางง่าย'],badge=0;
 (function(){
   ['ไม่ติดป้าย'].concat(BADGES.slice(1)).forEach(function(t,i){
-    var b=document.createElement('button');b.type='button';b.className='bchip';b.dataset.b=i;b.textContent=t;
+    var b=document.createElement('button');b.type='button';b.className='bchip';b.dataset.b=i;b.textContent=i?t.replace(/^[^\sก-๙A-Za-z0-9]+\s*/,''):t;
     b.onclick=function(){badge=i;showBadge();if(data)renderCard();queueSave()};
     $('badges').appendChild(b);
   });
@@ -1957,7 +2151,7 @@ $('hook-shuffle').onclick=function(){
   var n=headline(data).n;
   if(n<2){toast('สไตล์นี้มีประโยคเดียวสำหรับข้อมูลชุดนี้ ลองใส่ขนาดหรือจุดเด่นเพิ่มเพื่อให้สุ่มได้');return}
   hIdx[hStyle]=(hIdx[hStyle]+1+Math.floor(Math.random()*(n-1)))%n;
-  rebuildCaption();flash(this,'🔄 ได้คำใหม่แล้ว');
+  rebuildCaption();flash(this,'ได้คำใหม่แล้ว');
 };
 showHook();
 function subPost(which){
@@ -3014,20 +3208,20 @@ function ensureDefs(){ // shared gradients live in one always-rendered svg: a di
 }
 function illo(kind,cls){
   ensureDefs();var g='';
-  var star=function(x,y,s,c){return '<path d="M'+x+' '+(y-s)+'l'+(s*.28)+' '+(s*.72)+' '+(s*.72)+' '+(s*.28)+'-'+(s*.72)+' '+(s*.28)+'-'+(s*.28)+' '+(s*.72)+'-'+(s*.28)+'-'+(s*.72)+'-'+(s*.72)+'-'+(s*.28)+' '+(s*.72)+'-'+(s*.28)+'z" fill="'+c+'"/>'};
+  var star=function(x,y,s,c){return '<path class="il il-st" d="M'+x+' '+(y-s)+'l'+(s*.28)+' '+(s*.72)+' '+(s*.72)+' '+(s*.28)+'-'+(s*.72)+' '+(s*.28)+'-'+(s*.28)+' '+(s*.72)+'-'+(s*.28)+'-'+(s*.72)+'-'+(s*.72)+'-'+(s*.28)+' '+(s*.72)+'-'+(s*.28)+'z" fill="'+c+'"/>'};
   var tower=function(x,y,w,hh,fill,sideFill,topFill){
-    var dx=w*.4,dy=w*.2,s='<polygon points="'+(x+w)+','+y+' '+(x+w+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y+hh-dy)+' '+(x+w)+','+(y+hh)+'" fill="'+sideFill+'"/><polygon points="'+x+','+y+' '+(x+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y-dy)+' '+(x+w)+','+y+'" fill="'+topFill+'"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="2" fill="'+fill+'"/>';
+    var dx=w*.4,dy=w*.2,s='<g class="il il-tw"><polygon points="'+(x+w)+','+y+' '+(x+w+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y+hh-dy)+' '+(x+w)+','+(y+hh)+'" fill="'+sideFill+'"/><polygon points="'+x+','+y+' '+(x+dx)+','+(y-dy)+' '+(x+w+dx)+','+(y-dy)+' '+(x+w)+','+y+'" fill="'+topFill+'"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="2" fill="'+fill+'"/>';
     var cols=3,rows=Math.floor((hh-14)/22);
     for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)s+='<rect x="'+(x+8+c*((w-16)/cols))+'" y="'+(y+10+r*22)+'" width="'+((w-16)/cols-6)+'" height="12" rx="3" fill="#fff" opacity="'+(((r*3+c)%5===1)?.95:.62)+'"/>';
-    return s;
+    return s+'</g>';
   };
   var house=function(x,y,fill,side,roof,roofSide){
-    return '<polygon points="'+(x+70)+','+(y+40)+' '+(x+94)+','+(y+28)+' '+(x+94)+','+(y+98)+' '+(x+70)+','+(y+110)+'" fill="'+side+'"/><rect x="'+x+'" y="'+(y+40)+'" width="70" height="70" rx="3" fill="'+fill+'"/><polygon points="'+(x+35)+','+y+' '+(x+78)+','+(y+40)+' '+(x+102)+','+(y+28)+' '+(x+59)+','+(y-12)+'" fill="'+roofSide+'"/><polygon points="'+(x-8)+','+(y+40)+' '+(x+35)+','+y+' '+(x+78)+','+(y+40)+'" fill="'+roof+'"/><rect x="'+(x+12)+'" y="'+(y+68)+'" width="20" height="42" rx="5" fill="#fff" opacity=".85"/><circle cx="'+(x+27)+'" cy="'+(y+90)+'" r="1.8" fill="#D8C27A"/><rect x="'+(x+42)+'" y="'+(y+62)+'" width="19" height="19" rx="4" fill="#fff" opacity=".7"/>';
+    return '<g class="il il-hs"><polygon points="'+(x+70)+','+(y+40)+' '+(x+94)+','+(y+28)+' '+(x+94)+','+(y+98)+' '+(x+70)+','+(y+110)+'" fill="'+side+'"/><rect x="'+x+'" y="'+(y+40)+'" width="70" height="70" rx="3" fill="'+fill+'"/><polygon points="'+(x+35)+','+y+' '+(x+78)+','+(y+40)+' '+(x+102)+','+(y+28)+' '+(x+59)+','+(y-12)+'" fill="'+roofSide+'"/><polygon points="'+(x-8)+','+(y+40)+' '+(x+35)+','+y+' '+(x+78)+','+(y+40)+'" fill="'+roof+'"/><rect x="'+(x+12)+'" y="'+(y+68)+'" width="20" height="42" rx="5" fill="#fff" opacity=".85"/><circle cx="'+(x+27)+'" cy="'+(y+90)+'" r="1.8" fill="#D8C27A"/><rect x="'+(x+42)+'" y="'+(y+62)+'" width="19" height="19" rx="4" fill="#fff" opacity=".7"/></g>';
   };
-  var tree=function(x,y,s){return '<rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+(14*s)+'" rx="2" fill="#B9CDBF"/><circle cx="'+x+'" cy="'+(y-6*s)+'" r="'+(15*s)+'" fill="url(#gC)"/><circle cx="'+(x+9*s)+'" cy="'+(y-1*s)+'" r="'+(10*s)+'" fill="#CBEBDC"/>'};
+  var tree=function(x,y,s){return '<g class="il il-tr"><rect x="'+(x-2)+'" y="'+y+'" width="4" height="'+(14*s)+'" rx="2" fill="#B9CDBF"/><circle cx="'+x+'" cy="'+(y-6*s)+'" r="'+(15*s)+'" fill="url(#gC)"/><circle cx="'+(x+9*s)+'" cy="'+(y-1*s)+'" r="'+(10*s)+'" fill="#CBEBDC"/></g>'};
   var body;
   if(kind==='hero'){
-    body='<svg viewBox="0 0 380 230" role="img" aria-label="ภาพประกอบอาคารสีพาสเทล">'+g+'<circle cx="300" cy="52" r="30" fill="#FFF1C9"/><ellipse cx="190" cy="208" rx="176" ry="13" fill="#2F7F7A" opacity=".10"/><g opacity=".95"><rect x="28" y="40" width="68" height="20" rx="10" fill="#fff"/><rect x="48" y="28" width="40" height="20" rx="10" fill="#fff"/><rect x="250" y="96" width="62" height="18" rx="9" fill="#fff"/></g>'+tower(222,48,62,158,'url(#gA)','#9FD6C0','#F1FAF6')+tower(150,98,42,108,'url(#gD)','#A7C7EF','#EEF5FE')+house(40,100,'url(#gB)','#F0D68A','#D9CCF2','#C3B1EA')+tree(24,170,1)+tree(352,176,.9)+star(120,50,9,'#FFF1C9')+star(336,128,7,'#fff')+star(196,36,6,'#E6DDF8')+'</svg>';
+    body='<svg viewBox="0 0 380 230" role="img" aria-label="ภาพประกอบอาคารสีพาสเทล">'+g+'<circle class="il il-sun" cx="300" cy="52" r="30" fill="#FFF1C9"/><ellipse cx="190" cy="208" rx="176" ry="13" fill="#2F7F7A" opacity=".10"/><g class="il il-cl" opacity=".95"><rect x="28" y="40" width="68" height="20" rx="10" fill="#fff"/><rect x="48" y="28" width="40" height="20" rx="10" fill="#fff"/></g><g class="il il-cl il-cl2" opacity=".95"><rect x="250" y="96" width="62" height="18" rx="9" fill="#fff"/></g>'+tower(222,48,62,158,'url(#gA)','#9FD6C0','#F1FAF6')+tower(150,98,42,108,'url(#gD)','#A7C7EF','#EEF5FE')+house(40,100,'url(#gB)','#F0D68A','#D9CCF2','#C3B1EA')+tree(24,170,1)+tree(352,176,.9)+star(120,50,9,'#FFF1C9')+star(336,128,7,'#fff')+star(196,36,6,'#E6DDF8')+'</svg>';
   }else if(kind==='props'){
     body='<svg viewBox="0 0 200 150" role="img" aria-label="ภาพประกอบบ้านสีพาสเทล">'+g+'<circle cx="150" cy="38" r="20" fill="#FFF1C9"/><ellipse cx="100" cy="134" rx="84" ry="9" fill="#2F7F7A" opacity=".10"/>'+house(48,44,'url(#gD)','#A7C7EF','#C9DDF8','#B1CDF1')+tree(30,116,.85)+star(160,88,7,'#fff')+star(34,48,6,'#D5E6FC')+'</svg>';
   }else if(kind==='customers'){
@@ -3124,16 +3318,42 @@ var VIEWS=[['dash','ภาพรวม','dash'],['studio','สตูดิโอ
 FLAGS.dash=1;FLAGS.proposals=1;FLAGS.brand=1;
 var RENDER={},cur='dash',nav=$('views'),ind=h('span',{class:'vind','aria-hidden':'true'});
 nav.appendChild(ind);
+var indPlaced=false;
 function moveInd(){
   var b=nav.querySelector('[aria-current="page"]');if(!b||!b.offsetWidth){return}
+  if(!indPlaced){indPlaced=true;ind.classList.add('nt');requestAnimationFrame(function(){requestAnimationFrame(function(){ind.classList.remove('nt')})})}
   var side=window.matchMedia('(min-width:1024px)').matches;
   if(side){ // sidebar: the indicator slides vertically behind the active item
     ind.style.width='';ind.style.height=b.offsetHeight+'px';ind.style.transform='translateY('+b.offsetTop+'px)';ind.style.background=MOD[b.dataset.m][0];return;
   }
   ind.style.height='';ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)';ind.style.background=MOD[b.dataset.m][0];
 }
+/* page transition: the view being left fades out as a light ghost while the new one rises in, so there is never an empty frame.
+   Fast switching (a second click within 450 ms) skips the ghost and the stagger, and the latest click always wins. */
+var navTok=0,navLast=0,ghosts=[];
+function dropGhosts(){ghosts.forEach(function(g){try{g.remove()}catch(e){}});ghosts=[]}
+function makeGhost(old){
+  if(REDUCED||!old||old.hidden||old.id==='v-studio'||old.tagName==='MAIN'||window.scrollY>160)return;
+  var r=old.getBoundingClientRect();if(!r.width||!r.height)return;
+  var n=old.getElementsByTagName('*').length;if(n>1800)return;
+  var g=old.cloneNode(true);g.removeAttribute('id');g.removeAttribute('hidden');
+  Array.prototype.forEach.call(g.querySelectorAll('[id]'),function(e){e.removeAttribute('id')});
+  Array.prototype.forEach.call(g.querySelectorAll('canvas,textarea,input,select'),function(e){e.setAttribute('tabindex','-1')});
+  g.classList.remove('vin');g.classList.add('vghost');g.setAttribute('aria-hidden','true');g.inert=true;
+  g.style.cssText='position:absolute;left:'+(r.left+window.scrollX)+'px;top:'+(r.top+window.scrollY)+'px;width:'+r.width+'px;margin:0;pointer-events:none;z-index:30';
+  document.body.appendChild(g);ghosts.push(g);
+  setTimeout(function(){var i=ghosts.indexOf(g);if(i>=0)ghosts.splice(i,1);try{g.remove()}catch(e){}},230);
+}
+function go(v){ // every menu entry point: only the newest click is applied
+  var t=++navTok;
+  return K.flushNow().then(function(){if(t===navTok)showView(v)});
+}
 function showView(v){
   if(!RENDER[v]&&v!=='studio')v='dash';
+  var nowT=Date.now(),fast=nowT-navLast<450;navLast=nowT;navTok++;
+  var prev=cur===v?null:(cur==='studio'?document.querySelector('main'):$('v-'+cur));
+  dropGhosts();if(prev&&!fast)makeGhost(prev);
+  document.body.classList.toggle('fastnav',fast);
   cur=v;closeDrawer();document.body.setAttribute('data-view',v);
   document.querySelector('main').hidden=v!=='studio';
   VIEWS.forEach(function(x){var s=$('v-'+x[0]);if(s)s.hidden=x[0]!==v});
@@ -3149,7 +3369,7 @@ function showView(v){
 VIEWS.forEach(function(x){
   if(x[3]&&!FLAGS[x[3]])return;
   var m=MOD[x[2]];
-  nav.appendChild(h('button',{type:'button',class:'vtab','data-v':x[0],'data-m':x[2],style:'--ci:'+m[1],onclick:function(){K.flushNow().then(function(){showView(x[0])})}},[ico(x[2],18),h('span',{text:x[1]})]));
+  nav.appendChild(h('button',{type:'button',class:'vtab','data-v':x[0],'data-m':x[2],style:'--ci:'+m[1],onclick:function(){go(x[0])}},[ico(x[2],18),h('span',{text:x[1]})]));
 });
 K.setShowView(showView);
 window.addEventListener('resize',moveInd);
@@ -4222,7 +4442,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu(t
 nav.addEventListener('click',function(e){if(e.target.closest('.vtab'))closeMenu(false)});
 (function buildSidebar(){
   // brand head (the header's own <h1> stays for assistive tech; it is hidden visually on desktop)
-  var head=h('a',{class:'sb-head',href:'/app/','aria-label':'Kloze ภาพรวม',onclick:function(e){e.preventDefault();K.flushNow().then(function(){showView('dash')})}},[h('span',{class:'sb-logo'},[h('b',{text:'Kloze'}),h('i',{'aria-hidden':'true'})]),h('span',{class:'sb-tag',text:'Property Closing Studio'})]);
+  var head=h('a',{class:'sb-head',href:'/app/','aria-label':'Kloze ภาพรวม',onclick:function(e){e.preventDefault();go('dash')}},[h('span',{class:'sb-logo'},[h('b',{text:'Kloze'}),h('i',{'aria-hidden':'true'})]),h('span',{class:'sb-tag',text:'Property Closing Studio'})]);
   nav.insertBefore(head,nav.firstChild);
   var sheetT=h('div',{class:'sb-sheet-t'},[h('b',{text:'เมนูทั้งหมด'}),h('button',{type:'button',class:'sb-x','aria-label':'ปิดเมนู',onclick:function(){closeMenu(true)}},[ico('close',18)])]);
   nav.insertBefore(sheetT,head);
@@ -4269,27 +4489,31 @@ var dockEl=h('nav',{class:'dock','aria-label':'ทางลัดเมนูห
 dockEl.appendChild(dockPill);
 DOCK.forEach(function(x){
   if(x[0]!=='studio'&&x[0]!=='dash'&&!RENDER[x[0]])return; // dash renders from ui5_dash.js, loaded right after this file
-  var b=h('button',{type:'button',class:'dk','data-v':x[0],'data-tip':x[1],'aria-label':x[1],onclick:function(){closeQuick(false);K.flushNow().then(function(){showView(x[0])})}},[ico(x[0],22),h('span',{class:'dk-l',text:x[1]})]);
+  var b=h('button',{type:'button',class:'dk','data-v':x[0],'data-tip':x[1],'aria-label':x[1],onclick:function(){closeQuick(false);go(x[0])}},[ico(x[0],22),h('span',{class:'dk-l',text:x[1]})]);
   b.style.setProperty('--ci',(MOD[x[0]]||MOD.dash)[1]);dockEl.appendChild(b);
 });
 quickBtn=h('button',{type:'button',class:'dk dk-add',id:'dock-add','data-tip':'เพิ่มใหม่','aria-label':'เพิ่มใหม่','aria-haspopup':'menu','aria-expanded':'false',onclick:function(){quickEl&&quickEl.classList.contains('on')?closeQuick(true):openQuick()}},[ico('plus',22),h('span',{class:'dk-l',text:'เพิ่ม'})]);
 dockEl.appendChild(h('span',{class:'dk-sep','aria-hidden':'true'}));dockEl.appendChild(quickBtn);
 document.body.appendChild(dockEl);
+var topAdd=h('button',{type:'button',class:'btn solid top-add',id:'top-add','aria-haspopup':'menu','aria-expanded':'false',onclick:function(){quickEl&&quickEl.classList.contains('on')?closeQuick(true):openQuick()}},[ico('plus',18),h('span',{text:'เพิ่มใหม่'})]);
+(function(){var ta=document.querySelector('.topact');if(ta)ta.appendChild(topAdd)})();
+function addTrigger(){return DESK.matches?topAdd:quickBtn}
 function quickItems(){return [['clay','studio','ทรัพย์ใหม่','พิมพ์หรือวางข้อความจาก LINE',function(){K.newInStudio()}],['clay','customers','ลูกค้าใหม่','บันทึกความต้องการ',function(){OPEN_CUSTOMER='new';showView('customers')}],['clay','import','นำเข้าไฟล์','CSV, Excel, PDF',function(){showView('import')}],['clay','proposal','ข้อเสนอ','ทำข้อเสนอให้ลูกค้า',function(){showView('proposals')}]]}
 quickEl=h('div',{class:'qmenu',role:'menu','aria-label':'เพิ่มใหม่'});
 quickItems().forEach(function(q,i){
-  var it=h('button',{type:'button',class:'q-it',role:'menuitem',onclick:function(){closeQuick(false);K.flushNow().then(q[4])}},[clay(q[1],34),h('span',{class:'q-t'},[h('b',{text:q[2]}),h('span',{text:q[3]})])]);
+  var it=h('button',{type:'button',class:'q-it',role:'menuitem',onclick:function(){closeQuick(false);var t=++navTok;K.flushNow().then(function(){if(t===navTok)q[4]()})}},[clay(q[1],34),h('span',{class:'q-t'},[h('b',{text:q[2]}),h('span',{text:q[3]})])]);
   it.style.setProperty('--qd',(i*55)+'ms');quickEl.appendChild(it);
 });
 document.body.appendChild(quickEl);
 function openQuick(){
-  quickEl.classList.add('on');quickBtn.setAttribute('aria-expanded','true');dockEl.classList.add('quick-open');tipHide();
+  if(DESK.matches){var tr=topAdd.getBoundingClientRect();quickEl.style.top=Math.round(tr.bottom+8)+'px';quickEl.style.right=Math.max(8,Math.round(innerWidth-tr.right))+'px'}else{quickEl.style.top='';quickEl.style.right=''}
+  quickEl.classList.add('on');quickBtn.setAttribute('aria-expanded','true');topAdd.setAttribute('aria-expanded','true');topAdd.classList.add('open');dockEl.classList.add('quick-open');tipHide();
   var f=quickEl.querySelector('.q-it');if(f)setTimeout(function(){f.focus()},50);
 }
 function closeQuick(back){
-  if(!quickEl||!quickEl.classList.contains('on'))return;quickEl.classList.remove('on');quickBtn.setAttribute('aria-expanded','false');dockEl.classList.remove('quick-open');if(back)quickBtn.focus();
+  if(!quickEl||!quickEl.classList.contains('on'))return;quickEl.classList.remove('on');quickBtn.setAttribute('aria-expanded','false');topAdd.setAttribute('aria-expanded','false');topAdd.classList.remove('open');dockEl.classList.remove('quick-open');if(back)addTrigger().focus();
 }
-document.addEventListener('click',function(e){if(quickEl.classList.contains('on')&&!e.target.closest('.qmenu')&&!e.target.closest('#dock-add'))closeQuick(false)});
+document.addEventListener('click',function(e){if(quickEl.classList.contains('on')&&!e.target.closest('.qmenu')&&!e.target.closest('#dock-add')&&!e.target.closest('#top-add'))closeQuick(false)});
 quickEl.addEventListener('keydown',function(e){
   var its=Array.prototype.slice.call(quickEl.querySelectorAll('.q-it')),i=its.indexOf(document.activeElement);
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();its[(i+(e.key==='ArrowDown'?1:-1)+its.length)%its.length].focus()}
@@ -4338,7 +4562,7 @@ function renderDash(){
     var fu=open.map(function(c){return {c:c,f:followInfo(c)}}).filter(function(x){return x.f}).sort(function(x,y){return x.f.d-y.f.d});
     var due=fu.filter(function(x){return x.f.d<=0}),late=fu.filter(function(x){return x.f.late}).length,soon=fu.filter(function(x){return x.f.d>=1&&x.f.d<=7});
     // ---- welcome banner
-    var paste=h('textarea',{class:'in',rows:'3',placeholder:'วางข้อความทรัพย์จาก LINE ที่นี่ ระบบแยกข้อมูลแล้วพาไปสตูดิโอให้เลย','aria-label':'วางข้อความจาก LINE'});
+    var paste=h('textarea',{class:'in',rows:'2',placeholder:'วางข้อความทรัพย์จาก LINE ที่นี่ ระบบแยกข้อมูลแล้วพาไปสตูดิโอให้เลย','aria-label':'วางข้อความจาก LINE'});
     var chips=[];
     if(due.length-late>0)chips.push(['วันนี้ติดตาม '+(due.length-late)+' คน','tod']);
     if(late)chips.push(['เลยกำหนด '+late+' คน','late']);
@@ -4367,15 +4591,15 @@ function renderDash(){
     // ---- quick actions (clay tiles)
     function qt(icon,label,sub,fn){return h('button',{type:'button',class:'qt',onclick:fn},[clay(icon,52),h('b',{text:label}),h('span',{text:sub})])}
     function openCalc(){showView('studio');setTimeout(function(){var t=$('t-calc');if(t)t.click()},80)}
-    var qa=h('section',{class:'bt qa','aria-label':'ทางลัด'},[h('div',{class:'bt-h'},[h('h3',{text:'ทางลัด'})]),h('div',{class:'qa-g'},[
-      qt('studio','ทรัพย์ใหม่','สตูดิโอโพสต์และโบรชัวร์',function(){K.newInStudio()}),
+    var qa=h('section',{class:'bt qa','aria-label':'ทางลัด'},[h('h3',{class:'sr',text:'ทางลัด'}),h('div',{class:'qa-g'},[
+      qt('studio','ทรัพย์ใหม่','โพสต์และโบรชัวร์',function(){K.newInStudio()}),
       qt('customers','ลูกค้าใหม่','บันทึกความต้องการ',function(){OPEN_CUSTOMER='new';showView('customers')}),
       qt('import','นำเข้าไฟล์','CSV · Excel · PDF',function(){showView('import')}),
       qt('proposal','ข้อเสนอ','ส่งให้ลูกค้า',function(){showView('proposals')}),
       qt('finance','คิดค่างวด','เครื่องมือการเงิน',openCalc),
-      qt('matching','ค้นหาทรัพย์','ดูฟีดที่เชื่อมต่อ',function(){showView('discover')})])]);
+      qt('matching','ค้นหาทรัพย์','ฟีดที่เชื่อมต่อ',function(){showView('discover')})])]);
     // ---- recent properties (image first)
-    var rec=L.slice(0,4),recT=h('section',{class:'bt recent'},[h('div',{class:'bt-h'},[h('h3',{text:'ทรัพย์ล่าสุด'}),L.length?h('button',{type:'button',class:'textbtn',text:'ดูทั้งหมด',onclick:function(){showView('props')}}):null])]);
+    var rec=L.slice(0,5),recT=h('section',{class:'bt recent'},[h('div',{class:'bt-h'},[h('h3',{text:'ทรัพย์ล่าสุด'}),L.length?h('button',{type:'button',class:'textbtn',text:'ดูทั้งหมด',onclick:function(){showView('props')}}):null])]);
     if(!rec.length)recT.appendChild(emptyState('props','ยังไม่มีทรัพย์ในคลัง','ใส่ชื่อและราคาในสตูดิโอ ระบบจะบันทึกให้เอง หรือนำเข้าจากไฟล์',[h('button',{type:'button',class:'btn solid',text:'เริ่มที่สตูดิโอ',onclick:function(){K.newInStudio()}}),h('button',{type:'button',class:'btn',text:'นำเข้าไฟล์',onclick:function(){showView('import')}})]));
     else{var rl=h('ul',{class:'rlist'});rec.forEach(function(r){rl.appendChild(h('li',{},[h('button',{type:'button',class:'rrow',onclick:function(){K.openInStudio(r)}},[pic(r.photos&&r.photos[0],'', 'rth'),h('span',{class:'rt'},[h('b',{text:r.name||'(ไม่มีชื่อ)'}),h('span',{class:'meta',text:metaLine(r)})]),h('span',{class:'chip st-'+(r.status||'ready'),text:statusText(r)})])]))});recT.appendChild(rl)}
     // ---- property matching (real rules from the customers module)
@@ -4434,16 +4658,16 @@ function renderDash(){
     var chS=h('section',{class:'bt chart'},[h('h3',{text:'สถานะพอร์ต'})]);
     if(!L.length)chS.appendChild(h('p',{class:'hint',text:'ยังไม่มีข้อมูล'}));
     else{
-      var C0=2*Math.PI*36,off=0,dn=sv('svg',{viewBox:'0 0 100 100',class:'donut',role:'img','aria-label':parts.map(function(p){return p[0]+' '+p[1]}).join(' ')},[sv('circle',{cx:50,cy:50,r:36,fill:'none',stroke:'#EDF8F3','stroke-width':14})]);
-      parts.forEach(function(p){if(!p[1])return;var len=p[1]/L.length*C0;dn.appendChild(sv('circle',{cx:50,cy:50,r:36,fill:'none',stroke:p[2],'stroke-width':14,'stroke-dasharray':(len-1.5)+' '+(C0-len+1.5),'stroke-dashoffset':-off,transform:'rotate(-90 50 50)','stroke-linecap':'round'}));off+=len});
+      var C0=2*Math.PI*36,off=0,si=0,dn=sv('svg',{viewBox:'0 0 100 100',class:'donut',role:'img','aria-label':parts.map(function(p){return p[0]+' '+p[1]}).join(' ')},[sv('circle',{cx:50,cy:50,r:36,fill:'none',stroke:'#EDF8F3','stroke-width':14})]);
+      parts.forEach(function(p){if(!p[1])return;var len=p[1]/L.length*C0;dn.appendChild(sv('circle',{class:'seg',style:'--i:'+(si++),cx:50,cy:50,r:36,fill:'none',stroke:p[2],'stroke-width':14,'stroke-dasharray':(len-1.5)+' '+(C0-len+1.5),'stroke-dashoffset':-off,transform:'rotate(-90 50 50)','stroke-linecap':'round'}));off+=len});
       dn.appendChild(sv('text',{x:50,y:55,'text-anchor':'middle','font-size':'18','font-weight':'800',fill:'#405C66'},[document.createTextNode(String(L.length))]));
       chS.appendChild(h('div',{class:'donutw'},[dn,h('ul',{class:'legend'},parts.map(function(p){return h('li',{},[h('i',{style:'background:'+p[2]}),p[0]+' '+p[1]])}))]));
     }
     // ---- backup reminder (real: last export time kept on this device)
     var lb=lastBackup(),bk=h('section',{class:'bt bk'+((!lb&&L.length)?' warn':'')},[ico('data',22),h('div',{},[h('b',{text:lb?'สำรองข้อมูลล่าสุด '+dateStr(lb):'ยังไม่เคยสำรองข้อมูล'}),h('p',{text:L.length?'ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้ ดาวน์โหลดไฟล์สำรองเก็บไว้กันข้อมูลหาย':'เมื่อมีทรัพย์แล้ว อย่าลืมสำรองข้อมูลเป็นระยะ'})]),h('button',{type:'button',class:'btn',text:'ไปสำรองข้อมูล',onclick:function(){showView('data')}})]);
-    var grid=h('div',{class:'bento'},[hero,stats,qa,recT,matchT,fuT,upT,dealT,commT,flow,chT,chS,bk]);
+    var grid=h('div',{class:'bento'},[hero,stats,qa,recT,fuT,upT,matchT,dealT,commT,chT,chS,flow,bk]);
     clear(box).appendChild(grid);
-    var seq=0;[hero].concat(Array.prototype.slice.call(stats.children),[qa,recT,matchT,fuT,upT,dealT,commT,flow,chT,chS,bk]).forEach(function(e){e.style.setProperty('--d',Math.min(seq++,9)*60+'ms')});
+    var seq=0;[hero].concat(Array.prototype.slice.call(stats.children),[qa,recT,fuT,upT,matchT,dealT,commT,chT,chS,flow,bk]).forEach(function(e){e.style.setProperty('--d',Math.min(seq++,8)*45+'ms')});
   });
 }
 RENDER.dash=renderDash;
