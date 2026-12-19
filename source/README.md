@@ -33,6 +33,7 @@ python3 t82.py; python3 t81.py        # app desktop checks, Living City login
 python3 t60.py; python3 t61.py        # security headers, CSP, auth pages
 python3 t50.py … t53.py; t40…t42; t30…t35; t20…t25   # product regression
 ```
+`t21`, `t22`, `t23`, `t24`, `t25` are V2/V3-era UI suites: they look for the old inline customer form and filters, which the V4 UI replaced, so they fail on every build since V4 (checked: the V6 commit `d62593a` has none of those elements either). They are kept for history, are not part of the regression baseline, and are superseded by `t40`–`t42` and `t82`. `t20`, `t20a/b`, `t21b`, `t22b/c` still run clean.
 `t70.py` needs a throw-away Postgres (`PGHOST=127.0.0.1 PGPORT=54329 PGUSER=postgres`): it applies `supabase/*.sql` and checks that
 user A cannot read or write user B's rows. `t80.py` is the Phase A first-pass suite, superseded by `t82.py` (kept for history).
 Every suite prints `PASS`/`FAIL` lines and a final `FAILED [...]` list; an empty list is a pass.

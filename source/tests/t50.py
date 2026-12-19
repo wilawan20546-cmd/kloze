@@ -45,7 +45,7 @@ with sync_playwright() as p:
     ck('export under headers (QR svg, images, table)','<svg' in html and 'data:image/jpeg' in html and 'เปรียบเทียบทรัพย์' in html,len(html))
     # open exported file standalone via http? render it from file:// and check QR + images decode
     pg2=ctx.new_page();pg2.goto(('file://'+KOUT+'/proposal_out.html')) if False else None
-    open('proposal_hdr.html','w',encoding='utf-8').write(html)
+    open(KOUT+'/proposal_hdr.html','w',encoding='utf-8').write(html)
     pg2=ctx.new_page();pg2.set_viewport_size({'width':390,'height':800});pg2.goto(('file://'+KOUT+'/proposal_hdr.html'));pg2.wait_for_timeout(600)
     imgs=pg2.evaluate("()=>[...document.images].map(i=>i.complete&&i.naturalWidth>0)")
     ck('proposal images decode',len(imgs)>0 and all(imgs),imgs)
