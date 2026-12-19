@@ -12,7 +12,7 @@ with sync_playwright() as p:
         # data: inventory with photos via studio sample + imports
         nvclick(pg,'.vtab[data-v=studio]');pg.wait_for_timeout(300)
         pg.click('#sample');pg.wait_for_timeout(1200)
-        pg.set_input_files('#photos',['ph0.jpg','ph1.jpg','ph2.jpg']);pg.wait_for_timeout(1800)
+        pg.set_input_files('#photos',[(KFIX+'/ph0.jpg'),(KFIX+'/ph1.jpg'),(KFIX+'/ph2.jpg')]);pg.wait_for_timeout(1800)
         nav(pg,'นำเข้า')
         pg.set_input_files('#v-import input[type=file]','fx/th.csv');pg.click('button:has-text("อ่านไฟล์")');pg.wait_for_timeout(1200);pg.click('button:has-text("ยืนยันบันทึกรายการที่เลือก")');pg.wait_for_timeout(700)
         nav(pg,'ค้นหาทรัพย์');pg.click('summary:has-text("เชื่อมต่อแหล่งข้อมูล")');pg.fill('#v-discover details input[type=text]','พาร์ตเนอร์ ABC');pg.check('#v-discover details input[type=checkbox] >> nth=0')

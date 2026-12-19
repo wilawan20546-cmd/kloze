@@ -19,7 +19,7 @@ with sync_playwright() as p:
     print('dup preview:',pg.locator('.pv li input[type=checkbox]:checked').count(),'checked of',pg.locator('.pv li').count(),'|',pg.locator('.chip.warn:has-text("ซ้ำ")').count(),'dup chips')
     pg.click('button:has-text("ยกเลิก")')
     # image OCR path fails gracefully offline (tesseract blocked)
-    pg.set_input_files('#v-import input[type=file]','ph0.jpg');pg.click('button:has-text("อ่านไฟล์")');pg.wait_for_timeout(2500)
+    pg.set_input_files('#v-import input[type=file]',(KFIX+'/ph0.jpg'));pg.click('button:has-text("อ่านไฟล์")');pg.wait_for_timeout(2500)
     print('ocr msg:',pg.inner_text('#v-import > .vwrap > p[role=status]'))
     # My properties: duplicate chip + search/filter
     nav(pg,'ทรัพย์ของฉัน')

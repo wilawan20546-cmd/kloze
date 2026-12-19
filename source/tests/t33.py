@@ -21,7 +21,7 @@ with sync_playwright() as p:
     ck('studio name parsed','ลุมพินี' in pg.input_value('#name'))
     pg.wait_for_timeout(1500)
     # photos + drag reorder
-    pg.set_input_files('#photos',['ph0.jpg','ph1.jpg','ph2.jpg']);pg.wait_for_timeout(1800)
+    pg.set_input_files('#photos',[(KFIX+'/ph0.jpg'),(KFIX+'/ph1.jpg'),(KFIX+'/ph2.jpg')]);pg.wait_for_timeout(1800)
     S=pg.locator('[data-slots]:visible .slot[draggable=true]');n=S.count();print('slots',n);ck('draggable photo slots',n>=3)
     H="[...document.querySelectorAll('[data-slots]')].find(b=>b.offsetParent).querySelectorAll('canvas')[0].toDataURL().length+':'+[...document.querySelectorAll('[data-slots]')].find(b=>b.offsetParent).querySelectorAll('canvas')[0].toDataURL().slice(-60)"
     first=pg.evaluate(H)

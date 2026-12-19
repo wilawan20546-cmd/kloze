@@ -27,7 +27,7 @@ with sync_playwright() as p:
     # app works under headers: seed through UI
     pg.evaluate("localStorage.setItem('proagent.contact.v1',JSON.stringify({n:'คุณแนน',p:'081-234-5678',l:'nan.agent',c:'Kloze Realty'}))")
     nvclick(pg,'.vtab[data-v=studio]');pg.wait_for_timeout(300);pg.click('#sample');pg.wait_for_timeout(1200)
-    pg.set_input_files('#photos',['ph0.jpg','ph1.jpg','ph2.jpg']);pg.wait_for_timeout(1800)
+    pg.set_input_files('#photos',[(KFIX+'/ph0.jpg'),(KFIX+'/ph1.jpg'),(KFIX+'/ph2.jpg')]);pg.wait_for_timeout(1800)
     ck('photos load under headers',pg.locator('#photos').count()==1)
     nav(pg,'นำเข้า');pg.set_input_files('#v-import input[type=file]','fx/th.csv');pg.click('button:has-text("อ่านไฟล์")');pg.wait_for_timeout(1200);pg.click('button:has-text("ยืนยันบันทึกรายการที่เลือก")');pg.wait_for_timeout(700)
     nav(pg,'ทรัพย์ของฉัน');pg.wait_for_timeout(600)
