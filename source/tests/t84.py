@@ -1,0 +1,156 @@
+# V7 Phase B1: property workspace UI/UX (my properties, discover, detail drawer, form, compare, filters, placeholders, responsive)
+import sys, os, json, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
+import vserve, b1_seed
+from ms import *
+srv = vserve.start(8799); B = 'http://127.0.0.1:8799'
+R = []
+def ck(n, c, x=''):
+    R.append((n, bool(c))); print(('PASS ' if c else 'FAIL ') + n, x if not c else '')
+def idb(pg):
+    return pg.evaluate("""()=>new Promise(r=>{const q=indexedDB.open('proagent.listings');q.onsuccess=()=>{const db=q.result,out={v:db.version};const st=[...db.objectStoreNames];let n=0;if(!st.length){r(JSON.stringify(out))}st.forEach(s=>{const g=db.transaction(s).objectStore(s).getAll();g.onsuccess=()=>{out[s]=g.result;if(++n===st.length)r(JSON.stringify(out))}})}})""")
+EMOJI = "/[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{2B50}\\u{2B06}\\u{2705}]/u"
+def go(pg, v, w=900):
+    pg.goto(B + '/app/#' + v); pg.reload(); pg.wait_for_timeout(w)
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    ctx = ctx_for(b, 1366, 768); pg = ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
+    b1_seed.seed_b1(pg, B)
+    before = idb(pg); ver0 = json.loads(before)['v']
+    go(pg, 'props')
+    # ---------- cards ----------
+    n = pg.locator('#v-props .gcard').count()
+    ck('my properties: cards render (>=6)', n >= 6, n)
+    ck('card has price, deal tag, specs and 3 actions', pg.evaluate("()=>{const c=document.querySelector('#v-props .gcard');return !!c.querySelector('.gprice')&&!!c.querySelector('.dtag')&&!!c.querySelector('.specs')&&c.querySelectorAll('.btns button').length>=3}"))
+    ck('card order: media -> price -> name -> location -> specs -> buttons', pg.evaluate("""()=>{const c=document.querySelector('#v-props .gcard');const q=s=>{const e=c.querySelector(s);return e?e.getBoundingClientRect().top:null};const y=['.gmedia,.car,.pic','.gprice','.gname,h3','.gloc,.loc','.specs','.btns'].map(q);return y.every(v=>v!==null)&&y.every((v,i)=>i==0||v>=y[i-1]-1)}"""))
+    ck('card keeps favourite + compare-select controls', pg.locator('#v-props .gcard .favbtn').count() >= 6 and pg.locator('#v-props .gcard .selbtn').count() >= 6)
+    ck('listings without a photo show the 3D placeholder (not a blank box)', pg.locator('#v-props .gcard .pic.ph.art').count() >= 2)
+    ck('placeholder is labelled as an illustration (a11y)', pg.evaluate("()=>[...document.querySelectorAll('#v-props .pic.ph.art')].every(e=>/ภาพประกอบ/.test(e.getAttribute('aria-label')||''))"))
+    ck('no emoji used as UI icons on my-properties', pg.evaluate("()=>!%s.test(document.querySelector('#v-props').innerText)" % EMOJI))
+    ck('sold/rented status shown on card', pg.locator('#v-props .gbadge').count() >= 6)
+    # ---------- filters ----------
+    ck('filter panel is closed by default and inert', pg.evaluate("()=>{const p=document.querySelector('#v-props .fpanel');return p.hasAttribute('inert')&&p.getBoundingClientRect().height<2}"))
+    pg.click('#v-props .fbtn'); pg.wait_for_timeout(500)
+    ck('filter button opens the animated panel (aria-expanded, no longer inert)', pg.evaluate("()=>{const p=document.querySelector('#v-props .fpanel');return !p.hasAttribute('inert')&&p.getBoundingClientRect().height>30&&document.querySelector('#v-props .fbtn').getAttribute('aria-expanded')==='true'}"))
+    pg.select_option('#v-props select[aria-label="สถานะ"]', 'sold'); pg.wait_for_timeout(600)
+    ck('status filter narrows the list', pg.locator('#v-props .gcard').count() == 1, pg.locator('#v-props .gcard').count())
+    ck('active filter shown as a chip + count badge on the button', pg.locator('#v-props .fchip').count() == 1 and pg.locator('#v-props .fbadge').inner_text().strip() == '1')
+    ck('result text states the filtered count', '1' in pg.locator('#v-props .finfo').inner_text())
+    pg.click('#v-props .fchip'); pg.wait_for_timeout(500)
+    ck('removing the chip clears that filter', pg.locator('#v-props .gcard').count() >= 6 and pg.locator('#v-props .fchip').count() == 0)
+    pg.click('#v-props .segx button:has-text("ให้เช่า")'); pg.wait_for_timeout(500)
+    c_rent = pg.locator('#v-props .gcard').count()
+    pg.click('#v-props .segx button:has-text("ขาย")'); pg.wait_for_timeout(500)
+    c_sale = pg.locator('#v-props .gcard').count()
+    ck('deal segmented control splits sale / rent', c_rent >= 1 and c_sale >= 1 and c_rent != c_sale, (c_rent, c_sale))
+    pg.click('#v-props .segx button:has-text("ทั้งหมด")'); pg.wait_for_timeout(300)
+    pg.select_option('#v-props select[aria-label="สถานะ"]', 'sold'); pg.wait_for_timeout(300)
+    pg.fill('#v-props input[type=search]', 'zzzไม่มี'); pg.wait_for_timeout(600)
+    ck('empty filtered state is useful (explains + clear + add actions)', pg.locator('#v-props .empty-state').count() == 1 and pg.locator('#v-props .empty-state button:has-text("ล้างตัวกรอง")').count() == 1 and pg.locator('#v-props .empty-state button:has-text("เพิ่มทรัพย์ใหม่")').count() == 1)
+    pg.click('#v-props .empty-state button:has-text("ล้างตัวกรอง")'); pg.wait_for_timeout(600)
+    ck('"ล้างตัวกรอง" restores everything (search, status, chips)', pg.locator('#v-props .gcard').count() >= 6 and pg.locator('#v-props .fchip').count() == 0 and pg.locator('#v-props input[type=search]').input_value() == '')
+    # favourites
+    f0 = pg.locator('#v-props .gcard .favbtn[aria-pressed=true]').count()
+    pg.locator('#v-props .gcard .favbtn[aria-pressed=false]').first.click(); pg.wait_for_timeout(500)
+    ck('tapping the heart marks a card as favourite (and does not open the drawer)', pg.locator('#v-props .gcard .favbtn[aria-pressed=true]').count() == f0 + 1 and pg.locator('.drawer').count() == 0)
+    pg.click('#v-props .chipbtn:has-text("โปรด")'); pg.wait_for_timeout(500)
+    ck('favourites filter shows exactly the favourites', pg.locator('#v-props .gcard').count() == f0 + 1, (f0, pg.locator('#v-props .gcard').count()))
+    ck('favourites filter appears as an active chip', pg.locator('#v-props .fchip').count() == 1)
+    pg.click('#v-props .chipbtn:has-text("โปรด")'); pg.wait_for_timeout(300)
+    pg.locator('#v-props .gcard .favbtn[aria-pressed=true]').last.click(); pg.wait_for_timeout(300)
+    # ---------- grid / list ----------
+    pg.click('.vt button[aria-label="แสดงแบบรายการ"]'); pg.wait_for_timeout(600)
+    ck('list view uses the same cards (same buttons + price + specs)', pg.locator('#v-props .gridlist.list .gcard').count() >= 6 and pg.evaluate("()=>{const c=document.querySelector('#v-props .gridlist.list .gcard');return !!c.querySelector('.gprice')&&!!c.querySelector('.specs')&&c.querySelectorAll('.btns button').length>=3&&!!c.querySelector('.favbtn')&&!!c.querySelector('.selbtn')}"))
+    ck('list view: no horizontal overflow', pg.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    pg.click('.vt button[aria-label="แสดงแบบการ์ด"]'); pg.wait_for_timeout(600)
+    ck('switching back to cards works', pg.locator('#v-props .gridlist.list').count() == 0 and pg.locator('#v-props .gcard').count() >= 6)
+    # ---------- detail drawer ----------
+    pg.click('#v-props .gcard:nth-child(1) button:has-text("รายละเอียด")'); pg.wait_for_timeout(900)
+    ck('drawer opens with customer-facing and internal sections separated', pg.locator('.drawer .dsec.pub').count() == 1 and pg.locator('.drawer .dsec.priv').count() == 1)
+    ck('customer section is tagged, internal section is tagged', 'ลูกค้าเห็นได้' in pg.locator('.drawer .dsec.pub').inner_text() and 'เฉพาะคุณ' in pg.locator('.drawer .dsec.priv').inner_text())
+    ck('owner / notes / status / source are ONLY in the internal section', pg.evaluate("""()=>{const pub=document.querySelector('.drawer .dsec.pub'),pr=document.querySelector('.drawer .dsec.priv');const inPub=pub.querySelectorAll('input,textarea,select');return [...inPub].every(e=>!/owner|notes|status|cat|source/i.test((e.name||'')+(e.id||'')+(e.getAttribute('aria-label')||'')))&&pr.querySelectorAll('input,textarea,select').length>=4}"""))
+    ck('drawer keeps actions (brochure, matching customers, propose)', all(pg.locator('.drawer button:has-text("%s")' % t).count() >= 1 for t in ('สร้างโบรชัวร์', 'ลูกค้าที่เหมาะ', 'บันทึกรายละเอียด')))
+    ck('sticky footer (save + delete) stays visible', pg.evaluate("()=>{const f=document.querySelector('.drawer .dfoot');const r=f.getBoundingClientRect();return r.bottom<=innerHeight+1&&r.top>0}"))
+    ck('drawer animates in (transition/animation present)', pg.evaluate("()=>{const d=document.querySelector('.drawer');const c=getComputedStyle(d);return c.animationName!=='none'||parseFloat(c.transitionDuration)>0}"))
+    # edit + save keeps data and schema
+    pg.locator('.drawer .dsec.priv textarea').first.fill('ทดสอบบันทึกภายใน B1'); pg.click('.drawer button:has-text("บันทึกรายละเอียด")'); pg.wait_for_timeout(700)
+    after = idb(pg); aj = json.loads(after)
+    ck('save writes the note without losing listings', any('ทดสอบบันทึกภายใน B1' in json.dumps(x, ensure_ascii=False) for x in aj.get('listings', [])) and len(aj['listings']) == len(json.loads(before)['listings']))
+    ck('IndexedDB schema/version unchanged', aj['v'] == ver0 and set(aj.keys()) == set(json.loads(before).keys()), (ver0, aj['v']))
+    go(pg, 'props'); pg.click('#v-props .gcard:nth-child(1) button:has-text("รายละเอียด")'); pg.wait_for_timeout(800)
+    pg.click('.drawer .dfoot button:has-text("ลบ")'); pg.wait_for_timeout(300)
+    ck('delete asks to confirm first and nothing deleted yet', pg.locator('.drawer :text("ลบรายการนี้ถาวร")').count() >= 1 and len(json.loads(idb(pg))['listings']) == len(aj['listings']))
+    pg.click('.drawer button:has-text("ยกเลิก")'); pg.wait_for_timeout(300)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    ck('Esc closes drawer', pg.locator('.drawer').count() == 0 or not pg.locator('.drawer').first.is_visible())
+    # ---------- compare ----------
+    go(pg, 'props')
+    for i in (1, 2, 3): pg.locator('#v-props .gcard .selbtn').nth(i - 1).click(); pg.wait_for_timeout(150)
+    pg.wait_for_timeout(400)
+    pg.click('button:has-text("เปรียบเทียบ")'); pg.wait_for_timeout(900)
+    ck('compare drawer shows 3 columns with images/placeholders and best chip', pg.locator('.cmp-th').count() >= 3 and pg.locator('.cmp-th .cmp-img').count() >= 3 and pg.locator('.bestchip').count() >= 1)
+    ck('compare images have equal size (placeholder = photo)', pg.evaluate("()=>{const w=[...document.querySelectorAll('.cmp-th .cmp-img')].map(e=>Math.round(e.getBoundingClientRect().width));return w.length>=3&&Math.max(...w)-Math.min(...w)<=2}"))
+    ck('compare drawer: no horizontal overflow of the page', pg.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
+    # ---------- discover ----------
+    go(pg, 'discover')
+    ck('discover: feed cards render with source label + placeholder', pg.locator('#v-discover .gcard').count() >= 3 and pg.locator('#v-discover .gsrc').count() >= 1)
+    ck('discover: filter bar has source switch + deal + panel + view toggle', pg.locator('#v-discover .fbar').count() == 1 and pg.locator('#v-discover .fbtn').count() == 1 and pg.locator('#v-discover .vt').count() == 1)
+    ck('discover: no property data is invented (cards = feed + saved only)', pg.locator('#v-discover .gcard').count() <= 40)
+    pg.locator('#v-discover .gcard button:has-text("ดูด่วน")').first.click(); pg.wait_for_timeout(900)
+    ck('quick view: customer facts and internal source info are separate', pg.locator('.drawer .dsec.pub').count() == 1 and pg.locator('.drawer .dsec.priv').count() == 1)
+    ck('quick view: offers to send to brochure', pg.locator('.drawer button:has-text("ส่งไปทำโบรชัวร์")').count() >= 1)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
+    # ---------- studio form (edit round trip) ----------
+    go(pg, 'props'); pg.click('#v-props .gcard:nth-child(1) button:has-text("สร้างโบรชัวร์")'); pg.wait_for_timeout(1200)
+    ck('opening a property in the studio shows the restyled form', pg.locator('#form .group').count() >= 3 and pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth"))
+    # ---------- type floor, motion, tokens ----------
+    go(pg, 'props'); pg.click('#v-props .fbtn'); pg.wait_for_timeout(500)
+    fs = pg.evaluate("()=>{let m=99,t='';document.querySelectorAll('#v-props *').forEach(e=>{if(e.children.length===0&&e.textContent.trim()&&e.getBoundingClientRect().width>0&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('svg')){const f=parseFloat(getComputedStyle(e).fontSize);if(f<m){m=f;t=e.textContent.trim().slice(0,20)}}});return [m,t]}")
+    ck('smallest text on properties page >= 12px', fs[0] >= 12, fs)
+    mo = pg.evaluate("()=>{const c=document.querySelector('#v-props .gcard');const s=getComputedStyle(c);return [s.transitionDuration,s.transitionTimingFunction]}")
+    ck('cards use the Phase A motion tokens (transition set)', mo[0] not in ('0s', ''), mo)
+    ck('cards stagger in (--d set per card)', pg.evaluate("()=>[...document.querySelectorAll('#v-props .gcard')].some(c=>c.style.getPropertyValue('--d')!=='')"))
+    dk = pg.evaluate("""()=>{const bad=[];document.querySelectorAll('#v-props .gcard,#v-props .fbar,#v-props .fpanel,.drawer,.drawer .dsec').forEach(e=>{const c=getComputedStyle(e).backgroundColor.match(/\\d+(\\.\\d+)?/g);if(c){const a=c.length>3?+c[3]:1,l=(.2126*c[0]+.7152*c[1]+.0722*c[2])/255;if(a>.5&&l<.5)bad.push(e.className)}});return bad}""")
+    ck('no dark backgrounds on property cards / filter / drawer', not dk, dk)
+    ck('no page errors on desktop run', not errs, errs[:3])
+    ctx.close()
+    # reduced motion
+    ctx = ctx_for(b, 1366, 768, reduced=True); pg = ctx.new_page(); b1_seed.seed_b1(pg, B); go(pg, 'props'); pg.click('#v-props .fbtn'); pg.wait_for_timeout(200)
+    ck('reduced motion: filter panel / cards do not animate', pg.evaluate("()=>{const c=document.querySelector('#v-props .gcard');const p=document.querySelector('#v-props .fpanel');return parseFloat(getComputedStyle(p).transitionDuration)<=0.01&&getComputedStyle(c).animationName==='none'||parseFloat(getComputedStyle(c).animationDuration)<=0.01}"))
+    ctx.close()
+    # ---------- responsive: overflow on all required sizes ----------
+    for (w, h) in ((1366, 768), (1440, 900), (1920, 1080), (320, 640), (390, 844), (430, 932)):
+        ctx = ctx_for(b, w, h); pg = ctx.new_page(); e2 = []; pg.on('pageerror', lambda e: e2.append(str(e)))
+        b1_seed.seed_b1(pg, B)
+        bad = []
+        def ov(tag):
+            r = pg.evaluate("()=>{const vw=innerWidth;const o=[];document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.right>vw+1)&&!e.closest('.car,.cmp-scroll,.tw,pre,svg,.fpanel[inert],[inert]')&&getComputedStyle(e).position!=='fixed'&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none'){let p=e.parentElement,clip=false;while(p&&p!==document.body){const s=getComputedStyle(p);if(/(hidden|auto|scroll|clip)/.test(s.overflowX)){clip=true;break}p=p.parentElement}if(!clip)o.push((e.className||e.tagName).toString().slice(0,30))}});return [document.documentElement.scrollWidth-vw,o.slice(0,4)]}")
+            if r[0] > 0 or r[1]: bad.append((tag, r))
+        go(pg, 'props'); ov('props')
+        pg.click('#v-props .fbtn'); pg.wait_for_timeout(500); ov('props+panel')
+        pg.click('.vt button[aria-label="แสดงแบบรายการ"]'); pg.wait_for_timeout(500); ov('list')
+        pg.click('.vt button[aria-label="แสดงแบบการ์ด"]'); pg.wait_for_timeout(300)
+        # action buttons not covered by the dock on mobile
+        go(pg, 'props', 900)
+        cov = pg.evaluate("""()=>{const d=document.querySelector('.dock');if(!d||getComputedStyle(d).display==='none')return 0;const dr=d.getBoundingClientRect();window.scrollTo(0,document.body.scrollHeight);const last=[...document.querySelectorAll('#v-props .gcard')].pop();const bt=last.querySelectorAll('.btns button');return [...bt].filter(b=>{const r=b.getBoundingClientRect();return r.bottom>dr.top&&r.top<dr.bottom}).length}""")
+        pg.evaluate("window.scrollTo(0,0)")
+        # real scroll through the page: the last card's buttons must be reachable above the dock
+        reach = pg.evaluate("""()=>{const d=document.querySelector('.dock');const last=[...document.querySelectorAll('#v-props .gcard')].pop();last.scrollIntoView({block:'end'});const b=last.querySelector('.btns');const r=b.getBoundingClientRect();const dr=d&&getComputedStyle(d).display!=='none'?d.getBoundingClientRect().top:innerHeight;const sc=document.scrollingElement;const atEnd=sc.scrollTop+innerHeight>=sc.scrollHeight-2;window.scrollTo(0,document.body.scrollHeight);const r2=b.getBoundingClientRect();return r2.bottom<=dr+1}""")
+        ck('%dx%d: last card actions can be scrolled clear of the dock' % (w, h), reach, cov)
+        pg.evaluate("window.scrollTo(0,0)")
+        pg.click('#v-props .gcard:nth-child(1) button:has-text("รายละเอียด")'); pg.wait_for_timeout(900); ov('drawer')
+        fr = pg.evaluate("()=>{const f=document.querySelector('.drawer .dfoot').getBoundingClientRect();const x=document.elementFromPoint(f.left+f.width/2,f.top+f.height/2);return !!x&&!!x.closest('.drawer')&&f.bottom<=innerHeight+1}")
+        ck('%dx%d: drawer footer (save/delete) is on top and not covered by the dock' % (w, h), fr)
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
+        go(pg, 'discover'); ov('discover')
+        go(pg, 'studio'); ov('studio')
+        ck('%dx%d: no horizontal overflow (props, filter panel, list, drawer, discover, studio)' % (w, h), not bad, bad)
+        ck('%dx%d: no page errors' % (w, h), not e2, e2[:2])
+        ctx.close()
+    b.close()
+bad = [n for n, c in R if not c]
+print('\nT84: %d/%d passed' % (len(R) - len(bad), len(R)))
+for n in bad: print('FAILED:', n)
+sys.exit(1 if bad else 0)

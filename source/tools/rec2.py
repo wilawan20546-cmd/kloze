@@ -21,6 +21,13 @@ async def main():
         await pg.set_input_files('#v-data input[type=file]',(KFIX+'/demo_backup.json'))
         async with pg.expect_download(): await pg.click('text=ตรวจและกู้คืน')
         await pg.wait_for_timeout(800)
+        if scen=='b1':
+            import b1_seed
+            await pg.goto(B+'/app/#discover');await pg.wait_for_timeout(900)
+            await pg.click('#v-discover summary:has-text("เชื่อมต่อแหล่งข้อมูล")');await pg.fill('#v-discover details input[type=text]','พาร์ตเนอร์ตัวอย่าง');await pg.check('#v-discover details input[type=checkbox]')
+            await pg.set_input_files('#v-discover input[type=file]',KT+'/fx/feed.json');await pg.click('button:has-text("อ่านไฟล์ฟีด")');await pg.wait_for_timeout(900)
+            await pg.click('#v-discover button:has-text("ยืนยันบันทึก")');await pg.wait_for_timeout(700)
+            await pg.evaluate(b1_seed.EDIT)
         await pg.evaluate("localStorage.removeItem('kloze.sidebar')")
         await pg.goto('about:blank')
         cdp=await ctx.new_cdp_session(pg);frames=[]
@@ -51,6 +58,24 @@ async def main():
             await mark('collapse sidebar and switch');await click('#sb-toggle',1500)
             for v in ['props','customers','dash']: await click(tab(v),1100)
             await click('#sb-toggle',1500)
+        elif scen=='b1':
+            await click(tab('props'),2200)
+            await mark('card hover / press');await hover('#v-props .gcard:nth-child(2)',900);await hover('#v-props .gcard:nth-child(3)',700)
+            await mark('filter panel + chip');await click('#v-props .fbtn',900)
+            pg_sel=pg.locator('#v-props select[aria-label="สถานะ"]');await glide('#v-props select[aria-label="สถานะ"]');await pg_sel.select_option('sold');await pg.wait_for_timeout(1500)
+            await click('#v-props .fchip',1200);await click('#v-props .segx button:has-text("ให้เช่า")',1300);await click('#v-props .segx button:has-text("ทั้งหมด")',1200)
+            await mark('empty state');await click('#v-props input[type=search]',300);await pg.keyboard.type('ไม่มีทางเจอ',delay=60);await pg.wait_for_timeout(1500)
+            await click('#v-props .empty-state button:has-text("ล้างตัวกรอง")',1500)
+            await mark('grid <-> list');await click('.vt button[aria-label="แสดงแบบรายการ"]',1800);await click('.vt button[aria-label="แสดงแบบการ์ด"]',1800)
+            await mark('detail drawer');await click('#v-props .gcard:nth-child(1) button:has-text("รายละเอียด")',1800)
+            await glide('aside.drawer.on .dbody',10);await wheel(900,45,20);await pg.wait_for_timeout(700);await wheel(-900,45,20)
+            await click('aside.drawer.on button[aria-label=ปิด]',1200)
+            await mark('compare');await click('#v-props .gcard:nth-child(1) .selbtn',250);await click('#v-props .gcard:nth-child(2) .selbtn',250);await click('#v-props .gcard:nth-child(4) .selbtn',700)
+            await click('button:has-text("เปรียบเทียบ")',2600);await pg.keyboard.press('Escape');await pg.wait_for_timeout(900)
+            await mark('discover');await click(tab('discover'),2000);await click('#v-discover .gcard button:has-text("ดูด่วน")',2200);await pg.keyboard.press('Escape');await pg.wait_for_timeout(800)
+            await mark('fast switching')
+            for v in ['props','customers','discover','props','dash','props']: await click(tab(v),0,steps=8);await pg.wait_for_timeout(220)
+            await pg.wait_for_timeout(1800)
         else:
             await mark('scroll dashboard');await wheel(1100);await pg.wait_for_timeout(800);await wheel(-1100);await pg.wait_for_timeout(600)
             await mark('menus')

@@ -53,17 +53,34 @@ function renderDiscover(){
     var setSeg=h('div',{class:'segx',role:'group','aria-label':'แหล่งที่แสดง'});
     [['feed','ฟีดที่เชื่อมต่อ ('+feed.length+')'],['mine','คลังของฉัน ('+mine.length+')']].forEach(function(o){setSeg.appendChild(h('button',{type:'button','aria-pressed':String(D.set===o[0]),text:o[1],onclick:function(){D.set=o[0];Array.prototype.forEach.call(setSeg.children,function(x,i){x.setAttribute('aria-pressed',String(['feed','mine'][i]===o[0]))});list()}}))});
     var q=inp('search','จังหวัด / เขต / ทำเล / ชื่อโครงการ',D.q),pmin=inp('text','ราคาต่ำสุด',D.pmin),pmax=inp('text','ราคาสูงสุด',D.pmax),
-      pt=sel([['','ทุกประเภท']].concat(PT.map(function(t){return [t,t]})),D.type),dl=sel([['','ขาย/เช่า'],['sale','ขาย'],['rent','เช่า']],D.deal),
-      bed=inp('number','นอน ≥',D.bed),bath=inp('number','น้ำ ≥',D.bath),
+      pt=sel([['','ทุกประเภท']].concat(PT.map(function(t){return [t,t]})),D.type),
+      bed=inp('number','ไม่ระบุ',D.bed),bath=inp('number','ไม่ระบุ',D.bath),
       src=sel([['','ทุกแหล่ง']].concat(Object.keys(srcs).map(function(s){return [s,s]})),D.src);
-    [[q,'ค้นหา'],[pmin,'ราคาต่ำสุด'],[pmax,'ราคาสูงสุด'],[pt,'ประเภท'],[dl,'ขายหรือเช่า'],[bed,'ห้องนอนอย่างน้อย'],[bath,'ห้องน้ำอย่างน้อย'],[src,'แหล่งข้อมูล']].forEach(function(x){x[0].setAttribute('aria-label',x[1])});
-    var favb=h('button',{type:'button',class:'chipbtn','aria-pressed':String(D.fav)},[ico('heart',16),' โปรด']);favb.onclick=function(){D.fav=!D.fav;favb.setAttribute('aria-pressed',String(D.fav));list()};
+    [[q,'ค้นหา'],[pmin,'ราคาต่ำสุด'],[pmax,'ราคาสูงสุด'],[pt,'ประเภท'],[bed,'ห้องนอนอย่างน้อย'],[bath,'ห้องน้ำอย่างน้อย'],[src,'แหล่งข้อมูล']].forEach(function(x){x[0].setAttribute('aria-label',x[1])});
+    var favb=h('button',{type:'button',class:'chipbtn','aria-pressed':String(D.fav),title:'รายการโปรด'},[ico('heart',16),h('span',{class:'lbl',text:' โปรด'})]);favb.onclick=function(){D.fav=!D.fav;favb.setAttribute('aria-pressed',String(D.fav));list()};
     var tog=viewToggle(function(){return D.view},function(v){D.view=v;try{localStorage.setItem('kloze.dview',v)}catch(e){}list()});
-    box.appendChild(h('div',{class:'toolbar disc'},[setSeg,q,pmin,pmax,pt,dl,bed,bath,src,favb,tog]));
-    var info=h('p',{class:'hint',role:'status'}),ul=h('ul',{class:'gridlist'});
+    var fb=fbar({lead:setSeg,q:q,seg:{aria:'ขายหรือเช่า',opts:[['','ทั้งหมด'],['sale','ขาย'],['rent','เช่า']],get:function(){return D.deal},set:function(v){D.deal=v}},
+      panel:[['ราคาต่ำสุด (บาท)',pmin],['ราคาสูงสุด (บาท)',pmax],['ประเภท',pt],['ห้องนอนอย่างน้อย',bed],['ห้องน้ำอย่างน้อย',bath],['แหล่งข้อมูล',src]],extras:[favb,tog],
+      panelCount:function(){return (D.pmin?1:0)+(D.pmax?1:0)+(D.type?1:0)+(num(D.bed)>0?1:0)+(num(D.bath)>0?1:0)+(D.src?1:0)},
+      active:function(){var a=[];
+        if(D.q)a.push({label:'ค้นหา: '+D.q,clear:function(){D.q='';q.value=''}});
+        if(D.deal)a.push({label:D.deal==='rent'?'เช่า':'ขาย',clear:function(){D.deal=''}});
+        if(D.type)a.push({label:'ประเภท: '+D.type,clear:function(){D.type='';pt.value=''}});
+        if(D.pmin)a.push({label:'ราคา ≥ '+D.pmin,clear:function(){D.pmin='';pmin.value=''}});
+        if(D.pmax)a.push({label:'ราคา ≤ '+D.pmax,clear:function(){D.pmax='';pmax.value=''}});
+        if(num(D.bed)>0)a.push({label:'นอน ≥ '+D.bed,clear:function(){D.bed='';bed.value=''}});
+        if(num(D.bath)>0)a.push({label:'น้ำ ≥ '+D.bath,clear:function(){D.bath='';bath.value=''}});
+        if(D.src)a.push({label:'แหล่ง: '+D.src,clear:function(){D.src='';src.value=''}});
+        if(D.fav)a.push({label:'โปรด',clear:function(){D.fav=false;favb.setAttribute('aria-pressed','false')}});
+        return a},
+      clearAll:function(){D.q=D.pmin=D.pmax=D.type=D.deal=D.bed=D.bath=D.src='';D.fav=false;[q,pmin,pmax,pt,bed,bath,src].forEach(function(x){x.value=''});favb.setAttribute('aria-pressed','false')},
+      onChange:function(){list()}});
+    [q,pmin,pmax,bed,bath].forEach(function(x){x.addEventListener('input',list)});[pt,src].forEach(function(x){x.addEventListener('change',list)});
+    box.appendChild(h('div',{class:'toolbar disc'},[fb.el]));
+    var info=fb.info,ul=h('ul',{class:'gridlist'});
     function norm2(r,kind){return {kind:kind,r:r}}
     function list(){
-      D.q=q.value;D.pmin=pmin.value;D.pmax=pmax.value;D.type=pt.value;D.deal=dl.value;D.bed=bed.value;D.bath=bath.value;D.src=src.value;
+      D.q=q.value;D.pmin=pmin.value;D.pmax=pmax.value;D.type=pt.value;D.bed=bed.value;D.bath=bath.value;D.src=src.value;
       ul.className='gridlist'+(D.view==='list'?' list':'');
       var n=norm(D.q),a=num(D.pmin),b=num(D.pmax),pool=D.set==='mine'?mine.map(function(r){return norm2(r,'mine')}):feed.map(function(r){return norm2(r,'feed')});
       var rows=pool.filter(function(it){
@@ -75,15 +92,15 @@ function renderDiscover(){
       });
       rows.sort(function(x,y){return (Date.parse(y.r.posted)||y.r.importedAt||y.r.updatedAt||0)-(Date.parse(x.r.posted)||x.r.importedAt||x.r.updatedAt||0)});
       info.textContent=(D.set==='mine'?'แสดง '+rows.length+' จาก '+mine.length+' รายการในคลังของคุณ':(feed.length?'แสดง '+rows.length+' จาก '+feed.length+' รายการในฟีดที่นำเข้า':''));
-      clear(ul);
+      fb.refresh();clear(ul);
       if(!rows.length){ul.className='';
-        ul.appendChild(h('li',{class:'full'},[(D.set==='feed'&&!feed.length)?emptyState('discover','ยังไม่มีฟีดที่เชื่อมต่อ','เชื่อมต่อไฟล์หรือฟีดที่คุณมีสิทธิ์ใช้ได้ที่ด้านบน หรือดูทรัพย์ในคลังของคุณ',[h('button',{type:'button',class:'btn solid',text:'ดูคลังของฉัน',onclick:function(){setSeg.lastChild.click()}})]):(D.set==='mine'&&!mine.length)?emptyState('props','คลังยังว่าง','เพิ่มทรัพย์ในสตูดิโอหรือนำเข้าจากไฟล์',[h('button',{type:'button',class:'btn solid',text:'เริ่มที่สตูดิโอ',onclick:function(){K.newInStudio()}})]):emptyState('discover','ไม่พบรายการที่ตรงกับตัวกรอง','ลองขยายช่วงราคาหรือล้างคำค้นหา')]));return}
+        ul.appendChild(h('li',{class:'full'},[(D.set==='feed'&&!feed.length)?emptyState('discover','ยังไม่มีฟีดที่เชื่อมต่อ','เชื่อมต่อไฟล์หรือฟีดที่คุณมีสิทธิ์ใช้ได้ที่ด้านบน หรือดูทรัพย์ในคลังของคุณ',[h('button',{type:'button',class:'btn solid',text:'ดูคลังของฉัน',onclick:function(){setSeg.lastChild.click()}})]):(D.set==='mine'&&!mine.length)?emptyState('props','คลังยังว่าง','เพิ่มทรัพย์ในสตูดิโอหรือนำเข้าจากไฟล์',[h('button',{type:'button',class:'btn solid',text:'เริ่มที่สตูดิโอ',onclick:function(){K.newInStudio()}})]):emptyFiltered('discover',fb.labels(),[h('button',{type:'button',class:'btn solid',text:'ล้างตัวกรอง',onclick:function(){fb.clearAll();list()}}),D.set==='feed'&&mine.length?h('button',{type:'button',class:'btn',text:'ดูคลังของฉัน',onclick:function(){setSeg.lastChild.click()}}):null],'ลองขยายช่วงราคา ลดจำนวนห้อง หรือเปลี่ยนแหล่งที่แสดง')]));return}
       rows.slice(0,120).forEach(function(it){ul.appendChild(it.kind==='mine'?dcardMine(it.r):dcardFeed(it.r))});
       if(rows.length>120)ul.appendChild(h('li',{class:'full'},[h('p',{class:'hint',text:'แสดง 120 รายการแรก ใช้ตัวกรองเพื่อจำกัดผล'})]));
       listAnim(ul);
     }
     function dcardMine(r){
-      return lcard({imgs:r.photos||[],alt:r.name,name:r.name,fav:r.fav,src:'คลังของฉัน',price:priceText(r),meta:[(r.deal==='rent'?'ให้เช่า':'ขาย')+(r.ptype||''),sizeText(r),r.bed?r.bed+' นอน':'',r.bath?r.bath+' น้ำ':''].filter(Boolean).join(' · '),loc:locText(r),
+      return lcard({imgs:r.photos||[],alt:r.name,name:r.name,fav:r.fav,src:'คลังของฉัน',price:priceText(r),deal:r.deal,ptype:r.ptype,size:sizeText(r),bed:r.bed,bath:r.bath,loc:locText(r),
         onFav:function(on){r.fav=on;K.patchListing(r.id,{fav:on},true)},onOpen:function(){quick(r,'mine')},
         actions:[h('button',{type:'button',class:'btn',text:'ดูด่วน',onclick:function(){quick(r,'mine')}}),h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){K.openInStudio(r)}})]});
     }
@@ -91,24 +108,30 @@ function renderDiscover(){
       var u=safeUrl(r.sourceUrl||r.url),chips=[];
       if(haveInv[dupKey(r)])chips.push(chipEl('อยู่ในคลังของคุณแล้ว','ok'));
       chips.push(chipEl(r.posted?'ลงประกาศ '+(isFinite(Date.parse(r.posted))?dateStr(Date.parse(r.posted)):r.posted):'นำเข้า '+dateStr(r.importedAt)));
-      return lcard({imgs:feedImgs(r),alt:r.name,name:r.name,fav:r.fav,src:'แหล่ง: '+r.source,price:priceText(r),meta:[(r.deal==='rent'?'ให้เช่า':'ขาย')+(r.ptype||''),sizeText(r),r.bed?r.bed+' นอน':'',r.bath?r.bath+' น้ำ':''].filter(Boolean).join(' · '),loc:locText(r),chips:chips,
+      return lcard({imgs:feedImgs(r),alt:r.name,name:r.name,fav:r.fav,src:'แหล่ง: '+r.source,price:priceText(r),deal:r.deal,ptype:r.ptype,size:sizeText(r),bed:r.bed,bath:r.bath,loc:locText(r),chips:chips,
         onFav:function(on){r.fav=on;xPutMany('feed',[r])},onOpen:function(){quick(r,'feed')},
         actions:[h('button',{type:'button',class:'btn',text:'ดูด่วน',onclick:function(){quick(r,'feed')}}),h('button',{type:'button',class:'btn solid',text:'ส่งไปทำโบรชัวร์',onclick:function(){feedToInventory(r).then(function(rec){K.openInStudio(rec)})}})]});
     }
     function quick(r,kind){
-      var u=safeUrl(r.sourceUrl||r.url),c=h('div',{class:'dcontent'});
-      c.appendChild(carousel(kind==='mine'?(r.photos||[]):feedImgs(r),r.name));
-      c.appendChild(h('div',{class:'dsum'},[h('div',{class:'gprice',text:priceText(r)}),h('b',{class:'gname',text:r.name}),h('div',{class:'meta',text:metaLine(r)}),locText(r)?h('div',{class:'meta loc'},[ico('pin',14),locText(r)]):null]));
-      c.appendChild(h('div',{class:'chips'},[chipEl(kind==='mine'?'คลังของฉัน':'แหล่ง: '+r.source),r.posted?chipEl('ลงประกาศ '+(isFinite(Date.parse(r.posted))?dateStr(Date.parse(r.posted)):r.posted)):null,r.cat?chipEl(r.cat):null]));
-      if(r.high)c.appendChild(h('div',{class:'hl'},[h('h4',{text:'จุดเด่น'}),h('ul',{},String(r.high).split('\n').filter(Boolean).slice(0,9).map(function(x){return h('li',{text:x})}))]));
-      var bar=h('div',{class:'bar'});
-      if(kind==='mine'){bar.appendChild(h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){closeDrawer();K.openInStudio(r)}}))}
+      var u=safeUrl(r.sourceUrl||r.url),c=h('div',{class:'dcontent pdr'}),imgs=kind==='mine'?(r.photos||[]):feedImgs(r);
+      c.appendChild(carousel(imgs,r.name,r.ptype||''));
+      if(!imgs.length)c.appendChild(h('p',{class:'hint noimg'},[ico('img',15),' ไม่มีรูปในข้อมูลนี้ ภาพนี้เป็นภาพประกอบ']));
+      c.appendChild(psum(r));
+      var bar=h('div',{class:'bar dact'});
+      if(kind==='mine'){bar.appendChild(h('button',{type:'button',class:'btn solid',onclick:function(){closeDrawer();K.openInStudio(r)}},[ico('studio',16),' สร้างโบรชัวร์']))}
       else{
         bar.appendChild(h('button',{type:'button',class:'btn solid',text:'ส่งไปทำโบรชัวร์',onclick:function(){feedToInventory(r).then(function(rec){closeDrawer();K.openInStudio(rec)})}}));
         bar.appendChild(h('button',{type:'button',class:'btn',text:'บันทึกเข้าคลัง',onclick:function(){feedToInventory(r)}}));
-        if(u)bar.appendChild(h('a',{class:'btn',href:u,target:'_blank',rel:'noopener noreferrer'},[ico('out',16),' เปิดประกาศต้นฉบับ']));
       }
       c.appendChild(bar);
+      var A=dsec('pub','eye','ข้อมูลสำหรับลูกค้า','ส่วนนี้ใช้ในโบรชัวร์และข้อเสนอที่ส่งให้ลูกค้า','ลูกค้าเห็นได้');
+      A.appendChild(h('div',{class:'kvs'},[kvRow('ประเภท',(r.deal==='rent'?'ให้เช่า ':'ขาย ')+(r.ptype||'')),kvRow('พื้นที่',sizeText(r)),kvRow('ห้องนอน',r.bed),kvRow('ห้องน้ำ',r.bath),kvRow('ทำเล',locText(r))]));
+      if(r.high)A.appendChild(h('div',{class:'hl'},[h('h5',{text:'จุดเด่น'}),h('ul',{},String(r.high).split('\n').filter(Boolean).slice(0,9).map(function(x){return h('li',{text:x})}))]));
+      c.appendChild(A);
+      var B=dsec('priv','lock','ข้อมูลภายในของนายหน้า','ที่มาของข้อมูลนี้ ไว้ตรวจสอบและอ้างอิงเอง','ข้อมูลภายใน');
+      B.appendChild(h('div',{class:'kvs'},[kvRow('แหล่ง',kind==='mine'?'คลังของฉัน':r.source),kvRow('ลงประกาศ',r.posted?(isFinite(Date.parse(r.posted))?dateStr(Date.parse(r.posted)):r.posted):''),kvRow('หมวดหมู่',r.cat)]));
+      if(kind==='feed'&&u)B.appendChild(h('a',{class:'btn small',href:u,target:'_blank',rel:'noopener noreferrer'},[ico('out',16),' เปิดประกาศต้นฉบับ']));
+      c.appendChild(B);
       openDrawer(r.name,c,'discover');
     }
     box.appendChild(info);box.appendChild(ul);list();

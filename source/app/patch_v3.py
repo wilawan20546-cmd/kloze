@@ -54,6 +54,7 @@ rep("  oc.drawImage(cv,0,0);\n  out.marks=marks;","  oc.drawImage(cv,0,0);\n  tr
 rep("<head>\n<meta charset=\"utf-8\">","<head>\n<meta charset=\"utf-8\">\n<script>(function(){function log(m,src,ln){try{var a=JSON.parse(localStorage.getItem('kloze.errlog')||'[]');if(!Array.isArray(a))a=[];a.push({t:Date.now(),m:String(m).slice(0,300),s:String(src||'').split('/').pop().slice(0,60),l:ln||0,v:(location.hash||'#dash')});localStorage.setItem('kloze.errlog',JSON.stringify(a.slice(-30)))}catch(e){}}window.addEventListener('error',function(e){if(e.target&&e.target!==window)return;log(e.message,e.filename,e.lineno)});window.addEventListener('unhandledrejection',function(e){log('promise: '+(e.reason&&e.reason.message||e.reason),'',0)})})();</script>")
 css=open(HERE+'/k3.css',encoding='utf-8').read()
 css+='\n'+open(HERE+'/k4.css',encoding='utf-8').read()
+css+='\n'+open(HERE+'/k5.css',encoding='utf-8').read()
 rep('<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>','<style id="k3">\n'+css+'</style>\n<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>')
 # V7 polish: no emoji as program icons (the generated post/brochure text keeps its own emoji: that is the user's output, not the app's UI)
 rep('id="hook-shuffle">🔄 สุ่มคำใหม่</button>','id="hook-shuffle">สุ่มคำใหม่</button>')

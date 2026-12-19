@@ -71,14 +71,14 @@ function cmpData(recs,as){
   return {rows:rows,notes:notes,as:as};
 }
 function cmpTable(recs,data){
-  var t=h('table',{class:'cmp'});
+  var t=h('table',{class:'cmp'});t.style.minWidth=(120+170*recs.length)+'px';
   var hr=h('tr',{},[h('th',{scope:'col',text:''})]);
-  recs.forEach(function(r){hr.appendChild(h('th',{scope:'col'},[h('div',{class:'cmp-th'},[pic((r.photos&&r.photos[0])||'',r.name,'cmp-img'),h('b',{text:r.name||'(ไม่มีชื่อ)'})])]))});
+  recs.forEach(function(r){hr.appendChild(h('th',{scope:'col'},[h('div',{class:'cmp-th'},[(r.photos&&r.photos[0])?pic(r.photos[0],r.name,'cmp-img',r.ptype||''):h('span',{class:'cmp-img'},[phArt(r.ptype||'',r.name)]),h('b',{text:r.name||'(ไม่มีชื่อ)'}),h('span',{class:'dtag '+(r.deal==='rent'?'rent':'sale'),text:(r.deal==='rent'?'เช่า':'ขาย')+(r.ptype?' · '+r.ptype:'')})])]))});
   t.appendChild(h('thead',{},[hr]));
   var tb=h('tbody');
   data.rows.forEach(function(rw){
     var tr=h('tr',{},[h('th',{scope:'row',text:rw.label})]);
-    rw.cells.forEach(function(c){tr.appendChild(h('td',{class:(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')},[h('span',{text:c.t}),c.best?h('em',{text:' ดีที่สุด'}):null,c.sub?h('small',{text:c.sub}):null]))});
+    rw.cells.forEach(function(c){tr.appendChild(h('td',{class:(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')},[h('span',{text:c.t}),c.best?h('em',{class:'bestchip'},[ico('check',12),'ดีที่สุด']):null,c.sub?h('small',{text:c.sub}):null]))});
     tb.appendChild(tr);
   });
   t.appendChild(tb);return t;
@@ -92,8 +92,7 @@ function asControls(as,onchange){
 function compareDrawer(recs){
   var as=Object.assign({},AS_DEFAULT),wrap=h('div'),c=h('div',{class:'dcontent'});
   function draw(){clear(wrap);var d=cmpData(recs,as);wrap.appendChild(h('div',{class:'cmp-wrap'},[cmpTable(recs,d)]));wrap.appendChild(h('ul',{class:'notes'},d.notes.map(function(n){return h('li',{text:n})})))}
-  c.appendChild(h('p',{class:'hint',text:'ปรับสมมติฐานค่างวดได้ ตารางคำนวณใหม่ทันที ข้อมูลที่ยังไม่มีจะแสดงว่า "ไม่มีข้อมูล" ไม่เดาให้'}));
-  c.appendChild(asControls(as,draw));c.appendChild(wrap);
+  c.appendChild(h('div',{class:'cmp-as card'},[h('div',{class:'dsec-h'},[h('span',{class:'dsec-i'},[ico('calc',18)]),h('div',{},[h('h4',{text:'สมมติฐานค่างวด'}),h('p',{class:'hint',text:'ปรับแล้วตารางคำนวณใหม่ทันที ข้อมูลที่ยังไม่มีจะแสดงว่า "ไม่มีข้อมูล" ไม่เดาให้'})])]),asControls(as,draw)]));c.appendChild(wrap);
   c.appendChild(h('div',{class:'bar'},[h('button',{type:'button',class:'btn solid',onclick:function(){closeDrawer();proposalDrawer({propIds:recs.map(function(r){return r.id})})}},[ico('proposals',16),' สร้างข้อเสนอจากทรัพย์เหล่านี้'])]));
   draw();var d=openDrawer('เปรียบเทียบทรัพย์ '+recs.length+' รายการ',c,'props');d.classList.add('wide');
 }
