@@ -1,0 +1,43 @@
+# Kloze source, build scripts, assets and tests
+
+The folders served by Vercel (`app/`, `login/`, `index.html` …) are **generated output**. Everything needed to regenerate them,
+and every test that guards them, lives here. Nothing in this folder is served: `vercel.json` redirects `/source/*` to `/`.
+
+Requirements: Python 3.11+, Node 18+ (only `node --check`), `pip install playwright pillow` + `playwright install chromium`,
+`ffmpeg` (videos only), Postgres 15+ (only `t70`).
+
+## Layout
+| Folder | Contents | Output |
+|---|---|---|
+| `app/` | `base_v2.html`, `kloze_mod_v2.js`, `ready_new.js`, `ui3_*.js`, `ui4.js`, `ui5_*.js`, `k3.css`, `k4.css`, `build_mod.py`, `patch_v2.py`, `patch_v3.py`, `build.sh` | `../app/index.html` |
+| `landing/` | `build_site.py`, `landing.tpl.html`, `posts.json`, `illus.py`, `make_demo.py`, `capture_posts.py` | `../index.html`, `../site/demo-data.js` |
+| `login/` | `gen_pages.py` | `../login/index.html`, `../register/index.html` |
+| `tests/` | Playwright suites `t20`…`t83`, harness (`ms.py`, `vserve.py`, `common.py`, `seed.py`), `fx/` and `fixtures/` | |
+| `tools/` | screenshot / screen-recording / audit helpers (`rec2.py`, `app_shots.py`, `fontaudit.py`, `ghost.py` …) | `source/_out/` (git-ignored) |
+| `kws.py` | the only place paths are defined (`KR` repo root, `KT` tests, `KOUT` scratch; override with `KLOZE_OUT`) | |
+
+## Rebuild
+```
+bash source/app/build.sh              # app/index.html            (byte-identical to the committed file)
+python3 source/login/gen_pages.py     # login/ + register/
+python3 source/landing/build_site.py  # index.html + site/demo-data.js
+git status                            # a clean tree means the committed output equals what the sources build
+```
+The app build writes its intermediates to `source/app/.build/` (git-ignored).
+
+## Tests
+```
+cd source/tests && npm ci             # fixtures for the CDN libraries the tests serve locally (qrcode, xlsx, pdf.js, fonts)
+python3 t83.py                        # Phase A layout / motion / ghosting / type size
+python3 t82.py; python3 t81.py        # app desktop checks, Living City login
+python3 t60.py; python3 t61.py        # security headers, CSP, auth pages
+python3 t50.py … t53.py; t40…t42; t30…t35; t20…t25   # product regression
+```
+`t70.py` needs a throw-away Postgres (`PGHOST=127.0.0.1 PGPORT=54329 PGUSER=postgres`): it applies `supabase/*.sql` and checks that
+user A cannot read or write user B's rows. `t80.py` is the Phase A first-pass suite, superseded by `t82.py` (kept for history).
+Every suite prints `PASS`/`FAIL` lines and a final `FAILED [...]` list; an empty list is a pass.
+
+## Not carried over (on purpose)
+The V1 single-file prototype (`ProAgent-Closing-Kit.html`) and its suites (`t.py`, `t2`–`t16`, `reg/`, `up*.py`) target a file that no
+longer exists in the product, so they are not part of this repo. `fixtures/v3_index.html` is the V3 build that `t51.py` compares against.
+Secrets: none are stored here. `t70.py` builds fake, unsigned JWTs on the fly.

@@ -116,5 +116,17 @@
    "source": "/p/:slug/",
    "destination": "/p/index.html"
   }
+ ],
+ "redirects": [
+  {
+   "source": "/source",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/source/:path*",
+   "destination": "/",
+   "permanent": false
+  }
  ]
 }

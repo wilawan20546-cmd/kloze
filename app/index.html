@@ -804,7 +804,7 @@ button.slot{background:#FFFBEF;border:1.5px dashed #EBD58F;color:var(--k-sub)}bu
 .themes label span{padding-bottom:8px}
 .themes input:checked+span{border-color:var(--k-primary);box-shadow:0 0 0 3px rgba(47,127,122,.2)}
 #save-status{display:inline-flex;align-items:center;gap:6px}
-#save-status.saved::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--k-mint);color:#1D6247;font-size:11px;font-weight:800}
+#save-status.saved::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--k-mint);color:#1D6247;font-size:12px;font-weight:800}
 #save-status.pop::before{animation:heart .5s var(--k-ease)}
 .toast{background:#fff;color:var(--k-ink);border:1px solid var(--k-line2);box-shadow:0 14px 34px -12px rgba(47,127,122,.5);border-radius:16px;font-weight:600;z-index:80}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
@@ -842,7 +842,7 @@ table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:560px;f
 .cmp tbody th{position:sticky;left:0;z-index:1;background:#fbfefe;color:var(--k-sub);font-weight:600;white-space:nowrap;min-width:120px}
 .cmp-th{display:grid;gap:6px;min-width:130px}.cmp-img{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden}.cmp-th b{font-size:13.5px;overflow-wrap:anywhere}
 .cmp td small{display:block;color:var(--k-sub);font-weight:400;font-size:12px}
-.cmp td.best{background:var(--k-mint);font-weight:700}.cmp td.best em{font-style:normal;font-size:11px;color:#1F6B63;font-weight:700}
+.cmp td.best{background:var(--k-mint);font-weight:700}.cmp td.best em{font-style:normal;font-size:12px;color:#1F6B63;font-weight:700}
 .cmp td.miss{color:#7a8f98;font-style:italic}.cmp td.na{color:#7a8f98}
 .notes{margin:10px 0 0 18px;font-size:12.5px;color:var(--k-sub);line-height:1.7}
 .as{max-width:520px}.as .in{min-height:44px}
@@ -952,8 +952,8 @@ body{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
   .sb-head{flex-direction:column;gap:2px;padding:4px 12px 16px;text-decoration:none;color:var(--c-ink);position:relative;z-index:1}
   .sb-logo{display:inline-flex;align-items:flex-end;gap:2px;font-family:'Plus Jakarta Sans','IBM Plex Sans Thai',sans-serif;font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1}
   .sb-logo i{width:8px;height:8px;border-radius:50%;margin:0 0 4px 2px;background:linear-gradient(135deg,#9FD6C0,#9DBFF0)}
-  .sb-tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--k-sub);white-space:nowrap;transition:opacity .2s}
-  .vgroup{display:block;position:relative;z-index:1;margin:12px 14px 4px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#5C7681;white-space:nowrap;overflow:hidden;transition:opacity .2s}
+  .sb-tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--k-sub);white-space:nowrap;transition:opacity .2s}
+  .vgroup{display:block;position:relative;z-index:1;margin:12px 14px 4px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#5C7681;white-space:nowrap;overflow:hidden;transition:opacity .2s}
   .vind{left:10px;right:10px;top:0;bottom:auto;width:auto;border-radius:20px;box-shadow:var(--clay);transition:transform .3s var(--spring),height .26s var(--k-ease),background-color .3s}
   .vtab{width:100%;justify-content:flex-start;padding:0 14px;min-height:48px;gap:13px;border-radius:20px;font-size:14.5px;flex:none}
   .vtab span{white-space:nowrap;transition:opacity .18s;overflow:hidden}
@@ -965,7 +965,7 @@ body{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
   .sb-acct:hover{transform:translateY(-2px)}
   .sb-av{width:38px;height:38px;border-radius:14px;flex:none;display:grid;place-items:center;overflow:hidden;font-weight:800;color:#5B4795;background:linear-gradient(135deg,var(--c-lav),var(--c-blush))}
   .sb-av img{width:100%;height:100%;object-fit:cover}
-  .sb-at{display:grid;min-width:0;line-height:1.3}.sb-at b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb-at span{font-size:11.5px;color:var(--k-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sb-at{display:grid;min-width:0;line-height:1.3}.sb-at b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb-at span{font-size:12px;color:var(--k-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sb-tog{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:18px;background:transparent;color:var(--k-sub);font-weight:600;font-size:13.5px}
   .sb-tog:hover{background:rgba(213,230,252,.4);color:var(--c-ink)}
   .sb-tog .ico{transition:transform .3s var(--spring)}
@@ -1000,7 +1000,7 @@ body{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
 .dock{position:fixed;z-index:44;bottom:calc(12px + env(safe-area-inset-bottom));left:calc(var(--sbw) + (100% - var(--sbw))/2);transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:7px;border-radius:28px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.95);box-shadow:var(--clay-lift);max-width:calc(100vw - 20px);transition:left .3s var(--k-ease)}
 .dk{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:3px;width:54px;height:54px;border:0;border-radius:21px;background:transparent;color:var(--k-sub);cursor:pointer;font:inherit;transition:transform var(--t-comp) var(--spring)}
 .dk .ico{color:var(--ci,var(--k-sub));transition:transform var(--t-comp) var(--spring)}
-.dk-l{display:none;font-size:11px;font-weight:700;line-height:1;white-space:nowrap}
+.dk-l{display:none;font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
 .dk:active{transform:scale(.92)}
 @media (hover:hover){.dk:hover .ico{transform:translateY(-5px) scale(1.2)}}
 .dk[aria-current="page"]{color:var(--c-ink)}
@@ -1075,9 +1075,9 @@ body{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
 .mbar{display:block;height:7px;border-radius:5px;background:#EEF5F6;overflow:hidden}
 .mbar i{display:block;height:100%;width:var(--w);border-radius:5px;background:linear-gradient(90deg,var(--c-blush),#F0A9C2);transform-origin:left;animation:grow2 .5s var(--k-ease) calc(.25s + var(--i)*70ms) both}
 .wkstrip{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 12px}
-.wkstrip li{display:grid;justify-items:center;gap:1px;padding:7px 0 6px;border-radius:16px;background:var(--c-bg);position:relative;font-size:11.5px;color:var(--k-sub)}
+.wkstrip li{display:grid;justify-items:center;gap:1px;padding:7px 0 6px;border-radius:16px;background:var(--c-bg);position:relative;font-size:12px;color:var(--k-sub)}
 .wkstrip b{font-size:15px;color:var(--c-ink);font-variant-numeric:tabular-nums}
-.wkstrip i{font-style:normal;font-size:10.5px;font-weight:800;min-height:14px;line-height:14px;min-width:14px;border-radius:7px;color:#7A5A00}
+.wkstrip i{font-style:normal;font-size:12px;font-weight:800;min-height:14px;line-height:14px;min-width:14px;border-radius:7px;color:#7A5A00}
 .wkstrip li.has{background:var(--c-butter);box-shadow:var(--clay)}
 .wkstrip li.has i{background:#fff;padding:0 4px}
 .dl .dt{display:grid;min-width:0;flex:1}.dl .dt b{flex:none}.dl .dt .meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1137,14 +1137,15 @@ body{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom))}
 .meta,.hint{color:#4B666F}
 
 /* ---- page transition: new view rises in, old view fades out as a ghost (never an empty frame) ---- */
-.vin{animation:vinO .2s ease-out backwards,vinT var(--t-page) var(--spring-soft) backwards}
+/* the old page is gone in ~90 ms (opacity only, no movement) and the new one starts fading in at 60 ms: the two are never both readable at once */
+.vin{animation:vinO .2s ease-out 60ms backwards,vinT var(--t-page) var(--spring-soft) 60ms backwards}
 @keyframes vinO{from{opacity:0}}
-@keyframes vinT{from{transform:translateY(14px) scale(.992)}}
-.vghost{animation:vout .2s cubic-bezier(.4,0,.8,.6) forwards;will-change:opacity,transform}
-@keyframes vout{to{opacity:0;transform:translateY(-8px) scale(.994)}}
+@keyframes vinT{from{transform:translateY(10px)}}
+.vghost{animation:vout 90ms linear forwards;will-change:opacity}
+@keyframes vout{to{opacity:0}}
 .vghost *{animation:none!important;transition:none!important}
 .vghost .bt,.vghost .gcard,.vghost .crow,.vghost .prow,.vghost li{opacity:1!important}
-body.fastnav .vin{animation-duration:.14s,.2s}
+body.fastnav .vin{animation-delay:0s;animation-duration:.14s,.2s}
 body.fastnav .bt,body.fastnav .gcard,body.fastnav .crow,body.fastnav .prow,body.fastnav .bt li,body.fastnav .hbar,body.fastnav .seg{animation-delay:0ms!important;animation-duration:.2s!important}
 
 /* ---- cards: small translate + scale as well as opacity, soft spring, staggered by --d ---- */
@@ -1258,7 +1259,7 @@ dialog[open]::backdrop{opacity:1}
   .qt{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i b" "i s";justify-items:start;align-items:center;column-gap:10px;row-gap:0;padding:7px 10px;text-align:left;min-height:56px;border-radius:18px}
   .qt .clay{grid-area:i}.qt .clay svg{width:38px;height:38px}
   .qt b{grid-area:b;margin:0;font-size:13.5px;line-height:1.3;align-self:end}
-  .qt span:not(.clay){grid-area:s;font-size:11.5px;line-height:1.3;align-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .qt span:not(.clay){grid-area:s;font-size:12px;line-height:1.3;align-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   /* data area: wider lists, charts and follow-ups get the room the hero and dock gave back */
   .recent{grid-column:span 7;grid-row:span 2}.follow,.upcoming{grid-column:span 5}
   .match{grid-column:span 7;grid-row:span 2}.deals,.cmsum{grid-column:span 5}
@@ -1313,7 +1314,10 @@ dialog[open]::backdrop{opacity:1}
 /* clearer primary buttons: white text on teal reaches >=4.5:1 over the whole gradient */
 .btn.solid{background:linear-gradient(180deg,#2F7F7A,#27706B);border-color:#27706B;box-shadow:0 6px 14px -8px rgba(39,112,107,.6)}
 .btn.solid:hover{box-shadow:0 8px 18px -8px rgba(39,112,107,.7)}
-.wkstrip i{font-size:11px}
+.wkstrip i{font-size:12px}
+/* type floor: nothing smaller than 12px at 100% zoom (Thai glyphs need it); the brand tagline keeps its tracking at 12px */
+.sb-tag,.brand small,.logo small{font-size:12px}
+h1 span{font-size:12px;letter-spacing:.2em}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
@@ -3342,7 +3346,7 @@ function makeGhost(old){
   g.classList.remove('vin');g.classList.add('vghost');g.setAttribute('aria-hidden','true');g.inert=true;
   g.style.cssText='position:absolute;left:'+(r.left+window.scrollX)+'px;top:'+(r.top+window.scrollY)+'px;width:'+r.width+'px;margin:0;pointer-events:none;z-index:30';
   document.body.appendChild(g);ghosts.push(g);
-  setTimeout(function(){var i=ghosts.indexOf(g);if(i>=0)ghosts.splice(i,1);try{g.remove()}catch(e){}},230);
+  setTimeout(function(){var i=ghosts.indexOf(g);if(i>=0)ghosts.splice(i,1);try{g.remove()}catch(e){}},130);
 }
 function go(v){ // every menu entry point: only the newest click is applied
   var t=++navTok;

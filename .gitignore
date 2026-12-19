@@ -1,0 +1,10 @@
+source/_out/
+source/tests/node_modules/
+source/app/.build/
+__pycache__/
+*.pyc
+# files the tests write into their working folder
+source/tests/proposal_hdr.html
+source/tests/proposal_out.html
+source/tests/*.png
+source/tests/*.mp4
