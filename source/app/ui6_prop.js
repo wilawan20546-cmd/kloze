@@ -63,12 +63,20 @@ function fbar(c){
   if(c.seg){segw=h('div',{class:'segx sm',role:'group','aria-label':c.seg.aria});
     c.seg.opts.forEach(function(o){var b=h('button',{type:'button','aria-pressed':String(c.seg.get()===o[0]),text:o[1],onclick:function(){c.seg.set(o[0]);sync();c.onChange()}});segBtns.push([b,o[0]]);segw.appendChild(b)});row.appendChild(segw)}
   var badge=h('span',{class:'fbadge',hidden:true});
-  var fbtn=h('button',{type:'button',class:'chipbtn fbtn','aria-expanded':'false','aria-controls':pid},[ico('sliders',16),' ตัวกรอง',badge]);
+  var fbtn=h('button',{type:'button',class:'chipbtn fbtn','aria-expanded':'false','aria-controls':pid},[ico('sliders',16),h('span',{class:'lbl',text:' ตัวกรอง'}),badge]);
   row.appendChild(fbtn);
   (c.extras||[]).forEach(function(x){row.appendChild(x)});
   el.appendChild(row);
   var grid=h('div',{class:'fgrid'});
   c.panel.forEach(function(p){var f=h('div',{class:'f'},[h('label',{text:p[0]}),p[1]]);var lab=f.firstChild;if(p[1].id)lab.setAttribute('for',p[1].id);grid.appendChild(f)});
+  /* phones: the sort control moves into the collapsible panel so the always-visible area stays compact */
+  var mq=window.matchMedia?window.matchMedia('(max-width:640px)'):null;
+  (c.extras||[]).filter(function(x){return x.classList&&x.classList.contains('fsort')}).forEach(function(node){
+    var ph=document.createComment('sort'),slot=h('div',{class:'f fmv'},[h('span',{class:'flab','aria-hidden':'true',text:'เรียงตาม'})]);
+    node.parentNode&&node.parentNode.insertBefore(ph,node);grid.insertBefore(slot,grid.firstChild);
+    function place(){if(mq&&mq.matches)slot.appendChild(node);else if(ph.parentNode)ph.parentNode.insertBefore(node,ph)}
+    place();if(mq){if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place)}
+  });
   var panel=h('div',{class:'fpanel',id:pid,inert:true},[h('div',{class:'fpin'},[grid])]);el.appendChild(panel);
   function open(on){panel.classList.toggle('open',on);panel.inert=!on;fbtn.setAttribute('aria-expanded',String(on))}
   fbtn.onclick=function(){open(!panel.classList.contains('open'))};
@@ -124,4 +132,10 @@ function propForm(r,done){
       .then(function(){K.toast('บันทึกรายละเอียดแล้ว');done&&done()});
   }
   return {el:wrap,save:save};
+}
+
+/* icon-only action: duotone icon, native title + CSS tooltip, and a visually hidden label so the accessible name stays the full text */
+function iconBtn(name,label,onclick){
+  var b=h('button',{type:'button',class:'btn ib',title:label,'aria-label':label,'data-tip':label,onclick:onclick},[ico(name,20),h('span',{class:'sr',text:label})]);
+  return b;
 }

@@ -54,10 +54,12 @@
 .specs .sp{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.specs .ico{color:#2F7F7A}
 .gb .chips{margin-top:0;flex-wrap:nowrap;overflow:hidden}
 .gb .chip{white-space:nowrap;font-size:12px}
-.gb .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
-.gb .btns .btn{min-height:42px;padding:6px 8px;font-size:13.5px;white-space:nowrap;flex:none}
-.gb .btns .btn.link{grid-column:1/-1;min-height:38px;border:0;background:transparent;box-shadow:none;color:var(--k-primary-ink);font-weight:600;gap:6px}
-.gb .btns .btn.link:hover{background:#F1FAF7}
+.gb .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) 44px;gap:6px;margin-top:auto;padding-top:8px}
+.gb .btns .btn{min-height:42px;padding:6px 6px;font-size:13.5px;white-space:nowrap;flex:none;min-width:0}
+.gb .btns .btn.ib{position:relative;width:44px;padding:0;color:var(--k-primary-ink);background:#F1FAF7;border-color:#CFE9E0}
+.gb .btns .btn.ib:hover{background:#E3F5EE}
+.btn.ib::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);padding:6px 10px;border-radius:10px;background:#fff;border:1px solid var(--k-line);box-shadow:var(--clay-lift,0 8px 18px -8px rgba(64,92,102,.35));color:var(--k-ink);font:600 12px/1.3 inherit;font-family:inherit;white-space:nowrap;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity var(--t-comp) ease,transform var(--t-comp) var(--spring-soft);z-index:3}
+.btn.ib:hover::after,.btn.ib:focus-visible::after{opacity:1;transform:none}
 .gbadge{display:inline-flex;align-items:center;gap:6px}
 .gbadge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7}
 .favbtn{width:40px;height:40px}
@@ -73,12 +75,10 @@
 .gridlist.list .gb{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top act" "name act" "loc act" "specs act" "chips act";column-gap:20px;align-content:center;padding:10px 16px 10px 8px}
 .gridlist.list .gb>.gtop{grid-area:top;justify-content:flex-start;gap:4px 10px}
 .gridlist.list .gb>.gname{grid-area:name}.gridlist.list .gb>.meta.loc{grid-area:loc}.gridlist.list .gb>.specs{grid-area:specs}.gridlist.list .gb>.chips{grid-area:chips}
-.gridlist.list .gb>.btns{grid-area:act;align-self:center;grid-template-columns:1fr;width:168px;margin:0;padding:0}
-.gridlist.list .gb .btns .btn.link{grid-column:auto}
+.gridlist.list .gb>.btns{grid-area:act;align-self:center;width:250px;margin:0;padding:0}
 @media (max-width:760px){
   .gridlist.list .gb{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "name" "loc" "specs" "chips" "act";padding:8px 12px 12px 6px}
-  .gridlist.list .gb>.btns{width:auto;grid-template-columns:1fr 1fr;padding-top:6px}
-  .gridlist.list .gb>.btns .btn.link{grid-column:1/-1}
+  .gridlist.list .gb>.btns{width:auto;padding-top:6px}
 }
 @media (max-width:640px){
   .gridlist{grid-template-columns:1fr;gap:14px}
@@ -115,7 +115,7 @@
 .dsec .grid2{gap:10px}
 .dsec .f label{font-size:12.5px}
 .dsec .phist{padding:8px 12px;border-radius:12px;background:#fff}
-.dfoot{position:sticky;bottom:-32px;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 -22px -32px;padding:12px 22px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 28%)}
+.drawer>.dfoot{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 22px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--k-line);box-shadow:0 -12px 24px -18px rgba(64,92,102,.35)}
 .dfoot .btn.solid{flex:1 1 160px;min-height:46px}
 .dfoot .textbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .dfoot .ask{font-weight:600}
@@ -156,13 +156,66 @@ details.card.status[open]>summary{margin-bottom:10px}
   .fsort{flex:1 1 130px;min-width:0}.fsort>.ico{display:none}.fsort select.in{width:100%;min-width:0}
   .fbrow .chipbtn[aria-pressed]{padding-inline:12px}
   .cmp-as{padding:12px}.cmp-as .grid2.as{gap:8px}
-  .dfoot{margin-inline:-18px;padding-inline:18px}
+  .drawer>.dfoot{padding-inline:18px}
 }
 @media (max-width:440px){
-  .fbrow .chipbtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fbrow .chipbtn[title] .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .fbrow .chipbtn[title]{width:44px;padding:0;justify-content:center}
   .fsort{flex:1 1 100px}
 }
 /* compare: equal-width columns so photos and 3D placeholders are the same size */
 table.cmp{table-layout:fixed}
 .cmp thead th:first-child,.cmp tbody th{width:120px}
+
+/* ===== Final polish ===== */
+.fgrid .fmv{display:none}
+.fgrid .flab{font-size:12.5px;font-weight:600;color:var(--k-sub)}
+/* large screens: let the property pages use the room, cards stay 250-330px wide */
+@media (min-width:1500px){
+  #v-props .vwrap.wide,#v-discover .vwrap.wide{max-width:1480px}
+  .gridlist{grid-template-columns:repeat(auto-fill,minmax(256px,1fr))}
+}
+@media (min-width:1800px){
+  #v-props .vwrap.wide,#v-discover .vwrap.wide{max-width:1720px}
+  .gridlist{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}
+}
+@media (max-width:640px){
+  /* filters: search + view toggle on one line, then deal switch / filter / favourite; sort lives in the panel */
+  .fbrow{gap:8px}
+  .fbrow>.sbox{order:1;flex:0 0 calc(100% - 112px);min-width:0}
+  .fbrow>.vt{order:2;flex:none}
+  .fbrow>.segx{order:3}.fbrow>.fbtn{order:4}.fbrow>.chipbtn[aria-pressed]:not(.fbtn){order:5}
+  .fbrow>.lead,.fbrow>.segx:not(.sm){order:0;flex:0 0 100%}
+  .fgrid .fmv{display:grid;gap:4px}.fgrid .fmv .fsort{display:block}.fgrid .fmv .fsort>.ico{display:none}.fgrid .fmv select.in{width:100%}
+  .vt button{min-width:38px;min-height:38px}
+  /* hero: one slim row, no art, no paragraph */
+  #v-props .vhead,#v-discover .vhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:10px 14px;min-height:0;border-radius:20px;margin-bottom:12px}
+  #v-props .vhead .vh-t,#v-discover .vhead .vh-t{gap:10px;flex:1 1 auto}
+  #v-props .vhead .vh-t p,#v-discover .vhead .vh-t p{display:none}
+  #v-props .vhead .vh-ic,#v-discover .vhead .vh-ic{width:38px;height:38px;border-radius:13px}
+  #v-props .vhead h2,#v-discover .vhead h2{font-size:20px;line-height:1.25;margin:0}
+  #v-props .vhead .vh-art,#v-discover .vhead .vh-art{display:none}
+  #v-props .vhead .bar,#v-discover .vhead .bar{gap:8px;flex:none}
+  #v-props .vhead .bar .btn,#v-discover .vhead .bar .btn{min-height:40px;padding:0 14px}
+  /* top strip of the app: tighter on the property pages only */
+  body[data-view="props"] header.top,body[data-view="discover"] header.top{padding-bottom:0}
+  body[data-view="props"] .topact,body[data-view="discover"] .topact{gap:2px 6px;align-items:center;flex-wrap:nowrap}
+  body[data-view="props"] .topact .textbtn,body[data-view="discover"] .topact .textbtn{min-height:36px;font-size:12.5px;padding:0 2px;white-space:nowrap}
+  body[data-view="props"] .topact .btn.small,body[data-view="discover"] .topact .btn.small{min-height:38px;font-size:12.5px;padding:0 10px;white-space:nowrap}
+  .fbar{margin-bottom:12px;gap:8px}
+}
+@media (max-width:360px){
+  body[data-view="props"] .topact,body[data-view="discover"] .topact{flex-wrap:wrap}
+  .fbtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fbtn{padding-inline:12px}
+}
+@media (max-width:440px){
+  #v-props .vhead .vh-ic,#v-discover .vhead .vh-ic{display:none}
+  #v-props .vhead .bar .btn,#v-discover .vhead .bar .btn{padding:0 12px}
+  .segx.sm button{padding:4px 11px}
+  .fbtn{padding-inline:12px}
+}
+/* drawer photo: show the whole picture (portrait / landscape / square) on a soft blurred backdrop instead of cropping it */
+.pic.fit{background:var(--ms)}
+.pic.fit::before{content:"";position:absolute;inset:-14px;background:var(--bgimg,none) center/cover no-repeat;filter:blur(16px) saturate(1.1);opacity:.9}
+.pic.fit img{position:relative;object-fit:contain}

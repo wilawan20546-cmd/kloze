@@ -2,7 +2,9 @@
 import os as _o,sys as _s;_s.path.insert(0,_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..'))
 from kws import KT,KOUT
 _s.path.insert(0,KT)
-import sys,os,vserve,ms,b1_seed
+import sys,os,vserve,ms,b1_seed,b1_photos
+REAL=os.environ.get('B1_REAL_PHOTO')  # optional: crop this local photo into the test shapes (never committed)
+PHOTOS=os.environ.get('B1_PHOTOS')=='1'
 from playwright.sync_api import sync_playwright
 label,root,port=sys.argv[1],sys.argv[2],int(sys.argv[3])
 SIZES={'d':(1366,768),'d2':(1440,900),'d3':(1920,1080),'m320':(320,640),'m':(390,844),'m430':(430,932)}
@@ -19,6 +21,7 @@ with sync_playwright() as p:
     for s in want:
         W,H=SIZES[s];ctx=ms.ctx_for(b,W,H);pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         b1_seed.seed_b1(pg,B)
+        if PHOTOS: b1_photos.apply(pg,B,REAL)
         def shot(n,full=False): pg.screenshot(path=O+f'{s}_{n}.png',full_page=full)
         go(pg,'props');shot('props_grid')
         tryclick(pg,'.vt button[aria-label="แสดงแบบรายการ"]');pg.wait_for_timeout(500);shot('props_list')

@@ -12,8 +12,8 @@ Requirements: Python 3.11+, Node 18+ (only `node --check`), `pip install playwri
 | `app/` | `base_v2.html`, `kloze_mod_v2.js`, `ready_new.js`, `ui3_*.js`, `ui4.js`, `ui5_*.js`, `ui6_prop.js` (Phase B1), `k3.css`, `k4.css`, `k5.css` (Phase B1), `build_mod.py`, `patch_v2.py`, `patch_v3.py`, `build.sh` | `../app/index.html` |
 | `landing/` | `build_site.py`, `landing.tpl.html`, `posts.json`, `illus.py`, `make_demo.py`, `capture_posts.py` | `../index.html`, `../site/demo-data.js` |
 | `login/` | `gen_pages.py` | `../login/index.html`, `../register/index.html` |
-| `tests/` | Playwright suites `t20`…`t84`, harness (`ms.py`, `vserve.py`, `common.py`, `seed.py`), `fx/` and `fixtures/` | |
-| `tools/` | screenshot / screen-recording / audit helpers (`rec2.py`, `app_shots.py`, `fontaudit.py`, `ghost.py`, `b1_seed.py`, `b1_shots.py` …) | `source/_out/` (git-ignored) |
+| `tests/` | Playwright suites `t20`…`t85`, harness (`ms.py`, `vserve.py`, `common.py`, `seed.py`), `fx/` and `fixtures/` | |
+| `tools/` | screenshot / screen-recording / audit helpers (`rec2.py`, `app_shots.py`, `fontaudit.py`, `ghost.py`, `b1_seed.py`, `b1_shots.py`, `b1_photos.py` …) | `source/_out/` (git-ignored) |
 | `kws.py` | the only place paths are defined (`KR` repo root, `KT` tests, `KOUT` scratch; override with `KLOZE_OUT`) | |
 
 ## Rebuild
@@ -28,6 +28,7 @@ The app build writes its intermediates to `source/app/.build/` (git-ignored).
 ## Tests
 ```
 cd source/tests && npm ci             # fixtures for the CDN libraries the tests serve locally (qrcode, xlsx, pdf.js, fonts)
+python3 t85.py                        # Phase B1 final polish (one-row card actions, mobile density, drawer footer bar, wide grid, portrait/landscape/square photos, comparison criteria labels)
 python3 t84.py                        # Phase B1 property workspace (cards, filters, drawer, compare, discover, overflow at 6 sizes)
 python3 t83.py                        # Phase A layout / motion / ghosting / type size
 python3 t82.py; python3 t81.py        # app desktop checks, Living City login
@@ -37,7 +38,7 @@ python3 t50.py … t53.py; t40…t42; t30…t35; t20…t25   # product regressio
 `t21`, `t22`, `t23`, `t24`, `t25` are V2/V3-era UI suites: they look for the old inline customer form and filters, which the V4 UI replaced, so they fail on every build since V4 (checked: the V6 commit `d62593a` has none of those elements either). They are kept for history, are not part of the regression baseline, and are superseded by `t40`–`t42` and `t82`. `t20`, `t20a/b`, `t21b`, `t22b/c` still run clean.
 `t70.py` needs a throw-away Postgres (`PGHOST=127.0.0.1 PGPORT=54329 PGUSER=postgres`): it applies `supabase/*.sql` and checks that
 user A cannot read or write user B's rows. `t80.py` is the Phase A first-pass suite, superseded by `t82.py` (kept for history).
-**Phase B1 note:** the my-properties and discover toolbars were rebuilt (`fbar` in `ui6_prop.js`: search + deal switch + collapsible filter panel + active-filter chips). Suites that located the old always-visible selects directly (type / status / category / sort) must open the panel first (`.fbtn`) — see `t84.py`. No IndexedDB schema change; `t84` asserts the DB version and store names are identical before/after.
+**Phase B1 note:** the my-properties and discover toolbars were rebuilt (`fbar` in `ui6_prop.js`: search + deal switch + collapsible filter panel + active-filter chips). Suites that located the old always-visible selects directly (type / status / category / sort) must open the panel first (`.fbtn`) — see `t84.py`. **B1 final polish:** the card's "ลูกค้าที่เหมาะ" action is now an icon button (`.btn.ib`, visually hidden text keeps `has-text("ลูกค้าที่เหมาะ")` selectors working); the drawer footer is a sibling of `.dbody` (not sticky inside it); comparison chips read "ราคาต่ำสุด / ต่อ ตร.ม. ต่ำสุด / ค่างวดต่ำสุด / ผลตอบแทนสูงสุด" instead of "ดีที่สุด". Photo-shape tests use generated images (`tools/b1_photos.py`); `B1_REAL_PHOTO=<file>` crops a local photo for visual review only and is never stored in the repo. No IndexedDB schema change; `t84` asserts the DB version and store names are identical before/after.
 Every suite prints `PASS`/`FAIL` lines and a final `FAILED [...]` list; an empty list is a pass.
 
 ## Not carried over (on purpose)

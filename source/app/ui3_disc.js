@@ -114,7 +114,7 @@ function renderDiscover(){
     }
     function quick(r,kind){
       var u=safeUrl(r.sourceUrl||r.url),c=h('div',{class:'dcontent pdr'}),imgs=kind==='mine'?(r.photos||[]):feedImgs(r);
-      c.appendChild(carousel(imgs,r.name,r.ptype||''));
+      c.appendChild(carousel(imgs,r.name,r.ptype||'',true));
       if(!imgs.length)c.appendChild(h('p',{class:'hint noimg'},[ico('img',15),' ไม่มีรูปในข้อมูลนี้ ภาพนี้เป็นภาพประกอบ']));
       c.appendChild(psum(r));
       var bar=h('div',{class:'bar dact'});

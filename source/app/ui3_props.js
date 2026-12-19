@@ -101,11 +101,11 @@ function propCard(r,isDup,reload){
   var st=r.status||'ready';
   return lcard({imgs:r.photos||[],alt:r.name,name:r.name||'(ไม่มีชื่อ)',fav:r.fav,dim:st!=='ready',badge:statusText(r),tone:st==='ready'?'ok':'done',price:priceText(r),deal:r.deal,ptype:r.ptype,size:sizeText(r),bed:r.bed,bath:r.bath,loc:locText(r),chips:chips,
     onFav:function(on){r.fav=on;K.patchListing(r.id,{fav:on},true)},sel:inBasket(r.id),onSel:function(on){toggleBasket(r.id,on)},onOpen:function(){propDrawer(r,reload)},
-    actions:[h('button',{type:'button',class:'btn',text:'รายละเอียด',onclick:function(){propDrawer(r,reload)}}),h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){K.openInStudio(r)}}),h('button',{type:'button',class:'btn link',onclick:function(){customersForProperty(r)}},[ico('customers',15),'ลูกค้าที่เหมาะ'])]});
+    actions:[h('button',{type:'button',class:'btn',text:'รายละเอียด',onclick:function(){propDrawer(r,reload)}}),h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){K.openInStudio(r)}}),iconBtn('customers','ลูกค้าที่เหมาะ',function(){customersForProperty(r)})]});
 }
 function propDrawer(r,reload){
   var c=h('div',{class:'dcontent pdr'});
-  c.appendChild(carousel(r.photos||[],r.name,r.ptype||''));
+  c.appendChild(carousel(r.photos||[],r.name,r.ptype||'',true));
   if(!(r.photos||[]).length)c.appendChild(h('p',{class:'hint noimg'},[ico('img',15),' ยังไม่มีรูปทรัพย์ ภาพนี้เป็นภาพประกอบ เพิ่มรูปได้ในสตูดิโอ']));
   var st=r.status||'ready',extra=[chipEl(statusText(r),st==='ready'?'ok':'st-sold')];
   c.appendChild(psum(r,extra));
@@ -115,7 +115,8 @@ function propDrawer(r,reload){
   var foot=h('div',{class:'dfoot'});
   function plain(){clear(foot);foot.appendChild(h('button',{type:'button',class:'btn solid',text:'บันทึกรายละเอียด',onclick:form.save}));foot.appendChild(h('button',{type:'button',class:'textbtn danger',onclick:ask},[ico('trash',15),'ลบทรัพย์นี้']))}
   function ask(){clear(foot);foot.appendChild(h('span',{class:'ask',text:'ลบรายการนี้ถาวร?'}));foot.appendChild(h('button',{type:'button',class:'btn',text:'ลบเลย',onclick:function(){K.deleteListing(r.id).then(function(){closeDrawer();K.toast('ลบทรัพย์แล้ว');reload()})}}));var no=h('button',{type:'button',class:'btn solid',text:'ยกเลิก',onclick:plain});foot.appendChild(no);no.focus()}
-  plain();c.appendChild(foot);
-  openDrawer(r.name||'ทรัพย์',c,'props');
+  plain();
+  var dr=openDrawer(r.name||'ทรัพย์',c,'props');
+  dr.appendChild(foot); /* own bar under the scroll area: it can never cover the end of the content */
 }
 RENDER.props=renderProps;

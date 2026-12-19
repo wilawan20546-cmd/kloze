@@ -1375,10 +1375,12 @@ h1 span{font-size:12px;letter-spacing:.2em}
 .specs .sp{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.specs .ico{color:#2F7F7A}
 .gb .chips{margin-top:0;flex-wrap:nowrap;overflow:hidden}
 .gb .chip{white-space:nowrap;font-size:12px}
-.gb .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
-.gb .btns .btn{min-height:42px;padding:6px 8px;font-size:13.5px;white-space:nowrap;flex:none}
-.gb .btns .btn.link{grid-column:1/-1;min-height:38px;border:0;background:transparent;box-shadow:none;color:var(--k-primary-ink);font-weight:600;gap:6px}
-.gb .btns .btn.link:hover{background:#F1FAF7}
+.gb .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) 44px;gap:6px;margin-top:auto;padding-top:8px}
+.gb .btns .btn{min-height:42px;padding:6px 6px;font-size:13.5px;white-space:nowrap;flex:none;min-width:0}
+.gb .btns .btn.ib{position:relative;width:44px;padding:0;color:var(--k-primary-ink);background:#F1FAF7;border-color:#CFE9E0}
+.gb .btns .btn.ib:hover{background:#E3F5EE}
+.btn.ib::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);padding:6px 10px;border-radius:10px;background:#fff;border:1px solid var(--k-line);box-shadow:var(--clay-lift,0 8px 18px -8px rgba(64,92,102,.35));color:var(--k-ink);font:600 12px/1.3 inherit;font-family:inherit;white-space:nowrap;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity var(--t-comp) ease,transform var(--t-comp) var(--spring-soft);z-index:3}
+.btn.ib:hover::after,.btn.ib:focus-visible::after{opacity:1;transform:none}
 .gbadge{display:inline-flex;align-items:center;gap:6px}
 .gbadge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7}
 .favbtn{width:40px;height:40px}
@@ -1394,12 +1396,10 @@ h1 span{font-size:12px;letter-spacing:.2em}
 .gridlist.list .gb{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top act" "name act" "loc act" "specs act" "chips act";column-gap:20px;align-content:center;padding:10px 16px 10px 8px}
 .gridlist.list .gb>.gtop{grid-area:top;justify-content:flex-start;gap:4px 10px}
 .gridlist.list .gb>.gname{grid-area:name}.gridlist.list .gb>.meta.loc{grid-area:loc}.gridlist.list .gb>.specs{grid-area:specs}.gridlist.list .gb>.chips{grid-area:chips}
-.gridlist.list .gb>.btns{grid-area:act;align-self:center;grid-template-columns:1fr;width:168px;margin:0;padding:0}
-.gridlist.list .gb .btns .btn.link{grid-column:auto}
+.gridlist.list .gb>.btns{grid-area:act;align-self:center;width:250px;margin:0;padding:0}
 @media (max-width:760px){
   .gridlist.list .gb{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "name" "loc" "specs" "chips" "act";padding:8px 12px 12px 6px}
-  .gridlist.list .gb>.btns{width:auto;grid-template-columns:1fr 1fr;padding-top:6px}
-  .gridlist.list .gb>.btns .btn.link{grid-column:1/-1}
+  .gridlist.list .gb>.btns{width:auto;padding-top:6px}
 }
 @media (max-width:640px){
   .gridlist{grid-template-columns:1fr;gap:14px}
@@ -1436,7 +1436,7 @@ h1 span{font-size:12px;letter-spacing:.2em}
 .dsec .grid2{gap:10px}
 .dsec .f label{font-size:12.5px}
 .dsec .phist{padding:8px 12px;border-radius:12px;background:#fff}
-.dfoot{position:sticky;bottom:-32px;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 -22px -32px;padding:12px 22px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 28%)}
+.drawer>.dfoot{flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 22px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--k-line);box-shadow:0 -12px 24px -18px rgba(64,92,102,.35)}
 .dfoot .btn.solid{flex:1 1 160px;min-height:46px}
 .dfoot .textbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .dfoot .ask{font-weight:600}
@@ -1477,16 +1477,69 @@ details.card.status[open]>summary{margin-bottom:10px}
   .fsort{flex:1 1 130px;min-width:0}.fsort>.ico{display:none}.fsort select.in{width:100%;min-width:0}
   .fbrow .chipbtn[aria-pressed]{padding-inline:12px}
   .cmp-as{padding:12px}.cmp-as .grid2.as{gap:8px}
-  .dfoot{margin-inline:-18px;padding-inline:18px}
+  .drawer>.dfoot{padding-inline:18px}
 }
 @media (max-width:440px){
-  .fbrow .chipbtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fbrow .chipbtn[title] .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .fbrow .chipbtn[title]{width:44px;padding:0;justify-content:center}
   .fsort{flex:1 1 100px}
 }
 /* compare: equal-width columns so photos and 3D placeholders are the same size */
 table.cmp{table-layout:fixed}
 .cmp thead th:first-child,.cmp tbody th{width:120px}
+
+/* ===== Final polish ===== */
+.fgrid .fmv{display:none}
+.fgrid .flab{font-size:12.5px;font-weight:600;color:var(--k-sub)}
+/* large screens: let the property pages use the room, cards stay 250-330px wide */
+@media (min-width:1500px){
+  #v-props .vwrap.wide,#v-discover .vwrap.wide{max-width:1480px}
+  .gridlist{grid-template-columns:repeat(auto-fill,minmax(256px,1fr))}
+}
+@media (min-width:1800px){
+  #v-props .vwrap.wide,#v-discover .vwrap.wide{max-width:1720px}
+  .gridlist{grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}
+}
+@media (max-width:640px){
+  /* filters: search + view toggle on one line, then deal switch / filter / favourite; sort lives in the panel */
+  .fbrow{gap:8px}
+  .fbrow>.sbox{order:1;flex:0 0 calc(100% - 112px);min-width:0}
+  .fbrow>.vt{order:2;flex:none}
+  .fbrow>.segx{order:3}.fbrow>.fbtn{order:4}.fbrow>.chipbtn[aria-pressed]:not(.fbtn){order:5}
+  .fbrow>.lead,.fbrow>.segx:not(.sm){order:0;flex:0 0 100%}
+  .fgrid .fmv{display:grid;gap:4px}.fgrid .fmv .fsort{display:block}.fgrid .fmv .fsort>.ico{display:none}.fgrid .fmv select.in{width:100%}
+  .vt button{min-width:38px;min-height:38px}
+  /* hero: one slim row, no art, no paragraph */
+  #v-props .vhead,#v-discover .vhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:10px 14px;min-height:0;border-radius:20px;margin-bottom:12px}
+  #v-props .vhead .vh-t,#v-discover .vhead .vh-t{gap:10px;flex:1 1 auto}
+  #v-props .vhead .vh-t p,#v-discover .vhead .vh-t p{display:none}
+  #v-props .vhead .vh-ic,#v-discover .vhead .vh-ic{width:38px;height:38px;border-radius:13px}
+  #v-props .vhead h2,#v-discover .vhead h2{font-size:20px;line-height:1.25;margin:0}
+  #v-props .vhead .vh-art,#v-discover .vhead .vh-art{display:none}
+  #v-props .vhead .bar,#v-discover .vhead .bar{gap:8px;flex:none}
+  #v-props .vhead .bar .btn,#v-discover .vhead .bar .btn{min-height:40px;padding:0 14px}
+  /* top strip of the app: tighter on the property pages only */
+  body[data-view="props"] header.top,body[data-view="discover"] header.top{padding-bottom:0}
+  body[data-view="props"] .topact,body[data-view="discover"] .topact{gap:2px 6px;align-items:center;flex-wrap:nowrap}
+  body[data-view="props"] .topact .textbtn,body[data-view="discover"] .topact .textbtn{min-height:36px;font-size:12.5px;padding:0 2px;white-space:nowrap}
+  body[data-view="props"] .topact .btn.small,body[data-view="discover"] .topact .btn.small{min-height:38px;font-size:12.5px;padding:0 10px;white-space:nowrap}
+  .fbar{margin-bottom:12px;gap:8px}
+}
+@media (max-width:360px){
+  body[data-view="props"] .topact,body[data-view="discover"] .topact{flex-wrap:wrap}
+  .fbtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fbtn{padding-inline:12px}
+}
+@media (max-width:440px){
+  #v-props .vhead .vh-ic,#v-discover .vhead .vh-ic{display:none}
+  #v-props .vhead .bar .btn,#v-discover .vhead .bar .btn{padding:0 12px}
+  .segx.sm button{padding:4px 11px}
+  .fbtn{padding-inline:12px}
+}
+/* drawer photo: show the whole picture (portrait / landscape / square) on a soft blurred backdrop instead of cropping it */
+.pic.fit{background:var(--ms)}
+.pic.fit::before{content:"";position:absolute;inset:-14px;background:var(--bgimg,none) center/cover no-repeat;filter:blur(16px) saturate(1.1);opacity:.9}
+.pic.fit img{position:relative;object-fit:contain}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
@@ -3422,16 +3475,16 @@ function pic(src,alt,cls,ptype){
   var w=h('span',{class:'pic loading'+(cls?' '+cls:'')});
   if(!src){w.className='pic ph'+(cls?' '+cls:'');w.appendChild(ico('img',26));return w}
   var im=new Image();im.alt=alt||'';im.decoding='async';im.loading='lazy';im.referrerPolicy='no-referrer';
-  im.onload=function(){w.classList.remove('loading')};
+  im.onload=function(){w.classList.remove('loading');if(cls==='fit'&&/^(data:image\/|https?:|blob:)/i.test(src))w.style.setProperty('--bgimg','url("'+String(src).replace(/["\\\n\r]/g,encodeURIComponent)+'")')};
   im.onerror=function(){if(ptype!==undefined&&w.parentNode){w.replaceWith(phArt(ptype,alt));return}w.className='pic ph'+(cls?' '+cls:'');clear(w);w.appendChild(ico('img',26))};
   im.src=src;w.appendChild(im);return w;
 }
 /* scroll-snap carousel with arrows and dots */
-function carousel(urls,alt,ptype){
+function carousel(urls,alt,ptype,fit){
   var wrap=h('div',{class:'car'});
   if(!urls.length){wrap.appendChild(ptype!==undefined?phArt(ptype,alt):pic('',alt));return wrap}
   var track=h('div',{class:'car-t',tabindex:'0','aria-label':'รูปภาพ '+urls.length+' รูป'});
-  urls.forEach(function(u,i){track.appendChild(h('div',{class:'car-s'},[pic(u,alt+' รูปที่ '+(i+1),'',ptype)]))});
+  urls.forEach(function(u,i){track.appendChild(h('div',{class:'car-s'},[pic(u,alt+' รูปที่ '+(i+1),fit?'fit':'',ptype)]))});
   wrap.appendChild(track);
   if(urls.length>1){
     var dots=h('div',{class:'dots','aria-hidden':'true'},urls.map(function(_,i){return h('i',{class:i?'':'on'})}));
@@ -3712,11 +3765,11 @@ function propCard(r,isDup,reload){
   var st=r.status||'ready';
   return lcard({imgs:r.photos||[],alt:r.name,name:r.name||'(ไม่มีชื่อ)',fav:r.fav,dim:st!=='ready',badge:statusText(r),tone:st==='ready'?'ok':'done',price:priceText(r),deal:r.deal,ptype:r.ptype,size:sizeText(r),bed:r.bed,bath:r.bath,loc:locText(r),chips:chips,
     onFav:function(on){r.fav=on;K.patchListing(r.id,{fav:on},true)},sel:inBasket(r.id),onSel:function(on){toggleBasket(r.id,on)},onOpen:function(){propDrawer(r,reload)},
-    actions:[h('button',{type:'button',class:'btn',text:'รายละเอียด',onclick:function(){propDrawer(r,reload)}}),h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){K.openInStudio(r)}}),h('button',{type:'button',class:'btn link',onclick:function(){customersForProperty(r)}},[ico('customers',15),'ลูกค้าที่เหมาะ'])]});
+    actions:[h('button',{type:'button',class:'btn',text:'รายละเอียด',onclick:function(){propDrawer(r,reload)}}),h('button',{type:'button',class:'btn solid',text:'สร้างโบรชัวร์',onclick:function(){K.openInStudio(r)}}),iconBtn('customers','ลูกค้าที่เหมาะ',function(){customersForProperty(r)})]});
 }
 function propDrawer(r,reload){
   var c=h('div',{class:'dcontent pdr'});
-  c.appendChild(carousel(r.photos||[],r.name,r.ptype||''));
+  c.appendChild(carousel(r.photos||[],r.name,r.ptype||'',true));
   if(!(r.photos||[]).length)c.appendChild(h('p',{class:'hint noimg'},[ico('img',15),' ยังไม่มีรูปทรัพย์ ภาพนี้เป็นภาพประกอบ เพิ่มรูปได้ในสตูดิโอ']));
   var st=r.status||'ready',extra=[chipEl(statusText(r),st==='ready'?'ok':'st-sold')];
   c.appendChild(psum(r,extra));
@@ -3726,8 +3779,9 @@ function propDrawer(r,reload){
   var foot=h('div',{class:'dfoot'});
   function plain(){clear(foot);foot.appendChild(h('button',{type:'button',class:'btn solid',text:'บันทึกรายละเอียด',onclick:form.save}));foot.appendChild(h('button',{type:'button',class:'textbtn danger',onclick:ask},[ico('trash',15),'ลบทรัพย์นี้']))}
   function ask(){clear(foot);foot.appendChild(h('span',{class:'ask',text:'ลบรายการนี้ถาวร?'}));foot.appendChild(h('button',{type:'button',class:'btn',text:'ลบเลย',onclick:function(){K.deleteListing(r.id).then(function(){closeDrawer();K.toast('ลบทรัพย์แล้ว');reload()})}}));var no=h('button',{type:'button',class:'btn solid',text:'ยกเลิก',onclick:plain});foot.appendChild(no);no.focus()}
-  plain();c.appendChild(foot);
-  openDrawer(r.name||'ทรัพย์',c,'props');
+  plain();
+  var dr=openDrawer(r.name||'ทรัพย์',c,'props');
+  dr.appendChild(foot); /* own bar under the scroll area: it can never cover the end of the content */
 }
 RENDER.props=renderProps;
 
@@ -4099,7 +4153,7 @@ function renderDiscover(){
     }
     function quick(r,kind){
       var u=safeUrl(r.sourceUrl||r.url),c=h('div',{class:'dcontent pdr'}),imgs=kind==='mine'?(r.photos||[]):feedImgs(r);
-      c.appendChild(carousel(imgs,r.name,r.ptype||''));
+      c.appendChild(carousel(imgs,r.name,r.ptype||'',true));
       if(!imgs.length)c.appendChild(h('p',{class:'hint noimg'},[ico('img',15),' ไม่มีรูปในข้อมูลนี้ ภาพนี้เป็นภาพประกอบ']));
       c.appendChild(psum(r));
       var bar=h('div',{class:'bar dact'});
@@ -4168,12 +4222,15 @@ function cmpData(recs,as){
   var rows=[];
   function row(label,fn,pick,note){ // fn(r) -> {t,sub,miss,na,v}; pick = 'min' | 'max' marks the best value
     var cells=recs.map(fn);
-    if(pick){var vs=cells.filter(function(c){return c.v>0}).map(function(c){return c.v});if(vs.length>1&&(pick==='min'?true:true)){var b=pick==='min'?Math.min.apply(null,vs):Math.max.apply(null,vs);cells.forEach(function(c){if(c.v===b)c.best=true})}}
-    rows.push({label:label,cells:cells,note:note});
+    var crit=note||'';
+    if(pick){var vs=cells.filter(function(c){return c.v>0}).map(function(c){return c.v});var lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs);
+      /* only mark a value when at least two properties have it and the values differ; the mark states the single criterion, not an overall verdict */
+      if(vs.length>1&&lo!==hi){var b=pick==='min'?lo:hi;cells.forEach(function(c){if(c.v===b){c.best=true;c.crit=crit}})}}
+    rows.push({label:label,cells:cells,note:note,crit:crit,pick:pick});
   }
   var MISS={t:'ไม่มีข้อมูล',miss:true};
-  row('ราคา',function(r){var p=num(r.price);return p>0?{t:priceText(r),v:sameDeal?p:0}:Object.assign({},MISS)},sameDeal?'min':'');
-  row('ราคาต่อ ตร.ม.',function(r){var p=num(r.price),q=sqmOf(r);if(!(p>0&&q>0))return Object.assign({},MISS);var v=p/q;return {t:money(v)+' บาท/ตร.ม.'+(r.deal==='rent'?'/เดือน':''),sub:(r.unit&&r.unit!=='ตร.ม.')?'แปลงจาก '+r.size+' '+r.unit:'',v:sameDeal?v:0}},sameDeal?'min':'');
+  row('ราคา',function(r){var p=num(r.price);return p>0?{t:priceText(r),v:sameDeal?p:0}:Object.assign({},MISS)},sameDeal?'min':'','ราคาต่ำสุด');
+  row('ราคาต่อ ตร.ม.',function(r){var p=num(r.price),q=sqmOf(r);if(!(p>0&&q>0))return Object.assign({},MISS);var v=p/q;return {t:money(v)+' บาท/ตร.ม.'+(r.deal==='rent'?'/เดือน':''),sub:(r.unit&&r.unit!=='ตร.ม.')?'แปลงจาก '+r.size+' '+r.unit:'',v:sameDeal?v:0}},sameDeal?'min':'','ต่อ ตร.ม. ต่ำสุด');
   row('ทำเล',function(r){var l=locText(r);return l?{t:l}:Object.assign({},MISS)});
   row('ขนาด',function(r){var s=sizeText(r);return s?{t:s}:Object.assign({},MISS)});
   row('ห้องนอน',function(r){return num(r.bed)>0?{t:String(r.bed)}:Object.assign({},MISS)});
@@ -4182,17 +4239,20 @@ function cmpData(recs,as){
     if(r.deal==='rent')return {t:'–',sub:'ใช้กับทรัพย์ขายเท่านั้น',na:true};
     var p=num(r.price);if(!(p>0))return Object.assign({},MISS);
     var m=monthly(p*(1-as.down/100),as.rate,as.years);return isFinite(m)?{t:money(m)+' บาท',v:m}:Object.assign({},MISS);
-  },'min');
+  },'min','ค่างวดต่ำสุด');
   row('ผลตอบแทนค่าเช่า (Gross Yield)',function(r){
     if(r.deal==='rent')return {t:'–',sub:'ใช้กับทรัพย์ขายเท่านั้น',na:true};
     var p=num(r.price),rent=num(r.rent);if(!(rent>0))return {t:'ไม่มีข้อมูลค่าเช่า',miss:true};if(!(p>0))return Object.assign({},MISS);
     var y=rent*12/p*100;return {t:y.toFixed(2)+'% ต่อปี',sub:'ค่าเช่าคาดการณ์ '+money(rent)+'/เดือน',v:y};
-  },'max');
+  },'max','ผลตอบแทนสูงสุด');
   var notes=[];
-  if(!sameDeal)notes.push('มีทั้งทรัพย์ขายและเช่า จึงไม่ไฮไลต์ราคาที่ดีที่สุด');
+  notes.push('ป้ายสีเขียวบอกเพียงค่าที่ต่ำสุดหรือสูงสุดของแถวนั้นในทรัพย์ที่เลือก ตามเกณฑ์ที่ระบุบนป้าย ไม่ได้สรุปว่าทรัพย์ใดดีที่สุดโดยรวม และไม่นับค่าที่ยังไม่ได้กรอก');
+  if(!sameDeal)notes.push('มีทั้งทรัพย์ขายและเช่า จึงไม่ไฮไลต์ราคาและราคาต่อ ตร.ม. เพราะเทียบกันตรง ๆ ไม่ได้');
   if(recs.some(function(r){return r.deal!=='rent'}))notes.push('ค่างวดประมาณจากราคาขาย ดอกเบี้ย '+as.rate+'% ต่อปีคงที่ ผ่อน '+as.years+' ปี เงินดาวน์ '+as.down+'% ไม่รวมค่าธรรมเนียม ประกัน หรือเงื่อนไขของธนาคาร ไม่ใช่การอนุมัติสินเชื่อ');
   notes.push('ผลตอบแทนคิดจากค่าเช่าที่กรอกไว้ในทรัพย์ × 12 ÷ ราคา ก่อนหักค่าใช้จ่ายและภาษี ไม่ใช่ผลตอบแทนที่รับประกัน');
   if(recs.some(function(r){return r.unit&&r.unit!=='ตร.ม.'}))notes.push('ราคาต่อ ตร.ม. แปลง 1 ตร.ว. = 4 ตร.ม. และ 1 ไร่ = 1,600 ตร.ม.');
+  var types={};recs.forEach(function(r){if(r.ptype)types[r.ptype]=1});
+  if(Object.keys(types).length>1)notes.push('ทรัพย์ที่เลือกเป็นคนละประเภท (เช่น คอนโดกับที่ดิน) ราคาต่อ ตร.ม. จึงเทียบกันตรง ๆ ได้ไม่เต็มที่ ควรดูควบคู่กับทำเลและสภาพทรัพย์');
   notes.push('"ไม่มีข้อมูล" คือยังไม่ได้กรอกในทรัพย์นั้น ไม่ได้แปลว่าเป็นศูนย์');
   return {rows:rows,notes:notes,as:as};
 }
@@ -4204,7 +4264,7 @@ function cmpTable(recs,data){
   var tb=h('tbody');
   data.rows.forEach(function(rw){
     var tr=h('tr',{},[h('th',{scope:'row',text:rw.label})]);
-    rw.cells.forEach(function(c){tr.appendChild(h('td',{class:(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')},[h('span',{text:c.t}),c.best?h('em',{class:'bestchip'},[ico('check',12),'ดีที่สุด']):null,c.sub?h('small',{text:c.sub}):null]))});
+    rw.cells.forEach(function(c){tr.appendChild(h('td',{class:(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')},[h('span',{text:c.t}),c.best?h('em',{class:'bestchip',title:'ค่าที่'+((c.crit||'').indexOf('สูงสุด')>=0?'สูงสุด':'ต่ำสุด')+'ของแถวนี้ในทรัพย์ที่เลือก เป็นเกณฑ์เดียว ไม่ใช่คำแนะนำโดยรวม'},[ico('check',12),c.crit||'ค่าต่ำสุด']):null,c.sub?h('small',{text:c.sub}):null]))});
     tb.appendChild(tr);
   });
   t.appendChild(tb);return t;
@@ -4324,7 +4384,7 @@ function proposalHtml(o){
     var d=o.compare;
     P.push('<h3>เปรียบเทียบทรัพย์</h3><div class="tw"><table><thead><tr><th></th>'+o.items.map(function(it){return '<th>'+esc(it.r.name)+'</th>'}).join('')+'</tr></thead><tbody>'
       +d.rows.filter(function(rw){return rw.label!=='ผ่อนต่อเดือน (ประมาณ)'||o.showPay}).filter(function(rw){return rw.label.indexOf('Yield')<0||o.showYield}).map(function(rw){
-        return '<tr><th>'+esc(rw.label)+'</th>'+rw.cells.map(function(c){return '<td class="'+(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')+'">'+esc(c.t)+(c.best?' <em>ดีที่สุด</em>':'')+(c.sub?'<small>'+esc(c.sub)+'</small>':'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'
+        return '<tr><th>'+esc(rw.label)+'</th>'+rw.cells.map(function(c){return '<td class="'+(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')+'">'+esc(c.t)+(c.best?' <em>'+esc(c.crit||'ค่าต่ำสุด')+'</em>':'')+(c.sub?'<small>'+esc(c.sub)+'</small>':'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'
       +'<ul class="notes">'+d.notes.filter(function(n){return (o.showPay||n.indexOf('ค่างวด')<0)&&(o.showYield||n.indexOf('ผลตอบแทน')<0)}).map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul>');
   }
   if(isProfile&&o.bio&&String(o.bio).trim())P.splice(2,0,'<div class="intro">'+esc(o.bio)+'</div>');
@@ -4961,12 +5021,20 @@ function fbar(c){
   if(c.seg){segw=h('div',{class:'segx sm',role:'group','aria-label':c.seg.aria});
     c.seg.opts.forEach(function(o){var b=h('button',{type:'button','aria-pressed':String(c.seg.get()===o[0]),text:o[1],onclick:function(){c.seg.set(o[0]);sync();c.onChange()}});segBtns.push([b,o[0]]);segw.appendChild(b)});row.appendChild(segw)}
   var badge=h('span',{class:'fbadge',hidden:true});
-  var fbtn=h('button',{type:'button',class:'chipbtn fbtn','aria-expanded':'false','aria-controls':pid},[ico('sliders',16),' ตัวกรอง',badge]);
+  var fbtn=h('button',{type:'button',class:'chipbtn fbtn','aria-expanded':'false','aria-controls':pid},[ico('sliders',16),h('span',{class:'lbl',text:' ตัวกรอง'}),badge]);
   row.appendChild(fbtn);
   (c.extras||[]).forEach(function(x){row.appendChild(x)});
   el.appendChild(row);
   var grid=h('div',{class:'fgrid'});
   c.panel.forEach(function(p){var f=h('div',{class:'f'},[h('label',{text:p[0]}),p[1]]);var lab=f.firstChild;if(p[1].id)lab.setAttribute('for',p[1].id);grid.appendChild(f)});
+  /* phones: the sort control moves into the collapsible panel so the always-visible area stays compact */
+  var mq=window.matchMedia?window.matchMedia('(max-width:640px)'):null;
+  (c.extras||[]).filter(function(x){return x.classList&&x.classList.contains('fsort')}).forEach(function(node){
+    var ph=document.createComment('sort'),slot=h('div',{class:'f fmv'},[h('span',{class:'flab','aria-hidden':'true',text:'เรียงตาม'})]);
+    node.parentNode&&node.parentNode.insertBefore(ph,node);grid.insertBefore(slot,grid.firstChild);
+    function place(){if(mq&&mq.matches)slot.appendChild(node);else if(ph.parentNode)ph.parentNode.insertBefore(node,ph)}
+    place();if(mq){if(mq.addEventListener)mq.addEventListener('change',place);else if(mq.addListener)mq.addListener(place)}
+  });
   var panel=h('div',{class:'fpanel',id:pid,inert:true},[h('div',{class:'fpin'},[grid])]);el.appendChild(panel);
   function open(on){panel.classList.toggle('open',on);panel.inert=!on;fbtn.setAttribute('aria-expanded',String(on))}
   fbtn.onclick=function(){open(!panel.classList.contains('open'))};
@@ -5022,6 +5090,12 @@ function propForm(r,done){
       .then(function(){K.toast('บันทึกรายละเอียดแล้ว');done&&done()});
   }
   return {el:wrap,save:save};
+}
+
+/* icon-only action: duotone icon, native title + CSS tooltip, and a visually hidden label so the accessible name stays the full text */
+function iconBtn(name,label,onclick){
+  var b=h('button',{type:'button',class:'btn ib',title:label,'aria-label':label,'data-tip':label,onclick:onclick},[ico(name,20),h('span',{class:'sr',text:label})]);
+  return b;
 }
 
 /* ---------- DATA: backup, restore, readiness ---------- */

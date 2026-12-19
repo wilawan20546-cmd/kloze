@@ -89,16 +89,16 @@ function pic(src,alt,cls,ptype){
   var w=h('span',{class:'pic loading'+(cls?' '+cls:'')});
   if(!src){w.className='pic ph'+(cls?' '+cls:'');w.appendChild(ico('img',26));return w}
   var im=new Image();im.alt=alt||'';im.decoding='async';im.loading='lazy';im.referrerPolicy='no-referrer';
-  im.onload=function(){w.classList.remove('loading')};
+  im.onload=function(){w.classList.remove('loading');if(cls==='fit'&&/^(data:image\/|https?:|blob:)/i.test(src))w.style.setProperty('--bgimg','url("'+String(src).replace(/["\\\n\r]/g,encodeURIComponent)+'")')};
   im.onerror=function(){if(ptype!==undefined&&w.parentNode){w.replaceWith(phArt(ptype,alt));return}w.className='pic ph'+(cls?' '+cls:'');clear(w);w.appendChild(ico('img',26))};
   im.src=src;w.appendChild(im);return w;
 }
 /* scroll-snap carousel with arrows and dots */
-function carousel(urls,alt,ptype){
+function carousel(urls,alt,ptype,fit){
   var wrap=h('div',{class:'car'});
   if(!urls.length){wrap.appendChild(ptype!==undefined?phArt(ptype,alt):pic('',alt));return wrap}
   var track=h('div',{class:'car-t',tabindex:'0','aria-label':'รูปภาพ '+urls.length+' รูป'});
-  urls.forEach(function(u,i){track.appendChild(h('div',{class:'car-s'},[pic(u,alt+' รูปที่ '+(i+1),'',ptype)]))});
+  urls.forEach(function(u,i){track.appendChild(h('div',{class:'car-s'},[pic(u,alt+' รูปที่ '+(i+1),fit?'fit':'',ptype)]))});
   wrap.appendChild(track);
   if(urls.length>1){
     var dots=h('div',{class:'dots','aria-hidden':'true'},urls.map(function(_,i){return h('i',{class:i?'':'on'})}));

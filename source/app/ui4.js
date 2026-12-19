@@ -42,12 +42,15 @@ function cmpData(recs,as){
   var rows=[];
   function row(label,fn,pick,note){ // fn(r) -> {t,sub,miss,na,v}; pick = 'min' | 'max' marks the best value
     var cells=recs.map(fn);
-    if(pick){var vs=cells.filter(function(c){return c.v>0}).map(function(c){return c.v});if(vs.length>1&&(pick==='min'?true:true)){var b=pick==='min'?Math.min.apply(null,vs):Math.max.apply(null,vs);cells.forEach(function(c){if(c.v===b)c.best=true})}}
-    rows.push({label:label,cells:cells,note:note});
+    var crit=note||'';
+    if(pick){var vs=cells.filter(function(c){return c.v>0}).map(function(c){return c.v});var lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs);
+      /* only mark a value when at least two properties have it and the values differ; the mark states the single criterion, not an overall verdict */
+      if(vs.length>1&&lo!==hi){var b=pick==='min'?lo:hi;cells.forEach(function(c){if(c.v===b){c.best=true;c.crit=crit}})}}
+    rows.push({label:label,cells:cells,note:note,crit:crit,pick:pick});
   }
   var MISS={t:'ไม่มีข้อมูล',miss:true};
-  row('ราคา',function(r){var p=num(r.price);return p>0?{t:priceText(r),v:sameDeal?p:0}:Object.assign({},MISS)},sameDeal?'min':'');
-  row('ราคาต่อ ตร.ม.',function(r){var p=num(r.price),q=sqmOf(r);if(!(p>0&&q>0))return Object.assign({},MISS);var v=p/q;return {t:money(v)+' บาท/ตร.ม.'+(r.deal==='rent'?'/เดือน':''),sub:(r.unit&&r.unit!=='ตร.ม.')?'แปลงจาก '+r.size+' '+r.unit:'',v:sameDeal?v:0}},sameDeal?'min':'');
+  row('ราคา',function(r){var p=num(r.price);return p>0?{t:priceText(r),v:sameDeal?p:0}:Object.assign({},MISS)},sameDeal?'min':'','ราคาต่ำสุด');
+  row('ราคาต่อ ตร.ม.',function(r){var p=num(r.price),q=sqmOf(r);if(!(p>0&&q>0))return Object.assign({},MISS);var v=p/q;return {t:money(v)+' บาท/ตร.ม.'+(r.deal==='rent'?'/เดือน':''),sub:(r.unit&&r.unit!=='ตร.ม.')?'แปลงจาก '+r.size+' '+r.unit:'',v:sameDeal?v:0}},sameDeal?'min':'','ต่อ ตร.ม. ต่ำสุด');
   row('ทำเล',function(r){var l=locText(r);return l?{t:l}:Object.assign({},MISS)});
   row('ขนาด',function(r){var s=sizeText(r);return s?{t:s}:Object.assign({},MISS)});
   row('ห้องนอน',function(r){return num(r.bed)>0?{t:String(r.bed)}:Object.assign({},MISS)});
@@ -56,17 +59,20 @@ function cmpData(recs,as){
     if(r.deal==='rent')return {t:'–',sub:'ใช้กับทรัพย์ขายเท่านั้น',na:true};
     var p=num(r.price);if(!(p>0))return Object.assign({},MISS);
     var m=monthly(p*(1-as.down/100),as.rate,as.years);return isFinite(m)?{t:money(m)+' บาท',v:m}:Object.assign({},MISS);
-  },'min');
+  },'min','ค่างวดต่ำสุด');
   row('ผลตอบแทนค่าเช่า (Gross Yield)',function(r){
     if(r.deal==='rent')return {t:'–',sub:'ใช้กับทรัพย์ขายเท่านั้น',na:true};
     var p=num(r.price),rent=num(r.rent);if(!(rent>0))return {t:'ไม่มีข้อมูลค่าเช่า',miss:true};if(!(p>0))return Object.assign({},MISS);
     var y=rent*12/p*100;return {t:y.toFixed(2)+'% ต่อปี',sub:'ค่าเช่าคาดการณ์ '+money(rent)+'/เดือน',v:y};
-  },'max');
+  },'max','ผลตอบแทนสูงสุด');
   var notes=[];
-  if(!sameDeal)notes.push('มีทั้งทรัพย์ขายและเช่า จึงไม่ไฮไลต์ราคาที่ดีที่สุด');
+  notes.push('ป้ายสีเขียวบอกเพียงค่าที่ต่ำสุดหรือสูงสุดของแถวนั้นในทรัพย์ที่เลือก ตามเกณฑ์ที่ระบุบนป้าย ไม่ได้สรุปว่าทรัพย์ใดดีที่สุดโดยรวม และไม่นับค่าที่ยังไม่ได้กรอก');
+  if(!sameDeal)notes.push('มีทั้งทรัพย์ขายและเช่า จึงไม่ไฮไลต์ราคาและราคาต่อ ตร.ม. เพราะเทียบกันตรง ๆ ไม่ได้');
   if(recs.some(function(r){return r.deal!=='rent'}))notes.push('ค่างวดประมาณจากราคาขาย ดอกเบี้ย '+as.rate+'% ต่อปีคงที่ ผ่อน '+as.years+' ปี เงินดาวน์ '+as.down+'% ไม่รวมค่าธรรมเนียม ประกัน หรือเงื่อนไขของธนาคาร ไม่ใช่การอนุมัติสินเชื่อ');
   notes.push('ผลตอบแทนคิดจากค่าเช่าที่กรอกไว้ในทรัพย์ × 12 ÷ ราคา ก่อนหักค่าใช้จ่ายและภาษี ไม่ใช่ผลตอบแทนที่รับประกัน');
   if(recs.some(function(r){return r.unit&&r.unit!=='ตร.ม.'}))notes.push('ราคาต่อ ตร.ม. แปลง 1 ตร.ว. = 4 ตร.ม. และ 1 ไร่ = 1,600 ตร.ม.');
+  var types={};recs.forEach(function(r){if(r.ptype)types[r.ptype]=1});
+  if(Object.keys(types).length>1)notes.push('ทรัพย์ที่เลือกเป็นคนละประเภท (เช่น คอนโดกับที่ดิน) ราคาต่อ ตร.ม. จึงเทียบกันตรง ๆ ได้ไม่เต็มที่ ควรดูควบคู่กับทำเลและสภาพทรัพย์');
   notes.push('"ไม่มีข้อมูล" คือยังไม่ได้กรอกในทรัพย์นั้น ไม่ได้แปลว่าเป็นศูนย์');
   return {rows:rows,notes:notes,as:as};
 }
@@ -78,7 +84,7 @@ function cmpTable(recs,data){
   var tb=h('tbody');
   data.rows.forEach(function(rw){
     var tr=h('tr',{},[h('th',{scope:'row',text:rw.label})]);
-    rw.cells.forEach(function(c){tr.appendChild(h('td',{class:(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')},[h('span',{text:c.t}),c.best?h('em',{class:'bestchip'},[ico('check',12),'ดีที่สุด']):null,c.sub?h('small',{text:c.sub}):null]))});
+    rw.cells.forEach(function(c){tr.appendChild(h('td',{class:(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')},[h('span',{text:c.t}),c.best?h('em',{class:'bestchip',title:'ค่าที่'+((c.crit||'').indexOf('สูงสุด')>=0?'สูงสุด':'ต่ำสุด')+'ของแถวนี้ในทรัพย์ที่เลือก เป็นเกณฑ์เดียว ไม่ใช่คำแนะนำโดยรวม'},[ico('check',12),c.crit||'ค่าต่ำสุด']):null,c.sub?h('small',{text:c.sub}):null]))});
     tb.appendChild(tr);
   });
   t.appendChild(tb);return t;
@@ -198,7 +204,7 @@ function proposalHtml(o){
     var d=o.compare;
     P.push('<h3>เปรียบเทียบทรัพย์</h3><div class="tw"><table><thead><tr><th></th>'+o.items.map(function(it){return '<th>'+esc(it.r.name)+'</th>'}).join('')+'</tr></thead><tbody>'
       +d.rows.filter(function(rw){return rw.label!=='ผ่อนต่อเดือน (ประมาณ)'||o.showPay}).filter(function(rw){return rw.label.indexOf('Yield')<0||o.showYield}).map(function(rw){
-        return '<tr><th>'+esc(rw.label)+'</th>'+rw.cells.map(function(c){return '<td class="'+(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')+'">'+esc(c.t)+(c.best?' <em>ดีที่สุด</em>':'')+(c.sub?'<small>'+esc(c.sub)+'</small>':'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'
+        return '<tr><th>'+esc(rw.label)+'</th>'+rw.cells.map(function(c){return '<td class="'+(c.best?'best ':'')+(c.miss?'miss':c.na?'na':'')+'">'+esc(c.t)+(c.best?' <em>'+esc(c.crit||'ค่าต่ำสุด')+'</em>':'')+(c.sub?'<small>'+esc(c.sub)+'</small>':'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'
       +'<ul class="notes">'+d.notes.filter(function(n){return (o.showPay||n.indexOf('ค่างวด')<0)&&(o.showYield||n.indexOf('ผลตอบแทน')<0)}).map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul>');
   }
   if(isProfile&&o.bio&&String(o.bio).trim())P.splice(2,0,'<div class="intro">'+esc(o.bio)+'</div>');
