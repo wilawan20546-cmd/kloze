@@ -247,6 +247,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
         <div class="f"><label for="a-line">LINE ID</label><input class="in" id="a-line" maxlength="30" placeholder="เช่น nan.property"></div>
       </div>
       <span class="hint pull" id="line-hint" aria-live="polite"></span>
+      <label class="check"><input type="checkbox" id="a-line-byphone"> ลูกค้าค้นหา LINE ด้วยเบอร์โทรนี้ได้</label>
       <div class="f"><label for="a-company">บริษัทหรือสังกัด</label><input class="in" id="a-company" maxlength="60" placeholder="ไม่มีก็เว้นว่างได้"></div>
       <fieldset class="f"><legend>โลโก้บริษัท</legend>
         <div class="logo-row">
@@ -776,6 +777,11 @@ function hashtags(d){
   tags.push('#อสังหาริมทรัพย์');
   return tags.filter(function(t,i){return tags.indexOf(t)===i}).slice(0,6).join(' ');
 }
+function lineText(d){
+  var byPhone=d.lineByPhone&&d.phone;
+  if(!d.line)return byPhone?'LINE: ค้นหาด้วยเบอร์ '+d.phone+' ได้เลย':'';
+  return 'LINE: '+d.line+(byPhone?' หรือค้นหาด้วยเบอร์ได้เลย':'');
+}
 function caption(d){
   var isSale=d.deal==='sale',verb=isSale?'ขาย':'ให้เช่า',L=[];
   var h=headline(d);lastHead=h.text;
@@ -792,7 +798,7 @@ function caption(d){
   L.push('','📲 สนใจนัดดู'+noun+(isSale?'':'หรือจองเช่า')+' ทักมาได้เลย');
   if(d.aName)L.push('👤 '+d.aName);
   if(d.phone)L.push('📞 โทร '+d.phone);
-  if(d.line)L.push('💬 LINE: '+d.line);
+  if(d.line||(d.lineByPhone&&d.phone))L.push('💬 '+lineText(d));
   if(pay>0)L.push('','*คำนวณที่ดอกเบี้ย 3.5% ต่อปี 30 ปี กู้เต็มราคา ผลอนุมัติขึ้นกับธนาคาร');
   L.push('',hashtags(d));
   return L.join('\n');
@@ -1385,7 +1391,7 @@ function summary(d){
   var sp=specs(d).map(function(x){return x[0]+' '+x[1]}).join(' · ');
   if(sp)L.push(sp);
   if(d.high.length)L.push('จุดเด่น: '+d.high.slice(0,3).join(', '));
-  var who=[d.aName,d.phone?'โทร '+d.phone:'',d.line?'LINE: '+d.line:''].filter(Boolean).join(' · ');
+  var who=[d.aName,d.phone?'โทร '+d.phone:'',lineText(d)].filter(Boolean).join(' · ');
   if(who)L.push('','ติดต่อ '+who);
   return L.join('\n');
 }
@@ -1509,7 +1515,7 @@ function commaOnBlur(id){
 function read(){
   var d={deal:radio('deal'),ptype:radio('ptype'),name:val('name'),price:toNum(val('price')),size:val('size'),unit:$('unit').value,bed:val('bed'),bath:val('bath'),floor:val('floor'),hall:posCount(val('hall')),kitchen:posCount(val('kitchen')),
     high:val('high').split(/\n|,(?!\d{3})|，|•/).map(function(s){return s.trim()}).filter(Boolean),
-    company:val('a-company'),aName:val('a-name'),phone:val('a-phone'),line:val('a-line')};
+    company:val('a-company'),aName:val('a-name'),phone:val('a-phone'),line:val('a-line'),lineByPhone:$('a-line-byphone').checked};
   d.ready=!!d.name&&d.price>0;
   return d;
 }
@@ -1634,7 +1640,7 @@ $('sample').onclick=function(){
 function saveContact(){
   if(!$('remember').checked)return;
   try{
-    localStorage.setItem(KEY,JSON.stringify({n:$('a-name').value,p:$('a-phone').value,l:$('a-line').value,c:$('a-company').value}));
+    localStorage.setItem(KEY,JSON.stringify({n:$('a-name').value,p:$('a-phone').value,l:$('a-line').value,c:$('a-company').value,f:$('a-line-byphone').checked}));
     $('remember-msg').textContent='บันทึกแล้ว ครั้งหน้าไม่ต้องกรอกใหม่';
   }catch(e){$('remember-msg').textContent='เบราว์เซอร์นี้ไม่ให้บันทึกข้อมูล ลองปิดโหมดส่วนตัว'}
 }
@@ -1644,7 +1650,7 @@ $('remember').onchange=function(){
 };
 try{
   var saved=JSON.parse(localStorage.getItem(KEY));
-  if(saved){$('a-name').value=saved.n||'';$('a-phone').value=saved.p||'';$('a-line').value=saved.l||'';$('a-company').value=saved.c||'';$('remember').checked=true}
+  if(saved){$('a-name').value=saved.n||'';$('a-phone').value=saved.p||'';$('a-line').value=saved.l||'';$('a-company').value=saved.c||'';$('a-line-byphone').checked=!!saved.f;$('remember').checked=true}
 }catch(e){}
 try{
   var sl=localStorage.getItem(LOGO_KEY);
@@ -2078,6 +2084,9 @@ $('sch-add').onclick=function(){
   var out=$('sch-msg'),d=read(),at=new Date($('sch-at').value).getTime(),fb=$('sch-fb').checked,tt=$('sch-tt').checked;
   if(!d.ready||!$('caption').value.trim()){out.textContent='กรอกข้อมูลทรัพย์และเตรียมแคปชันก่อน';return}
   if(!fb&&!tt){out.textContent='เลือกอย่างน้อย 1 ที่ที่จะโพสต์';return}
+  var cap=$('caption').value,digits=cap.replace(/\D/g,''),ph=d.phone.replace(/\D/g,'');
+  if(!d.phone&&!d.line){out.textContent='ใส่เบอร์โทรหรือ LINE ในข้อมูลผู้ดูแลทรัพย์ก่อน ลูกค้าจะได้ติดต่อกลับได้';return}
+  if((ph&&digits.indexOf(ph)<0)||(d.line&&cap.indexOf(d.line)<0)){out.textContent='แคปชันยังไม่มีเบอร์โทรหรือ LINE ล่าสุด กด "เขียนใหม่จากข้อมูลล่าสุด" หรือเพิ่มในกล่องแคปชันก่อน';return}
   if(!(at>0)){out.textContent='เลือกวันและเวลาที่จะโพสต์';return}
   if(at<Date.now()-60000){out.textContent='เวลานี้ผ่านไปแล้ว เลือกเวลาข้างหน้า';return}
   data=d;keep();
