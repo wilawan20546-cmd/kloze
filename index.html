@@ -217,7 +217,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
       </div>
       <div class="f" id="floorbox"><label for="floor" id="l-floor">ชั้นที่ของห้อง</label><input class="in" id="floor" maxlength="10" inputmode="numeric"></div>
       <div class="f"><label for="high">จุดขายของทรัพย์</label>
-        <textarea class="in" id="high" rows="4" maxlength="400"></textarea>
+        <textarea class="in" id="high" rows="4" maxlength="1000"></textarea>
         <span class="hint">พิมพ์ทีละข้อ คั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่</span></div>
     </div>
 
@@ -764,6 +764,8 @@ function headline(d){
   return {text:el[hIdx[hStyle]%el.length].f(c).replace(/\s+/g,' ').trim(),n:el.length};
 }
 var KEYCAP=['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
+// every highlight goes in the caption: 10 is 🔟, 11 and up are spelled with keycap digits
+function keycap(n){return n<10?KEYCAP[n-1]:n===10?'🔟':String(n).split('').map(function(c){return c+'️⃣'}).join('')}
 // location hashtags come from the words of the project / area name
 function hashtags(d){
   var verb=d.deal==='sale'?'ขาย':'ให้เช่า',T=d.ptype;
@@ -793,7 +795,7 @@ function caption(d){
   L.push('💰 '+(isSale?'ราคา ':'ค่าเช่า ')+fmt(d.price)+' บาท'+(isSale?'':' / เดือน'));
   var pay=isSale&&d.ptype!=='ที่ดิน'?monthlyPayment(d.price,3.5,30):NaN;
   if(pay>0)L.push('🏦 ผ่อนประมาณ '+fmt(pay)+' บาท/เดือน*');
-  if(d.high.length){L.push('','✨ จุดเด่น');d.high.slice(0,9).forEach(function(x,i){L.push(KEYCAP[i]+' '+x)})}
+  if(d.high.length){L.push('','✨ จุดเด่น');d.high.forEach(function(x,i){L.push(keycap(i+1)+' '+x)})}
   var noun={'คอนโด':'ห้อง','บ้านเดี่ยว':'บ้าน','ทาวน์โฮม':'บ้าน','ที่ดิน':'ที่ดิน'}[d.ptype];
   L.push('','📲 สนใจนัดดู'+noun+(isSale?'':'หรือจองเช่า')+' ทักมาได้เลย');
   if(d.aName)L.push('👤 '+d.aName);
@@ -1843,7 +1845,7 @@ function parseListing(raw){
   if(lm&&!/^0\d{8,9}$/.test(lm[1]))out.line=lm[1];
   out.lineByPhone=/ค้นหา(?:ด้วย|จาก)?\s*เบอร์|add\s*(?:ด้วย|จาก)?\s*เบอร์/i.test(text);
   var total=0;out.high=[];
-  hi.forEach(function(h){if(total+h.length+1<=400){out.high.push(h);total+=h.length+1}else out.cut=true});
+  hi.forEach(function(h){if(total+h.length+1<=1000){out.high.push(h);total+=h.length+1}else out.cut=true});
   return out;
 }
 function applyParsed(r){
