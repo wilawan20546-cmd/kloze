@@ -1779,7 +1779,8 @@ function parseListing(raw){
       if(pOK){num=pv;cuts.push([pv.s,k.e])}else if(nOK){num=nx;cuts.push([k.s,nx.e])}
       if(num){used[num.s]=1;if(!out[kind]&&((kind!=='hall'&&kind!=='kitchen')||+num.n>0))out[kind]=num.n}
     });
-    cuts.sort(function(a,b){return b[0]-a[0]}).forEach(function(c){cut(li,c[0],c[1])});
+    cuts.filter(function(c){return !/(?:เป็น|มี|แบ่ง|ได้)\s*$/.test(t.slice(0,c[0]))})
+      .sort(function(a,b){return b[0]-a[0]}).forEach(function(c){cut(li,c[0],c[1])});
   });
 
   // floor of the unit on a condo post: "ชั้น 18" / "ชั้นที่ 18"
@@ -1805,7 +1806,7 @@ function parseListing(raw){
       if(/^(?:สวัสดี|รบกวน|ขอแจ้ง|แจ้ง|ข้อมูล|รายละเอียด|สนใจ)/.test(s0)){drop[li2]=1;continue}
       var s=s0,guard=0;
       while(guard++<4){
-        var s1=s.replace(/^(?:ด่วน|ประกาศ|ขายด่วน|ลดราคา|พร้อมขาย|ให้เช่า|ปล่อยเช่า|เช่า|ขาย|for\s+(?:rent|sale))\s*!*\s*/i,'');
+        var s1=s.replace(/^(?:เปิดจอง(?:แล้ว)?|เปิดขาย(?:แล้ว)?|มาใหม่|ด่วน|ประกาศ|ขายด่วน|ลดราคา|พร้อมขาย|ให้เช่า|ปล่อยเช่า|เช่า|ขาย|for\s+(?:rent|sale))\s*!*\s*/i,'');
         s1=s1.replace(/^(?:โครงการ|หมู่บ้าน|คอนโดมิเนียม|คอนโด|บ้านเดี่ยว|บ้านแฝด|ทาวน์โฮม|ทาวน์เฮ้าส์|ทาวน์เฮาส์|ที่ดินเปล่า|ที่ดิน|condominium|condo|townhouse|townhome|house|land)\s*/i,'').replace(/^\d\s*ชั้น\s*/,'');
         if(s1===s)break;s=s1;
       }
@@ -1825,7 +1826,9 @@ function parseListing(raw){
   var seen={},hi=[];
   extraHi.forEach(function(t){hi.push(t);seen[t]=1});
   function addHi(t){
-    t=cleanLine(t).replace(/^(?:จุดเด่น|ทำเล|รายละเอียด|หมายเหตุ|สิ่งอำนวยความสะดวก|เพิ่มเติม)\s*[:：]?\s*/,'').replace(STOP,' ').replace(/\s+/g,' ').replace(/^[\s:：\/,\-–—|]+|[\s:：\/,\-–—|]+$/g,'').trim();
+    t=cleanLine(t).replace(/^(?:จุดเด่น|ทำเล|รายละเอียด|หมายเหตุ|สิ่งอำนวยความสะดวก|เพิ่มเติม)\s*[:：]?\s*/,'').replace(STOP,function(m,sp,at,str){return /\d$/.test(str.slice(0,at))&&/^\s*ห้อง/.test(m)?m:' '}).replace(/\s+/g,' ').replace(/^[\s:：\/,\-–—|]+|[\s:：\/,\-–—|]+$/g,'').trim();
+    if(/^(?:ราคา|ค่าเช่า)?\s*(?:เพียง(?:แค่)?|พิเศษ|สุดพิเศษ|เริ่มต้น|เหลือ|แค่)?\s*!*$/.test(t))return;
+    if(/^(?:สนใจ|ทัก(?:มา|แชท|สอบถาม)|สอบถาม|นัดดู|นัดชม)/.test(t))return;
     if(CONTACT.test(t)||!/[A-Za-zก-๙]/.test(t)||t.replace(/[^A-Za-zก-๙0-9]/g,'').length<2||seen[t])return;
     seen[t]=1;hi.push(t);
   }
@@ -1833,6 +1836,12 @@ function parseListing(raw){
     if(drop[li]){if(li===restLi&&rest)addHi(rest);return}
     addHi(ln.t);
   });
+  // contact in the note: used only for agent fields that are still empty
+  var flat=text.replace(/(\d)[\s\-.](?=\d)/g,'$1'),pm2=/(?:^|\D)(0[689]\d{8}|0[2-7]\d{7})(?!\d)/.exec(flat);
+  if(pm2){out.phone=pm2[1];var nn=new RegExp(pm2[1]+'\\s*[(（]\\s*([^)）\\d]{1,20}?)\\s*[)）]').exec(flat);if(nn)out.aName=nn[1].trim()}
+  var lm=/(?:ไลน์|line(?:\s*id)?)\s*[:：]?\s*@?([A-Za-z0-9._\-]{3,30})/i.exec(text);
+  if(lm&&!/^0\d{8,9}$/.test(lm[1]))out.line=lm[1];
+  out.lineByPhone=/ค้นหา(?:ด้วย|จาก)?\s*เบอร์|add\s*(?:ด้วย|จาก)?\s*เบอร์/i.test(text);
   var total=0;out.high=[];
   hi.forEach(function(h){if(total+h.length+1<=400){out.high.push(h);total+=h.length+1}else out.cut=true});
   return out;
@@ -1864,6 +1873,12 @@ function applyParsed(r){
     r.size?fields.push('พื้นที่'):missing.push('พื้นที่');
     if(!land){if(r.bed||r.bath)fields.push('ห้อง');if(r.floor)fields.push('ชั้น');if(r.hall||r.kitchen)fields.push('ห้องโถง/ครัว');}
     r.high.length?fields.push('จุดเด่น '+r.high.length+' ข้อ'):0;
+    var got=0;
+    if(r.phone&&!val('a-phone')){$('a-phone').value=r.phone;got=1}
+    if(r.aName&&!val('a-name')){$('a-name').value=r.aName;got=1}
+    if(r.line&&!val('a-line')){$('a-line').value=r.line;got=1}
+    if(r.lineByPhone&&r.phone&&!$('a-line-byphone').checked&&(r.phone===val('a-phone'))){$('a-line-byphone').checked=true;got=1}
+    if(got){saveContact();syncForm();update();fields.push('ข้อมูลติดต่อ')}
     return {fresh:fresh,fields:fields,missing:missing};
   });
   return done;
