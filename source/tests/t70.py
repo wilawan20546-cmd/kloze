@@ -267,7 +267,16 @@ with sync_playwright() as p:
     ck('upload refused until the "this data is mine" box is ticked', 'ติ๊กยืนยัน' in pg.inner_text('#acc-main'))
     ck('local-data note on the session card (sign-out keeps browser data)', 'ไม่ลบข้อมูลที่เก็บในเบราว์เซอร์' in pg.inner_text('#acc-session'))
     ck('sign-out button is visible at the top of the account page', pg.is_visible('#acc-top button:has-text("ออกจากระบบ")') and 'a@test' in pg.inner_text('#acc-top'))
-    pg.click('#acc-top button:has-text("ออกจากระบบ")'); pg.wait_for_timeout(900)
+    pg.goto(B + '/account/#signout'); pg.reload(); pg.wait_for_timeout(1000)
+    ck('arriving from the app menu: asks once "sign out from this device?" at the top', pg.is_visible('#acc-top .acc-confirm') and 'ใช่ไหม' in pg.inner_text('#acc-top .acc-confirm') and pg.evaluate("()=>scrollY")<50, (pg.is_visible('#acc-top .acc-confirm'), pg.evaluate("()=>scrollY")))
+    pg.click('#acc-top .acc-confirm button:has-text("ยกเลิก")'); pg.wait_for_timeout(300)
+    ck('cancel keeps the user signed in on the account page', not pg.locator('#acc-top .acc-confirm').count() and '/account/' in pg.url and pg.locator('#acc-main .acc-card').count() == 8)
+    ck('session card: one clear "sign out" button, the risky options are tucked away', pg.locator('#acc-session > .acc-row button').count() == 1 and pg.locator('#acc-session details button').count() == 2)
+    pg.goto(B + '/account/#signout'); pg.reload(); pg.wait_for_timeout(1000)
+    pg.click('#acc-top .acc-confirm button:has-text("ใช่")'); pg.wait_for_timeout(900)
+    ck('confirming from the menu signs out and opens the login page', '/login/' in pg.url, pg.url)
+    pg.goto(B + '/account/'); pg.wait_for_timeout(1000)
+    pg.click('#acc-top > button:has-text("ออกจากระบบ")'); pg.wait_for_timeout(900)
     ck('sign-out from the top button leads to the login page', '/login/' in pg.url, pg.url)
     pg.evaluate("()=>localStorage.removeItem('kloze.localOwner.v1')"); pg.goto(B + '/account/'); pg.wait_for_timeout(1000)   # restore the fake session for the checks below
     # two accounts: B signs in on the same browser profile and sees nothing of A

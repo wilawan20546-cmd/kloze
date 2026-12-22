@@ -384,3 +384,4 @@ p{text-wrap:pretty}
 .lg-alt{margin-top:26px}
 .acc-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:18px;background:#fff;border:1px solid var(--line)}.acc-who{overflow-wrap:anywhere;font-size:14px}
 .acc-warn{background:#FFF1C9;border:1px solid #F0DDA0;border-radius:16px;padding:12px 14px;margin:8px 0}.acc-warn p{margin:6px 0}.acc-chk{display:flex;gap:8px;align-items:center;font-weight:600}
+.acc-confirm{flex-basis:100%;background:#FFF1C9;border:1px solid #F0DDA0;border-radius:16px;padding:12px 14px}.acc-confirm p{margin:6px 0}.acc-more{margin-top:10px}.acc-more summary{cursor:pointer;font-weight:600;padding:6px 0}

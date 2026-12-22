@@ -80,14 +80,22 @@
   var LOCAL_NOTE = 'ออกจากระบบไม่ลบข้อมูลที่เก็บในเบราว์เซอร์เครื่องนี้ (Kloze เก็บข้อมูลไว้ในเครื่องก่อน) ใครเปิดเบราว์เซอร์นี้จะยังเห็นทรัพย์และลูกค้าในแอป ถ้าใช้เครื่องร่วมกับคนอื่น ให้ดาวน์โหลดไฟล์สำรอง แล้วล้างข้อมูลเบราว์เซอร์ของเว็บไซต์นี้เอง';
   function topBar() {
     var m = msgEl();
-    return h('div', { class: 'acc-top' }, [h('span', { class: 'acc-who', text: 'เข้าสู่ระบบเป็น ' + (user.email || '') }), btn('ออกจากระบบ', function () { C.auth.signOut('local').then(function (r) { if (r.error) return say(m, r.message, 'err'); location.assign('/login/'); }); }), m]);
+    function doOut() { C.auth.signOut('local').then(function (r) { if (r.error) return say(m, r.message, 'err'); location.assign('/login/'); }); }
+    var box = h('div', { class: 'acc-top' }, [h('span', { class: 'acc-who', text: 'เข้าสู่ระบบเป็น ' + (user.email || '') }), btn('ออกจากระบบ', doOut), m]);
+    if (location.hash === '#signout') {   /* arrived from the app menu: ask once, then do it */
+      var ask = h('div', { class: 'acc-confirm', role: 'alertdialog', 'aria-label': 'ยืนยันออกจากระบบ' }, [h('strong', { text: 'ออกจากระบบจากเครื่องนี้ใช่ไหม' }), h('p', { text: 'ข้อมูลที่เก็บในเบราว์เซอร์นี้ยังอยู่ และข้อมูลบนคลาวด์ของคุณไม่ถูกลบ' }),
+        h('div', { class: 'acc-row' }, [btn('ใช่ ออกจากระบบ', doOut, 'btn-p'), btn('ไม่ ยกเลิก', function () { ask.remove(); try { history.replaceState(null, '', location.pathname); } catch (e) {} })])]);
+      box.appendChild(ask);
+    }
+    return box;
   }
   function sessionCard() {
     var m = msgEl();
     function out(scope, text, redirect) { return btn(text, function () { C.auth.signOut(scope).then(function (r) { if (r.error) return say(m, r.message, 'err'); if (redirect) location.assign('/login/'); else say(m, 'ออกจากระบบเครื่องอื่นทั้งหมดแล้ว', 'ok'); }); }); }
     var cd = card('เซสชันและความปลอดภัย', [h('p', { class: 'acc-msg', text: LOCAL_NOTE }),
       h('p', { text: 'เซสชันหมดอายุและต่ออายุอัตโนมัติ หากสงสัยว่ามีคนอื่นใช้บัญชีของคุณ ให้ออกจากระบบทุกเครื่องแล้วเปลี่ยนรหัสผ่าน' }),
-      h('div', { class: 'acc-row' }, [out('local', 'ออกจากระบบเครื่องนี้', true), out('others', 'ออกจากระบบเครื่องอื่นทั้งหมด', false), out('global', 'ออกจากระบบทุกเครื่อง', true)]), m]);
+      h('div', { class: 'acc-row' }, [out('local', 'ออกจากระบบ', true)]),
+      h('details', { class: 'acc-more' }, [h('summary', { text: 'สงสัยว่ามีคนอื่นใช้บัญชีของคุณ' }), h('div', { class: 'acc-row' }, [out('others', 'ออกจากระบบเครื่องอื่นทั้งหมด', false), out('global', 'ออกจากระบบทุกเครื่อง', true)])]), m]);
     cd.id = 'acc-session'; return cd;
   }
 
@@ -236,7 +244,7 @@
     var old = document.getElementById('acc-top'); if (old) old.remove();
     var tb = topBar(); tb.id = 'acc-top'; if (main.parentNode) main.parentNode.insertBefore(tb, main);
     [profileCard(), accountCard(), migrationCard(), publishedCard(), exportCard(), privacyCard(), sessionCard(), deleteCard()].forEach(function (c) { main.appendChild(c); });
-    if (location.hash === '#signout') { var sc = document.getElementById('acc-session'); if (sc && sc.scrollIntoView) sc.scrollIntoView(); }
+    if (location.hash === '#signout') { try { history.scrollRestoration = 'manual'; } catch (e) {} window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 80); }
   }
   if (!C || (!C.configured && !C._injected)) { notConfigured(); return; }
   C.need().then(function (c) {
