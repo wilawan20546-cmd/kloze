@@ -18,7 +18,7 @@ for p in ('/login/','/register/'):
     ck(p+' CSP',"script-src 'self'" in get(p)[1].get('Content-Security-Policy',''))
 st,h,body=get('/demo/proposal-sample.html')
 ck('demo proposal: locked CSP, noindex, no script tag',"default-src 'none'" in h.get('Content-Security-Policy','') and 'noindex' in body and '<script' not in body.lower())
-st,h,_=get('/app/');ck('/app/ has NO CSP (uses CDN libs) but keeps base headers','Content-Security-Policy' not in h and h.get('X-Frame-Options')=='DENY')
+st,h,_=get('/app/');_c=h.get('Content-Security-Policy','');ck('/app/ has a CSP without script unsafe-inline/eval, plus base headers',"script-src 'self'" in _c and "'unsafe-eval'" not in _c and not re.search(r"script-src[^;]*'unsafe-inline'",_c) and "object-src 'none'" in _c and h.get('X-Frame-Options')=='DENY')
 st,h,_=get('/app');ck('/app -> /app/ redirect',st in(301,308) and h.get('Location','').endswith('/app/'),(st,h.get('Location')))
 st,h,_=get('/login');ck('/login -> /login/',st in(301,308))
 # ---- no inline script / handler in CSP pages
