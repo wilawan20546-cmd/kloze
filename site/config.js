@@ -8,4 +8,4 @@ window.KLOZE_SITE={lineUrl:'',email:'',autoOpenApp:false};
    url     : your project URL, e.g. 'https://abcdefghijklmnop.supabase.co'
    anonKey : the PUBLIC anon / publishable key only (Project Settings → API). NEVER paste a service_role / secret key here:
              this file is public, and Kloze refuses to start the cloud features if it detects one. */
-window.KLOZE_CLOUD={url:'',anonKey:''};
+window.KLOZE_CLOUD={url:'https://rszqlktvrbzgxterwgty.supabase.co',anonKey:'sb_publishable_8py_YY5utfNOVwEhwpyrJA_JuoNKREM'}; /* kloze-staging (test project). Public publishable key only. */
