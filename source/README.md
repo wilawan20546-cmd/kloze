@@ -29,7 +29,7 @@ The app build writes its intermediates to `source/app/.build/` (git-ignored).
 ## Tests
 ```
 cd source/tests && npm ci             # fixtures for the CDN libraries the tests serve locally (qrcode, xlsx, pdf.js, fonts)
-python3 t87.py                        # post reminders: schedule, due bar, copy+open channel, snooze/done/delete, .ics, persistence, mobile
+python3 t87, t88 (per-account local workspaces).py                        # post reminders: schedule, due bar, copy+open channel, snooze/done/delete, .ics, persistence, mobile
 python3 t86.py                        # Beta-readiness: draft legal pages + landing links, SRI on app libraries, CSP on new routes, no secrets in tracked files
 python3 t85.py                        # Phase B1 final polish (one-row card actions, mobile density, drawer footer bar, wide grid, portrait/landscape/square photos, comparison criteria labels)
 python3 t84.py                        # Phase B1 property workspace (cards, filters, drawer, compare, discover, overflow at 6 sizes)
