@@ -375,3 +375,10 @@ p{text-wrap:pretty}
 .acc-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:12px}.acc-bar>i{display:block;height:100%;width:0;background:var(--primary);transition:width .2s}
 .acc-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}.acc-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:16px;background:#F4FAFB;border:1px solid var(--line);overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.acc-bar>i{transition:none}}
+/* legal pages (drafts) */
+.lg-wrap{max-width:760px;margin:0 auto;padding:96px 20px 64px}
+.lg-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 24px;line-height:1.75;color:var(--ink,#405C66)}
+.lg-card h1{font-size:1.6rem;margin:0 0 12px}.lg-card h2{font-size:1.1rem;margin:22px 0 6px}
+.lg-draft{background:#FFF1C9;border:1px solid #F0DDA0;border-radius:16px;padding:12px 14px;margin:0 0 8px}
+.lg-todo{background:#F9DCE5;border-radius:8px;padding:0 6px}
+.lg-alt{margin-top:26px}

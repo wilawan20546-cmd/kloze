@@ -21,6 +21,7 @@ Requirements: Python 3.11+, Node 18+ (only `node --check`), `pip install playwri
 bash source/app/build.sh              # app/index.html            (byte-identical to the committed file)
 python3 source/login/gen_pages.py     # login/ + register/
 python3 source/landing/build_site.py  # index.html + site/demo-data.js
+python3 source/landing/legal_pages.py # privacy/ + terms/ (DRAFTS; need legal review, owner fields are placeholders)
 git status                            # a clean tree means the committed output equals what the sources build
 ```
 The app build writes its intermediates to `source/app/.build/` (git-ignored).
@@ -28,6 +29,7 @@ The app build writes its intermediates to `source/app/.build/` (git-ignored).
 ## Tests
 ```
 cd source/tests && npm ci             # fixtures for the CDN libraries the tests serve locally (qrcode, xlsx, pdf.js, fonts)
+python3 t86.py                        # Beta-readiness: draft legal pages + landing links, SRI on app libraries, CSP on new routes, no secrets in tracked files
 python3 t85.py                        # Phase B1 final polish (one-row card actions, mobile density, drawer footer bar, wide grid, portrait/landscape/square photos, comparison criteria labels)
 python3 t84.py                        # Phase B1 property workspace (cards, filters, drawer, compare, discover, overflow at 6 sizes)
 python3 t83.py                        # Phase A layout / motion / ghosting / type size

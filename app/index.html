@@ -1541,7 +1541,7 @@ table.cmp{table-layout:fixed}
 .pic.fit::before{content:"";position:absolute;inset:-14px;background:var(--bgimg,none) center/cover no-repeat;filter:blur(16px) saturate(1.1);opacity:.9}
 .pic.fit img{position:relative;object-fit:contain}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
 
 <script>
 (function(){
@@ -3271,15 +3271,15 @@ function parseCSV(text){
 
 /* ---------- external libraries, loaded only when a file type needs them ---------- */
 var LIBS={
-  xlsx:{url:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',ok:function(){return window.XLSX}},
-  pdf:{url:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',ok:function(){return window.pdfjsLib}},
-  ocr:{url:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',ok:function(){return window.Tesseract}}
+  xlsx:{url:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',sri:'sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw',ok:function(){return window.XLSX}},
+  pdf:{url:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',sri:'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e',ok:function(){return window.pdfjsLib}},
+  ocr:{url:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',sri:'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F',ok:function(){return window.Tesseract}}
 };
 var libP={};
 function loadLib(k){
   var L=LIBS[k];if(L.ok())return Promise.resolve();
   return libP[k]||(libP[k]=new Promise(function(res,rej){
-    var s=h('script',{src:L.url});s.onload=function(){L.ok()?res():rej(new Error('lib'))};s.onerror=function(){libP[k]=null;rej(new Error('lib'))};document.head.appendChild(s);
+    var s=h('script',{src:L.url});if(L.sri){s.integrity=L.sri;s.crossOrigin='anonymous'}s.onload=function(){L.ok()?res():rej(new Error('lib'))};s.onerror=function(){libP[k]=null;rej(new Error('lib'))};document.head.appendChild(s);
   }));
 }
 var LIBERR='โหลดตัวอ่านไฟล์ไม่ได้ (ต้องเชื่อมอินเทอร์เน็ต) ลองอีกครั้ง';

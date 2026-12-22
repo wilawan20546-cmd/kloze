@@ -55,7 +55,7 @@ rep("<head>\n<meta charset=\"utf-8\">","<head>\n<meta charset=\"utf-8\">\n<scrip
 css=open(HERE+'/k3.css',encoding='utf-8').read()
 css+='\n'+open(HERE+'/k4.css',encoding='utf-8').read()
 css+='\n'+open(HERE+'/k5.css',encoding='utf-8').read()
-rep('<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>','<style id="k3">\n'+css+'</style>\n<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>')
+rep('<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>','<style id="k3">\n'+css+'</style>\n<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>')
 # V7 polish: no emoji as program icons (the generated post/brochure text keeps its own emoji: that is the user's output, not the app's UI)
 rep('id="hook-shuffle">🔄 สุ่มคำใหม่</button>','id="hook-shuffle">สุ่มคำใหม่</button>')
 rep("flash(this,'🔄 ได้คำใหม่แล้ว')","flash(this,'ได้คำใหม่แล้ว')")
