@@ -13,6 +13,7 @@ def ctx_for(b,w,h,reduced=False,scale=1):
     ctx.route('**/cdn.jsdelivr.net/**',cdn)
     ctx.route('**/fonts.googleapis.com/**',lambda r:r.fulfill(status=200,content_type='text/css',body=''))
     ctx.route('**/fonts.gstatic.com/**',lambda r:r.fulfill(status=200,body=''))
+    ctx.route('**/site/config.js',lambda r:r.fulfill(status=200,content_type='application/javascript',body="window.KLOZE_CLOUD={url:'',anonKey:''};"))  # UI suites test the app/login shell un-configured; the branch ships the staging project in site/config.js
     return ctx
 def seed(pg,B):
     pg.goto(B+'/app/#data');pg.wait_for_timeout(1200)

@@ -126,7 +126,9 @@ with sync_playwright() as p:
     b = p.chromium.launch()
 
     # ───────── U1: not configured (the shipped default)
-    ctx = b.new_context(viewport={'width': 1100, 'height': 900}); pg = ctx.new_page(); errs = []; reqs = []
+    ctx = b.new_context(viewport={'width': 1100, 'height': 900})
+    ctx.route('**/site/config.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body="window.KLOZE_CLOUD={url:'',anonKey:''};"))  # the branch ships the staging project; this block tests the empty (not configured) state
+    pg = ctx.new_page(); errs = []; reqs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None); pg.on('request', lambda r: reqs.append(r.url))
     for path, sel in [('/login/', '#auth-submit'), ('/register/', '#auth-submit'), ('/forgot/', '#pw-submit'), ('/reset/', '#pw-submit')]:
         pg.goto(B + path); pg.wait_for_timeout(400)
@@ -208,7 +210,7 @@ with sync_playwright() as p:
     with pg.expect_download(): pg.click('text=ตรวจและกู้คืน')
     pg.wait_for_timeout(800)
     pg.evaluate("""()=>localStorage.setItem('kloze.proposals.v1',JSON.stringify([{id:'p900',title:'ข้อเสนอทดสอบ',custId:'demo-c0',propIds:['demo-l0'],status:'sent',sentAt:1797420256369,intro:'สวัสดี'}]))""")
-    snap = lambda: pg.evaluate("""()=>new Promise(r=>{const q=indexedDB.open('proagent.listings');q.onsuccess=()=>{const db=q.result,out={v:db.version};let n=0;const st=[...db.objectStoreNames];st.forEach(s=>{const g=db.transaction(s).objectStore(s).getAll();g.onsuccess=()=>{out[s]=JSON.stringify(g.result);if(++n===st.length){const ls={};Object.keys(localStorage).forEach(k=>{if(/^(proagent|kloze)\\./.test(k)&&k!=='kloze.errlog')ls[k]=localStorage.getItem(k)});out.ls=ls;db.close();r(out)}}})}})""")
+    snap = lambda: pg.evaluate("""()=>new Promise(r=>{const q=indexedDB.open('proagent.listings');q.onsuccess=()=>{const db=q.result,out={v:db.version};let n=0;const st=[...db.objectStoreNames];st.forEach(s=>{const g=db.transaction(s).objectStore(s).getAll();g.onsuccess=()=>{out[s]=JSON.stringify(g.result);if(++n===st.length){const ls={};Object.keys(localStorage).forEach(k=>{if(/^(proagent|kloze)\\./.test(k)&&k!=='kloze.errlog'&&k!=='kloze.localOwner.v1')ls[k]=localStorage.getItem(k)});out.ls=ls;db.close();r(out)}}})}})""")
     before = snap()
     ck('seed: app restore produced local data (6 listings, 5 customers)', len(json.loads(before['listings'])) == 6 and len(json.loads(before['customers'])) == 5)
     pg.goto(B + '/account/'); pg.wait_for_timeout(1200)
@@ -252,6 +254,22 @@ with sync_playwright() as p:
     pg.select_option('.acc-card:has(h2:text("ความเป็นส่วนตัว")) select', '30'); pg.check('#p-hide'); pg.click('text=บันทึกการตั้งค่า'); pg.wait_for_timeout(500)
     pv = bcall('/op', {'user': UA, 'op': 'select', 'table': 'profiles', 'select': 'privacy'})
     ck('privacy settings saved', pv and pv[0]['privacy'] == {'proposal_expiry_days': 30, 'hide_contact_on_public': True}, pv)
+    # local data is per browser, not per account: record the owner, warn + require confirmation when another account uploads
+    own = pg.evaluate("()=>JSON.parse(localStorage.getItem('kloze.localOwner.v1')||'null')")
+    ck('migration records which account this browser data was uploaded to', own and own['uid'] == UA, own)
+    pg.evaluate("()=>localStorage.setItem('kloze.localOwner.v1',JSON.stringify({uid:'00000000-0000-4000-8000-0000000000aa',email:'other@test'}))")
+    pg.goto(B + '/account/'); pg.wait_for_timeout(1200)
+    ck('other account owns the local data: warning names that account', pg.is_visible('.acc-warn') and 'other@test' in pg.inner_text('.acc-warn'))
+    pg.click('text=ตรวจข้อมูลในเครื่อง'); pg.wait_for_timeout(1500)
+    with pg.expect_download(): pg.click('text=ดาวน์โหลดไฟล์สำรอง (.json)')
+    n0 = len(bcall('/op', {'user': UA, 'op': 'select', 'table': 'properties', 'select': 'id'}))
+    pg.click('text=เริ่มอัปโหลด'); pg.wait_for_timeout(700)
+    ck('upload refused until the "this data is mine" box is ticked', 'ติ๊กยืนยัน' in pg.inner_text('#acc-main'))
+    ck('local-data note on the session card (sign-out keeps browser data)', 'ไม่ลบข้อมูลที่เก็บในเบราว์เซอร์' in pg.inner_text('#acc-session'))
+    ck('sign-out button is visible at the top of the account page', pg.is_visible('#acc-top button:has-text("ออกจากระบบ")') and 'a@test' in pg.inner_text('#acc-top'))
+    pg.click('#acc-top button:has-text("ออกจากระบบ")'); pg.wait_for_timeout(900)
+    ck('sign-out from the top button leads to the login page', '/login/' in pg.url, pg.url)
+    pg.evaluate("()=>localStorage.removeItem('kloze.localOwner.v1')"); pg.goto(B + '/account/'); pg.wait_for_timeout(1000)   # restore the fake session for the checks below
     # two accounts: B signs in on the same browser profile and sees nothing of A
     ctxB, pgB, errsB = setup_ctx(b, user={'id': UB, 'email': 'b@test', 'created_at': '2026-12-02T00:00:00Z'})
     pgB.goto(B + '/account/'); pgB.wait_for_timeout(1000); pgB.click('text=ดาวน์โหลดข้อมูลจากคลาวด์') if False else None

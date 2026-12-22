@@ -76,18 +76,27 @@
     return card('ข้อมูลบัญชี', kids);
   }
 
+  /* where this browser's data lives: it is NOT per account, so say so plainly */
+  var LOCAL_NOTE = 'ออกจากระบบไม่ลบข้อมูลที่เก็บในเบราว์เซอร์เครื่องนี้ (Kloze เก็บข้อมูลไว้ในเครื่องก่อน) ใครเปิดเบราว์เซอร์นี้จะยังเห็นทรัพย์และลูกค้าในแอป ถ้าใช้เครื่องร่วมกับคนอื่น ให้ดาวน์โหลดไฟล์สำรอง แล้วล้างข้อมูลเบราว์เซอร์ของเว็บไซต์นี้เอง';
+  function topBar() {
+    var m = msgEl();
+    return h('div', { class: 'acc-top' }, [h('span', { class: 'acc-who', text: 'เข้าสู่ระบบเป็น ' + (user.email || '') }), btn('ออกจากระบบ', function () { C.auth.signOut('local').then(function (r) { if (r.error) return say(m, r.message, 'err'); location.assign('/login/'); }); }), m]);
+  }
   function sessionCard() {
     var m = msgEl();
     function out(scope, text, redirect) { return btn(text, function () { C.auth.signOut(scope).then(function (r) { if (r.error) return say(m, r.message, 'err'); if (redirect) location.assign('/login/'); else say(m, 'ออกจากระบบเครื่องอื่นทั้งหมดแล้ว', 'ok'); }); }); }
-    return card('เซสชันและความปลอดภัย', [
+    var cd = card('เซสชันและความปลอดภัย', [h('p', { class: 'acc-msg', text: LOCAL_NOTE }),
       h('p', { text: 'เซสชันหมดอายุและต่ออายุอัตโนมัติ หากสงสัยว่ามีคนอื่นใช้บัญชีของคุณ ให้ออกจากระบบทุกเครื่องแล้วเปลี่ยนรหัสผ่าน' }),
       h('div', { class: 'acc-row' }, [out('local', 'ออกจากระบบเครื่องนี้', true), out('others', 'ออกจากระบบเครื่องอื่นทั้งหมด', false), out('global', 'ออกจากระบบทุกเครื่อง', true)]), m]);
+    cd.id = 'acc-session'; return cd;
   }
 
   function migrationCard() {
     var state = { rows: null, backedUp: false, running: false, ac: null };
     var out = h('div'), m = msgEl(), bar = h('i'), barw = h('div', { class: 'acc-bar', hidden: '' }, [bar]), result = h('div');
     var s1 = h('li'), s2 = h('li'), s3 = h('li'), s4 = h('li');
+    var OWNER = 'kloze.localOwner.v1', other = null, sure = h('input', { type: 'checkbox', id: 'acc-sure' });
+    try { var ow = JSON.parse(localStorage.getItem(OWNER) || 'null'); if (ow && ow.uid && ow.uid !== user.id) other = ow; } catch (e) {}
     var PH = { properties: 'ทรัพย์', customers: 'ลูกค้า', requirements: 'ความต้องการ', deals: 'ดีล', commissions: 'ค่าคอม', proposals: 'ข้อเสนอ', images: 'รูปภาพ', settings: 'การตั้งค่า', verify: 'ตรวจสอบ', done: 'เสร็จ' };
     function table(rows) {
       var t = h('table', { class: 'acc-table' }, [h('thead', {}, [h('tr', {}, rows.head.map(function (x, i) { return h('th', { class: i ? 'num' : '', text: x }); }))])]);
@@ -125,13 +134,15 @@
     s3.appendChild(h('strong', { text: 'อัปโหลดขึ้นคลาวด์' })); s3.appendChild(h('p', { text: 'ข้อมูลในเครื่องนี้ไม่ถูกลบหรือแก้ไข รูปภาพเก็บในที่เก็บส่วนตัว อัปโหลดซ้ำได้ ไม่ทำให้ข้อมูลซ้ำ ถ้าหลุดกลางทางให้กดอีกครั้งเพื่อทำต่อ' }));
     var startBtn = btn('เริ่มอัปโหลด', function () {
       if (state.running) return; if (!(state.backedUp && state.rows)) return say(m, 'ทำขั้นตอน 1 และ 2 ก่อน', 'err');
+      if (other && !sure.checked) return say(m, 'ติ๊กยืนยันก่อนว่าข้อมูลในเครื่องนี้เป็นของบัญชีนี้', 'err');
       state.running = true; state.ac = new AbortController(); barw.hidden = false; bar.style.width = '0'; result.textContent = ''; say(m, 'กำลังอัปโหลด…', '');
       C.adapter().then(function (ad) {
         return M.run(ad, state.local, { signal: state.ac.signal, onProgress: function (p) { bar.style.width = (p.total ? Math.round(p.done / p.total * 100) : 100) + '%'; say(m, 'กำลังอัปโหลด: ' + (PH[p.phase] || p.phase) + ' ' + p.done + '/' + p.total, ''); } });
       }).then(function (r) {
-        state.running = false; renderResult(r); say(m, r.ok ? 'อัปโหลดและตรวจสอบเรียบร้อย' : 'อัปโหลดแล้วแต่การตรวจสอบพบความไม่ตรงกัน ดูผลด้านล่าง กดอัปโหลดซ้ำได้', r.ok ? 'ok' : 'err'); loadPublished();
+        state.running = false; renderResult(r); if (r.ok) { try { localStorage.setItem(OWNER, JSON.stringify({ uid: user.id, email: user.email || '' })); } catch (e) {} } say(m, r.ok ? 'อัปโหลดและตรวจสอบเรียบร้อย' : 'อัปโหลดแล้วแต่การตรวจสอบพบความไม่ตรงกัน ดูผลด้านล่าง กดอัปโหลดซ้ำได้', r.ok ? 'ok' : 'err'); loadPublished();
       }).catch(function (e) { state.running = false; say(m, e && e.name === 'AbortError' ? 'ยกเลิกแล้ว ข้อมูลที่อัปโหลดไปแล้วยังอยู่ กดอัปโหลดอีกครั้งเพื่อทำต่อ' : 'อัปโหลดไม่เสร็จ: ' + errText(e) + ' (กดอัปโหลดอีกครั้งเพื่อทำต่อ)', 'err'); });
     }, 'btn-p');
+    if (other) s3.appendChild(h('div', { class: 'acc-warn', role: 'alert' }, [h('strong', { text: 'ระวัง: ข้อมูลในเครื่องนี้เคยถูกย้ายไปบัญชีอื่น (' + (other.email || 'อีเมลอื่น') + ')' }), h('p', { text: 'เบราว์เซอร์เก็บข้อมูลแยกตามเครื่อง ไม่ใช่แยกตามบัญชี ถ้าอัปโหลดตอนนี้ ข้อมูลของบัญชีนั้นจะถูกคัดลอกเข้าบัญชีนี้ ถ้าไม่แน่ใจ ให้หยุดและใช้เบราว์เซอร์หรือโปรไฟล์อื่น' }), h('label', { class: 'acc-chk', for: 'acc-sure' }, [sure, ' ฉันยืนยันว่าข้อมูลในเครื่องนี้เป็นของบัญชีนี้'])]));
     s3.appendChild(h('div', { class: 'acc-row' }, [startBtn, btn('ยกเลิก', function () { if (state.ac) state.ac.abort(); })])); s3.appendChild(barw);
     s4.appendChild(h('strong', { text: 'ผลการตรวจสอบ' })); s4.appendChild(h('p', { text: 'หลังอัปโหลด ระบบอ่านข้อมูลกลับจากคลาวด์มาเทียบกับต้นฉบับทีละรายการ' })); s4.appendChild(result);
     function renderResult(r) {
@@ -222,7 +233,10 @@
   /* ---------- boot ---------- */
   function render() {
     gate.hidden = true; main.hidden = false; main.textContent = '';
+    var old = document.getElementById('acc-top'); if (old) old.remove();
+    var tb = topBar(); tb.id = 'acc-top'; if (main.parentNode) main.parentNode.insertBefore(tb, main);
     [profileCard(), accountCard(), migrationCard(), publishedCard(), exportCard(), privacyCard(), sessionCard(), deleteCard()].forEach(function (c) { main.appendChild(c); });
+    if (location.hash === '#signout') { var sc = document.getElementById('acc-session'); if (sc && sc.scrollIntoView) sc.scrollIntoView(); }
   }
   if (!C || (!C.configured && !C._injected)) { notConfigured(); return; }
   C.need().then(function (c) {

@@ -101,7 +101,7 @@ with sync_playwright() as p:
     pg.goto(B+'/app/');pg.wait_for_selector('.vtab',timeout=8000);ck('app boots at /app/',pg.locator('.vtab').count()>=6)
     ctx.close()
     # ---- auth wiring
-    ctx=b.new_context(viewport={'width':1280,'height':900});pg=ctx.new_page()
+    ctx=b.new_context(viewport={'width':1280,'height':900});ctx.route('**/site/config.js',lambda r:r.fulfill(status=200,content_type='application/javascript',body="window.KLOZE_CLOUD={url:'',anonKey:''};"));pg=ctx.new_page()
     pg.goto(B+'/login/');pg.wait_for_timeout(500)
     ck('login (Living City): no provider -> notice visible, fields usable (typing is local), submit answers honestly',pg.evaluate("[...document.querySelectorAll('#auth-form input')].filter(i=>i.offsetParent).every(i=>!i.disabled)") and pg.is_visible('#auth-notice') and pg.is_enabled('#auth-submit'))
     r=pg.evaluate("KlozeAuth.signIn('a@b.co','x').then(r=>r)");ck('signIn without provider -> AUTH_NOT_CONFIGURED',r.get('error')=='AUTH_NOT_CONFIGURED')

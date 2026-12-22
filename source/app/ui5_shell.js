@@ -100,7 +100,8 @@ nav.addEventListener('click',function(e){if(e.target.closest('.vtab'))closeMenu(
   acct.setAttribute('data-tip','บัญชีของฉัน');acct.setAttribute('data-tip-side','right');acct.setAttribute('data-tip-on','collapsed');
   var tog=h('button',{type:'button',class:'sb-tog',id:'sb-toggle',onclick:function(){setCollapsed(!document.body.classList.contains('sb-collapsed'),true)}},[ico('collapse',18),h('span',{text:'ย่อเมนู'})]);
   tog.setAttribute('data-tip-side','right');tog.setAttribute('data-tip-on','collapsed');
-  nav.appendChild(h('div',{class:'sb-foot'},[acct,tog]));
+  var outl=h('a',{class:'sb-out',href:'/account/#signout',text:'ออกจากระบบ'});outl.hidden=true;
+  nav.appendChild(h('div',{class:'sb-foot'},[acct,outl,tog]));
   function fillAcct(){
     var ct=contact(),name=(ct.n||'').trim();clear(av);var url='';try{url=K.avatarUrl()}catch(e){}
     if(url&&url.length>200)av.appendChild(h('img',{src:url,alt:''}));else av.textContent=(name.replace(/^คุณ/,'').charAt(0)||'K').toUpperCase();
@@ -111,7 +112,7 @@ nav.addEventListener('click',function(e){if(e.target.closest('.vtab'))closeMenu(
   if(/^https?:$/.test(location.protocol)){
     var s=document.createElement('script');s.src='/site/online.js';
     s.onload=function(){try{window.KlozeOnline.state().then(function(st){
-      if(st.state==='in'){sub.textContent=st.email||'เข้าสู่ระบบอยู่'}
+      if(st.state==='in'){sub.textContent=st.email||'เข้าสู่ระบบอยู่';outl.hidden=false}
       else if(st.state==='out'){sub.textContent='เข้าสู่ระบบ';acct.href='/login/?next=/account/'}
       else sub.textContent='ข้อมูลอยู่ในเครื่องนี้';
     },function(){})}catch(e){}};

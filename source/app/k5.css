@@ -235,3 +235,4 @@ table.cmp{table-layout:fixed}
 .sc-a{display:flex;flex-wrap:wrap;gap:6px}.sc-a .btn{min-height:36px;font-size:13px;padding:4px 10px}
 .sc-empty{font-size:13px;opacity:.8}
 .sched-all{margin:0 0 14px;padding:12px 14px;border-radius:20px;background:#fff;border:1px solid #E1EEF1}.sched-all[hidden]{display:none}.sched-all h4{margin:0 0 4px;font-size:15px}
+.sb-out{display:block;margin:-2px 0 6px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--k-primary-ink,#2F7F7A);text-decoration:underline;text-underline-offset:3px}.sb-out[hidden]{display:none}.sb-collapsed .sb-out{display:none}
