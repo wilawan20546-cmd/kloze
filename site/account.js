@@ -86,10 +86,9 @@
     lo.innerHTML = LO_ICON;
     lo.addEventListener('click', function () { lo.classList.add('going'); setTimeout(doOut, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380); });
     var box = h('div', { class: 'acc-top' }, [h('div', { class: 'acc-pill' }, [h('span', { class: 'acc-who', text: user.email || '' }), lo]), m]);
-    if (location.hash === '#signout') {   /* arrived from the app menu: ask once, then do it */
-      var ask = h('div', { class: 'acc-confirm', role: 'alertdialog', 'aria-label': 'ยืนยันออกจากระบบ' }, [h('strong', { text: 'ออกจากระบบจากเครื่องนี้ใช่ไหม' }), h('p', { text: 'ข้อมูลที่เก็บในเบราว์เซอร์นี้ยังอยู่ และข้อมูลบนคลาวด์ของคุณไม่ถูกลบ' }),
-        h('div', { class: 'acc-row' }, [btn('ใช่ ออกจากระบบ', doOut, 'btn-p'), btn('ไม่ ยกเลิก', function () { ask.remove(); try { history.replaceState(null, '', location.pathname); } catch (e) {} })])]);
-      box.appendChild(ask);
+    if (location.hash === '#signout') {   /* arrived from the app menu: sign out right away, no second question */
+      box.appendChild(h('p', { class: 'acc-msg', role: 'status', text: 'กำลังออกจากระบบ…' }));
+      doOut();
     }
     return box;
   }
