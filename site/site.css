@@ -385,3 +385,16 @@ p{text-wrap:pretty}
 .acc-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:18px;background:#fff;border:1px solid var(--line)}.acc-who{overflow-wrap:anywhere;font-size:14px}
 .acc-warn{background:#FFF1C9;border:1px solid #F0DDA0;border-radius:16px;padding:12px 14px;margin:8px 0}.acc-warn p{margin:6px 0}.acc-chk{display:flex;gap:8px;align-items:center;font-weight:600}
 .acc-confirm{flex-basis:100%;background:#FFF1C9;border:1px solid #F0DDA0;border-radius:16px;padding:12px 14px}.acc-confirm p{margin:6px 0}.acc-more{margin-top:10px}.acc-more summary{cursor:pointer;font-weight:600;padding:6px 0}
+/* sign-out: a small animated icon after the signed-in name (door + arrow) */
+.lo-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#F1F7F8;color:#405C66;flex:none;transition:background .2s,color .2s,transform .2s}
+.lo-btn:hover,.lo-btn:focus-visible{background:#FFDBD2;color:#8A3B2B}
+.lo-btn:focus-visible{outline:3px solid #7FB8C4;outline-offset:2px}
+.lo-btn svg{overflow:visible}
+.lo-btn .lo-arrow{transform-box:fill-box;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.lo-btn:hover .lo-arrow,.lo-btn:focus-visible .lo-arrow{animation:lo-nudge .9s ease-in-out infinite}
+.lo-btn.going .lo-arrow{animation:lo-go .38s ease-in forwards}
+.lo-btn.going{background:#FFDBD2;color:#8A3B2B}
+@keyframes lo-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3.5px)}}
+@keyframes lo-go{to{transform:translateX(16px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lo-btn:hover .lo-arrow,.lo-btn:focus-visible .lo-arrow,.lo-btn.going .lo-arrow{animation:none}}
+.acc-top{display:block;padding:0;border:0;background:none;border-radius:0}.acc-pill{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:5px 6px 5px 16px;border-radius:999px;background:#fff;border:1px solid var(--line)}.acc-pill .acc-who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}.acc-top .acc-confirm{margin-top:10px}

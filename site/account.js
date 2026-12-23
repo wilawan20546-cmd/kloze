@@ -78,10 +78,14 @@
 
   /* where this browser's data lives: it is NOT per account, so say so plainly */
   var LOCAL_NOTE = 'ออกจากระบบไม่ลบข้อมูลที่เก็บในเบราว์เซอร์เครื่องนี้ (Kloze เก็บข้อมูลไว้ในเครื่องก่อน) ใครเปิดเบราว์เซอร์นี้จะยังเห็นทรัพย์และลูกค้าในแอป ถ้าใช้เครื่องร่วมกับคนอื่น ให้ดาวน์โหลดไฟล์สำรอง แล้วล้างข้อมูลเบราว์เซอร์ของเว็บไซต์นี้เอง';
+  var LO_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="lo-door" d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><g class="lo-arrow"><path d="M10 12h10"/><path d="M16 8l4 4-4 4"/></g></svg>';
   function topBar() {
     var m = msgEl();
     function doOut() { C.auth.signOut('local').then(function (r) { if (r.error) return say(m, r.message, 'err'); location.assign('/login/'); }); }
-    var box = h('div', { class: 'acc-top' }, [h('span', { class: 'acc-who', text: 'เข้าสู่ระบบเป็น ' + (user.email || '') }), btn('ออกจากระบบ', doOut), m]);
+    var lo = h('button', { type: 'button', class: 'lo-btn', 'aria-label': 'ออกจากระบบ', title: 'ออกจากระบบ' });
+    lo.innerHTML = LO_ICON;
+    lo.addEventListener('click', function () { lo.classList.add('going'); setTimeout(doOut, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380); });
+    var box = h('div', { class: 'acc-top' }, [h('div', { class: 'acc-pill' }, [h('span', { class: 'acc-who', text: user.email || '' }), lo]), m]);
     if (location.hash === '#signout') {   /* arrived from the app menu: ask once, then do it */
       var ask = h('div', { class: 'acc-confirm', role: 'alertdialog', 'aria-label': 'ยืนยันออกจากระบบ' }, [h('strong', { text: 'ออกจากระบบจากเครื่องนี้ใช่ไหม' }), h('p', { text: 'ข้อมูลที่เก็บในเบราว์เซอร์นี้ยังอยู่ และข้อมูลบนคลาวด์ของคุณไม่ถูกลบ' }),
         h('div', { class: 'acc-row' }, [btn('ใช่ ออกจากระบบ', doOut, 'btn-p'), btn('ไม่ ยกเลิก', function () { ask.remove(); try { history.replaceState(null, '', location.pathname); } catch (e) {} })])]);

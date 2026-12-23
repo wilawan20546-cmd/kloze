@@ -56,6 +56,8 @@ with sync_playwright() as p:
     sign_out(pg); pg2.wait_for_timeout(1500)
     ck('other tab follows: after sign-out in tab 1, tab 2 switches to the guest workspace', pg2.evaluate("()=>KlozeWS.id") == 'guest', pg2.evaluate("()=>KlozeWS.id"))
     pg2.close()
+    cj = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'site', 'cloud.js'), encoding='utf-8').read()
+    ck('login and sign-up (with a session) go straight to the dashboard /app/', cj.count("redirect: '/app/'") == 2 and "redirect: '/account/'" not in cj)
     ck('no page errors', not errs, errs[:2])
     ctx.close()
     # decline path: user who says "not mine" starts empty and the legacy stays unclaimed

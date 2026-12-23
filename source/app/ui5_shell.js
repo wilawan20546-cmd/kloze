@@ -100,8 +100,15 @@ nav.addEventListener('click',function(e){if(e.target.closest('.vtab'))closeMenu(
   acct.setAttribute('data-tip','บัญชีของฉัน');acct.setAttribute('data-tip-side','right');acct.setAttribute('data-tip-on','collapsed');
   var tog=h('button',{type:'button',class:'sb-tog',id:'sb-toggle',onclick:function(){setCollapsed(!document.body.classList.contains('sb-collapsed'),true)}},[ico('collapse',18),h('span',{text:'ย่อเมนู'})]);
   tog.setAttribute('data-tip-side','right');tog.setAttribute('data-tip-on','collapsed');
-  var outl=h('a',{class:'sb-out',href:'/account/#signout',text:'ออกจากระบบ'});outl.hidden=true;
-  nav.appendChild(h('div',{class:'sb-foot'},[acct,outl,tog]));
+  var outl=h('a',{class:'sb-out lo-btn',href:'/account/#signout','aria-label':'ออกจากระบบ'});outl.hidden=true;
+  outl.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="lo-door" d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><g class="lo-arrow"><path d="M10 12h10"/><path d="M16 8l4 4-4 4"/></g></svg>';
+  outl.setAttribute('data-tip','ออกจากระบบ');outl.setAttribute('data-tip-side','top');
+  outl.addEventListener('click',function(e){
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    e.preventDefault();outl.classList.add('going');setTimeout(function(){location.assign('/account/#signout')},380);
+  });
+  var accw=h('div',{class:'sb-accw'},[acct,outl]);
+  nav.appendChild(h('div',{class:'sb-foot'},[accw,tog]));
   function fillAcct(){
     var ct=contact(),name=(ct.n||'').trim();clear(av);var url='';try{url=K.avatarUrl()}catch(e){}
     if(url&&url.length>200)av.appendChild(h('img',{src:url,alt:''}));else av.textContent=(name.replace(/^คุณ/,'').charAt(0)||'K').toUpperCase();
@@ -112,7 +119,7 @@ nav.addEventListener('click',function(e){if(e.target.closest('.vtab'))closeMenu(
   if(/^https?:$/.test(location.protocol)){
     var s=document.createElement('script');s.src='/site/online.js';
     s.onload=function(){try{window.KlozeOnline.state().then(function(st){
-      if(st.state==='in'){sub.textContent=st.email||'เข้าสู่ระบบอยู่';outl.hidden=false}
+      if(st.state==='in'){sub.textContent=st.email||'เข้าสู่ระบบอยู่';outl.hidden=false;accw.classList.add('has-out')}
       else if(st.state==='out'){sub.textContent='เข้าสู่ระบบ';acct.href='/login/?next=/account/'}
       else sub.textContent='ข้อมูลอยู่ในเครื่องนี้';
     },function(){})}catch(e){}};

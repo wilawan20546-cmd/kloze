@@ -58,13 +58,13 @@
       }).then(function (r) {
         if (r.error) return fail(r.error);
         // with email confirmation on, no session is returned: tell the user to check their inbox (also true for already-registered emails, by design)
-        if (r.data && r.data.session) return { redirect: '/account/' };
+        if (r.data && r.data.session) return { redirect: '/app/' };
         return { notice: 'ส่งลิงก์ยืนยันไปที่อีเมลของคุณแล้ว กดลิงก์ในอีเมลเพื่อเปิดใช้บัญชี (ถ้าไม่พบ ดูในโฟลเดอร์สแปม)' };
       }, fail);
     },
     signIn: function (d) {
       return need().then(function (c) { return c.auth.signInWithPassword({ email: d.email, password: d.password }); })
-        .then(function (r) { return r.error ? fail(r.error) : { redirect: '/account/' }; }, fail);
+        .then(function (r) { return r.error ? fail(r.error) : { redirect: '/app/' }; }, fail);
     },
     signOut: function (scope) { return need().then(function (c) { return c.auth.signOut({ scope: scope || 'local' }); }).then(function (r) { return r.error ? fail(r.error) : {}; }, fail); },
     getSession: function () { return need().then(function (c) { return c.auth.getSession(); }).then(function (r) { return r.error ? fail(r.error) : { session: r.data.session }; }, fail); },

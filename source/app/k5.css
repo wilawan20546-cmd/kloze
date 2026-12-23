@@ -235,4 +235,17 @@ table.cmp{table-layout:fixed}
 .sc-a{display:flex;flex-wrap:wrap;gap:6px}.sc-a .btn{min-height:36px;font-size:13px;padding:4px 10px}
 .sc-empty{font-size:13px;opacity:.8}
 .sched-all{margin:0 0 14px;padding:12px 14px;border-radius:20px;background:#fff;border:1px solid #E1EEF1}.sched-all[hidden]{display:none}.sched-all h4{margin:0 0 4px;font-size:15px}
-.sb-out{display:block;margin:-2px 0 6px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--k-primary-ink,#2F7F7A);text-decoration:underline;text-underline-offset:3px}.sb-out[hidden]{display:none}.sb-collapsed .sb-out{display:none}
+
+/* sign-out: a small animated icon after the signed-in name (door + arrow) */
+.lo-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#F1F7F8;color:#405C66;flex:none;transition:background .2s,color .2s,transform .2s}
+.lo-btn:hover,.lo-btn:focus-visible{background:#FFDBD2;color:#8A3B2B}
+.lo-btn:focus-visible{outline:3px solid #7FB8C4;outline-offset:2px}
+.lo-btn svg{overflow:visible}
+.lo-btn .lo-arrow{transform-box:fill-box;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.lo-btn:hover .lo-arrow,.lo-btn:focus-visible .lo-arrow{animation:lo-nudge .9s ease-in-out infinite}
+.lo-btn.going .lo-arrow{animation:lo-go .38s ease-in forwards}
+.lo-btn.going{background:#FFDBD2;color:#8A3B2B}
+@keyframes lo-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3.5px)}}
+@keyframes lo-go{to{transform:translateX(16px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lo-btn:hover .lo-arrow,.lo-btn:focus-visible .lo-arrow,.lo-btn.going .lo-arrow{animation:none}}
+.sb-accw{position:relative}.sb-accw .sb-out{display:none}.sb-accw.has-out .sb-out{display:inline-grid;position:absolute;right:10px;top:50%;margin-top:-18px;background:#F1F7F8}.sb-accw.has-out .sb-acct{padding-right:54px}.sb-collapsed .sb-accw .sb-out{display:none}.sb-out[hidden]{display:none!important}

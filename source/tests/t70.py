@@ -239,7 +239,12 @@ with sync_playwright() as p:
     ck('second upload: still 6/5/6/1 (no duplicates)', all(len(bcall('/op', {'user': UA, 'op': 'select', 'table': t, 'select': 'id'})) == n for t, n in [('properties', 6), ('customers', 5), ('property_images', 6), ('proposals', 1)]))
     # app still opens the local data
     pg2 = ctx.new_page(); pg2.goto(B + '/app/#props'); pg2.wait_for_timeout(1500)
-    ck('app still shows the 6 local listings after migration', pg2.locator('#v-props .gcard').count() >= 6, pg2.locator('#v-props .gcard').count()); pg2.close()
+    ck('app still shows the 6 local listings after migration', pg2.locator('#v-props .gcard').count() >= 6, pg2.locator('#v-props .gcard').count())
+    so = pg2.locator('.sb-accw .sb-out'); bo = so.bounding_box() if so.count() and so.is_visible() else None; ba = pg2.locator('.sb-accw .sb-acct').bounding_box()
+    ck('sidebar: sign-out is a small icon button inside the account pill, after the name (no extra row)', bo is not None and bo['width'] <= 40 and bo['x'] > ba['x'] + ba['width'] / 2 and bo['y'] >= ba['y'] and bo['y'] + bo['height'] <= ba['y'] + ba['height'] and so.get_attribute('aria-label') == 'ออกจากระบบ', (bo, ba))
+    pg2.hover('.sb-accw .sb-out'); pg2.wait_for_timeout(300); a1 = pg2.evaluate("()=>getComputedStyle(document.querySelector('.sb-out .lo-arrow')).animationName")
+    ck('sidebar sign-out icon animates on hover', a1 == 'lo-nudge', a1)
+    pg2.close()
     # cloud export is restorable
     with pg.expect_download() as dl: pg.click('text=ดาวน์โหลดข้อมูลจากคลาวด์')
     ex = json.load(open(dl.value.path()))
@@ -266,7 +271,7 @@ with sync_playwright() as p:
     pg.click('text=เริ่มอัปโหลด'); pg.wait_for_timeout(700)
     ck('upload refused until the "this data is mine" box is ticked', 'ติ๊กยืนยัน' in pg.inner_text('#acc-main'))
     ck('local-data note on the session card (sign-out keeps browser data)', 'ไม่ลบข้อมูลที่เก็บในเบราว์เซอร์' in pg.inner_text('#acc-session'))
-    ck('sign-out button is visible at the top of the account page', pg.is_visible('#acc-top button:has-text("ออกจากระบบ")') and 'a@test' in pg.inner_text('#acc-top'))
+    ck('sign-out is a small animated icon right after the email (top bar stays compact)', pg.is_visible('#acc-top button.lo-btn[aria-label="ออกจากระบบ"]') and 'a@test' in pg.inner_text('#acc-top') and pg.locator('#acc-top').bounding_box()['height'] < 80)
     pg.goto(B + '/account/#signout'); pg.reload(); pg.wait_for_timeout(1000)
     ck('arriving from the app menu: asks once "sign out from this device?" at the top', pg.is_visible('#acc-top .acc-confirm') and 'ใช่ไหม' in pg.inner_text('#acc-top .acc-confirm') and pg.evaluate("()=>scrollY")<50, (pg.is_visible('#acc-top .acc-confirm'), pg.evaluate("()=>scrollY")))
     pg.click('#acc-top .acc-confirm button:has-text("ยกเลิก")'); pg.wait_for_timeout(300)
@@ -276,7 +281,7 @@ with sync_playwright() as p:
     pg.click('#acc-top .acc-confirm button:has-text("ใช่")'); pg.wait_for_timeout(900)
     ck('confirming from the menu signs out and opens the login page', '/login/' in pg.url, pg.url)
     pg.goto(B + '/account/'); pg.wait_for_timeout(1000)
-    pg.click('#acc-top > button:has-text("ออกจากระบบ")'); pg.wait_for_timeout(900)
+    pg.click('#acc-top button.lo-btn'); pg.wait_for_timeout(1200)
     ck('sign-out from the top button leads to the login page', '/login/' in pg.url, pg.url)
     pg.evaluate("()=>localStorage.removeItem('kloze.localOwner.v1')"); pg.goto(B + '/account/'); pg.wait_for_timeout(1000)   # restore the fake session for the checks below
     # two accounts: B signs in on the same browser profile and sees nothing of A
