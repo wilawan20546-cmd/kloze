@@ -49,3 +49,11 @@ Every suite prints `PASS`/`FAIL` lines and a final `FAILED [...]` list; an empty
 The V1 single-file prototype (`ProAgent-Closing-Kit.html`) and its suites (`t.py`, `t2`–`t16`, `reg/`, `up*.py`) target a file that no
 longer exists in the product, so they are not part of this repo. `fixtures/v3_index.html` is the V3 build that `t51.py` compares against.
 Secrets: none are stored here. `t70.py` builds fake, unsigned JWTs on the fly.
+
+## Supabase: new project checklist
+- Run `supabase/migrations/20261217000000_kloze_core.sql` in the SQL Editor ("Run and enable RLS" is fine; the warnings are false positives).
+- **Settings > Integrations > Data API must be enabled.** If it is off, every request fails with 503 / PGRST002 and the app shows "ดำเนินการไม่สำเร็จ (รหัส 503)".
+- Auth > URL Configuration: set Site URL and add the Redirect URLs of every domain you test on (a new Vercel preview domain is not allowed until you add it).
+- Put only the Project URL and the publishable key in `site/config.js`. Never the `service_role` / `sb_secret_` key or the database password.
+- `site/config.js` currently points at the staging project. Production needs its own project and its own config.
+- **Free plan only (owner's decision).** A Free project is paused after about 1 week of low activity (restore from the dashboard) and an organization gets 2 active Free projects: staging + production fit exactly. Free has no downloadable backups, so the app's own export/backup buttons matter. Built-in auth email is rate-limited; do not announce a launch to many people at once.

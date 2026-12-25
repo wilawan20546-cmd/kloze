@@ -58,6 +58,9 @@ with sync_playwright() as p:
     pg2.close()
     cj = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'site', 'cloud.js'), encoding='utf-8').read()
     ck('login and sign-up (with a session) go straight to the dashboard /app/', cj.count("redirect: '/app/'") == 2 and "redirect: '/account/'" not in cj)
+    pg.goto(B + '/login/'); pg.wait_for_timeout(500)
+    te = pg.evaluate("()=>[KlozeCloud.thaiError({status:503,message:'x'}),KlozeCloud.thaiError({code:'weird code<b>'}),KlozeCloud.thaiError({}),KlozeCloud.thaiError({message:'Invalid login credentials'})]")
+    ck('unknown errors show a short code (503); known errors keep their Thai text; code is sanitised', te[0].endswith('(รหัส 503)') and te[1].endswith('(รหัส weirdcodeb)') and te[2].endswith('ลองใหม่อีกครั้ง') and te[3] == 'อีเมลหรือรหัสผ่านไม่ถูกต้อง', te)
     ck('no page errors', not errs, errs[:2])
     ctx.close()
     # decline path: user who says "not mine" starts empty and the legacy stays unclaimed

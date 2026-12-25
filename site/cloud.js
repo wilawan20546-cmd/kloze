@@ -27,7 +27,8 @@
     if (/same_password|different from the old/i.test(m + t)) return 'รหัสผ่านใหม่ต้องไม่ซ้ำรหัสเดิม';
     if (/session.*(missing|not found)|not.authenticated|jwt/i.test(m + t)) return 'เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง';
     if (/failed to fetch|network|load failed/i.test(m + t)) return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่';
-    return 'ดำเนินการไม่สำเร็จ ลองใหม่อีกครั้ง';
+    var cd = String(e && (e.status || e.code) || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 40);
+    return 'ดำเนินการไม่สำเร็จ ลองใหม่อีกครั้ง' + (cd ? ' (รหัส ' + cd + ')' : '');
   }
   function fail(e) { return { error: (e && e.code) || 'CLOUD_ERROR', message: thaiError(e) }; }
   function unwrap(r) { if (r.error) throw r.error; return r.data; }
