@@ -47,6 +47,7 @@ main{max-width:1280px;margin:0 auto;padding:8px 16px 40px;display:grid;gap:24px;
   <div class="topact">
     <button type="button" class="textbtn" id="sample">ลองกับทรัพย์ตัวอย่าง</button>
     <button type="button" class="btn small" id="open-lists">รายการทรัพย์ที่บันทึกไว้ (0)</button>
+    <button type="button" class="btn small" id="open-queue">คิวโพสต์ (0)</button>
   </div>
 </header>
 <main>
@@ -217,7 +218,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
       </div>
       <div class="f" id="floorbox"><label for="floor" id="l-floor">ชั้นที่ของห้อง</label><input class="in" id="floor" maxlength="10" inputmode="numeric"></div>
       <div class="f"><label for="high">จุดขายของทรัพย์</label>
-        <textarea class="in" id="high" rows="4" maxlength="400"></textarea>
+        <textarea class="in" id="high" rows="4" maxlength="1000"></textarea>
         <span class="hint">พิมพ์ทีละข้อ คั่นด้วยจุลภาคหรือขึ้นบรรทัดใหม่</span></div>
     </div>
 
@@ -247,6 +248,7 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
         <div class="f"><label for="a-line">LINE ID</label><input class="in" id="a-line" maxlength="30" placeholder="เช่น nan.property"></div>
       </div>
       <span class="hint pull" id="line-hint" aria-live="polite"></span>
+      <label class="check"><input type="checkbox" id="a-line-byphone"> ลูกค้าค้นหา LINE ด้วยเบอร์โทรนี้ได้</label>
       <div class="f"><label for="a-company">บริษัทหรือสังกัด</label><input class="in" id="a-company" maxlength="60" placeholder="ไม่มีก็เว้นว่างได้"></div>
       <fieldset class="f"><legend>โลโก้บริษัท</legend>
         <div class="logo-row">
@@ -328,6 +330,31 @@ h3{font-size:16.5px;font-weight:600;line-height:1.6}
 a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--ink);font-size:14px}
 .toast{position:fixed;left:16px;right:16px;bottom:92px;z-index:10;max-width:440px;margin:0 auto;background:var(--ink);color:#fff;border-radius:var(--r);padding:12px 16px;font-size:14px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
 .toast.on{opacity:1;visibility:visible;transform:none}
+.sched{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+.sched h4{font-size:14.5px;font-weight:600}
+.schpick{display:flex;flex-wrap:wrap;gap:4px 20px}
+#open-queue.due{background:var(--tint);border-color:var(--aink);color:var(--aink);font-weight:600}
+#queue-note{padding:2px 18px 12px}
+#queue-body{list-style:none;overflow:auto;padding:0 18px 18px;display:grid;gap:10px}
+#queue-body .empty{text-align:center;color:var(--sub);padding:28px 8px}
+.qitem{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:6px}
+.qitem.isdue{border-color:var(--aink);background:var(--tint)}
+.qitem.done{opacity:.62}
+.qitem b{font-weight:600;overflow-wrap:anywhere}
+.qmeta{font-size:13.5px;color:var(--sub)}
+.qmeta strong{color:var(--aink);font-weight:600}
+.qacts{display:flex;flex-wrap:wrap;gap:6px}
+.qacts .btn,.qacts a.btn{min-height:40px;padding:4px 12px;font-size:13.5px}
+.qclear{justify-self:center}
+#due .dbody{padding:6px 18px 18px;overflow:auto;display:grid;gap:12px}
+#due-what{font-size:15px;line-height:1.7}
+#due-what b{font-weight:600}
+#due-text{min-height:150px;font-size:14px;line-height:1.7;resize:vertical}
+.dthumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.dthumbs img{width:76px;height:76px;object-fit:cover;border-radius:5px;flex:none;border:1px solid var(--line)}
+#due-photos{display:grid;gap:8px}
+#due-photos[hidden]{display:none}
+.dacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
 </style>
 <section class="sheet" id="results" aria-label="เอกสารเสนอลูกค้า">
   <div class="tabs" role="tablist">
@@ -394,6 +421,18 @@ a.btn{display:flex;align-items:center;justify-content:center;text-align:center;t
             <a class="btn" id="share-line" href="https://line.me/R/share" target="_blank" rel="noopener noreferrer">แชร์เข้า LINE</a>
           </div>
           <span class="hint">Facebook ให้กดวางแคปชั่นเอง ส่วน LINE บนมือถือจะใส่ข้อความสรุปให้ ถ้าใช้คอมพิวเตอร์ให้กดวางในแชท</span>
+        </div>
+        <div class="sched" id="sched">
+          <h4>ตั้งเวลาโพสต์</h4>
+          <p class="hint">ถึงเวลา Kloze จะเด้งเตือนพร้อมปุ่มคัดลอกแล้วเปิด Facebook หรือ TikTok คุณวางข้อความ แนบรูป แล้วกดโพสต์เอง (Facebook และ TikTok ไม่ให้แอปภายนอกโพสต์แทนในบัญชีส่วนตัว)</p>
+          <div class="f"><label for="sch-at">วันและเวลาที่จะโพสต์</label><input class="in" type="datetime-local" id="sch-at"></div>
+          <div class="schpick" role="group" aria-label="โพสต์ที่ไหน">
+            <label class="check"><input type="checkbox" id="sch-fb" checked> Facebook</label>
+            <label class="check"><input type="checkbox" id="sch-tt"> TikTok</label>
+          </div>
+          <button type="button" class="btn solid" id="sch-add">เพิ่มเข้าคิวโพสต์</button>
+          <p class="hint" id="sch-msg" role="status" aria-live="polite"></p>
+          <span class="hint">คิวเก็บไว้ในเบราว์เซอร์เครื่องนี้ ข้อความในคิวเป็นฉบับตอนกดเพิ่ม Kloze เตือนได้เมื่อเปิดหน้านี้ค้างไว้ ถ้าจะปิด Kloze ให้กด "เพิ่มเตือนลงปฏิทิน" ในคิวโพสต์ด้วย</span>
         </div>
       </div>
       <div class="block" id="sp-script" hidden>
@@ -467,6 +506,37 @@ a.btn{display:flex;align-items:center;justify-content:center;text-align:center;t
   <div class="dlg-head"><h2 id="lists-h">รายการทรัพย์ที่บันทึกไว้</h2><button type="button" class="textbtn" id="lists-close">ปิด</button></div>
   <p class="hint" id="lists-note">เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ถ้าเปลี่ยนเครื่องหรือล้างข้อมูลเบราว์เซอร์ รายการจะหายไป</p>
   <ul id="lists-body"></ul>
+</dialog>
+<dialog id="queue" aria-labelledby="queue-h">
+  <div class="dlg-head"><h2 id="queue-h">คิวโพสต์</h2><button type="button" class="textbtn" id="queue-close">ปิด</button></div>
+  <p class="hint" id="queue-note">เก็บไว้ในเบราว์เซอร์ของเครื่องนี้ ถึงเวลา Kloze จะเตือนเมื่อเปิดหน้านี้ไว้ ถ้าปิด Kloze อยู่ ให้ใช้ปุ่มเพิ่มเตือนลงปฏิทิน แล้วกดลิงก์ในนัดเพื่อกลับมาที่โพสต์นี้</p>
+  <ul id="queue-body"></ul>
+</dialog>
+<dialog id="due" aria-labelledby="due-h">
+  <div class="dlg-head"><h2 id="due-h">ถึงเวลาโพสต์</h2><button type="button" class="textbtn" id="due-close">ปิด</button></div>
+  <div class="dbody">
+    <p id="due-what"></p>
+    <textarea class="in" id="due-text" readonly aria-label="แคปชันที่จะโพสต์"></textarea>
+    <div id="due-photos" hidden>
+      <div class="dthumbs" id="due-thumbs"></div>
+      <div class="dacts">
+        <button type="button" class="btn solid" id="due-share" hidden>คัดลอกแคปชัน + แชร์รูปเข้าแอป</button>
+        <button type="button" class="btn" id="due-save">บันทึกรูปลงเครื่อง</button>
+      </div>
+      <span class="hint" id="due-share-hint" hidden>บนมือถือ เลือก Facebook หรือ TikTok ในหน้าต่างแชร์ รูปจะติดไปในโพสต์ จากนั้นกดวางแคปชันในช่องข้อความ</span>
+    </div>
+    <div class="dacts">
+      <a class="btn solid" id="due-fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">คัดลอกแคปชัน &amp; เปิด Facebook</a>
+      <a class="btn solid" id="due-tt" href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer">คัดลอกแคปชัน &amp; เปิด TikTok</a>
+      <button type="button" class="btn" id="due-script">คัดลอกสคริปต์ถ่ายคลิป</button>
+    </div>
+    <span class="hint">วางข้อความในช่องโพสต์ แนบรูปหรือคลิปจากเครื่อง ตรวจว่าใครเห็นโพสต์ได้ แล้วกดโพสต์</span>
+    <div class="dacts">
+      <button type="button" class="btn" id="due-done">โพสต์แล้ว</button>
+      <button type="button" class="btn" id="due-snooze">เตือนอีกครั้งใน 15 นาที</button>
+    </div>
+    <p class="hint" id="due-more"></p>
+  </div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -695,6 +765,8 @@ function headline(d){
   return {text:el[hIdx[hStyle]%el.length].f(c).replace(/\s+/g,' ').trim(),n:el.length};
 }
 var KEYCAP=['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
+// every highlight goes in the caption: 10 is 🔟, 11 and up are spelled with keycap digits
+function keycap(n){return n<10?KEYCAP[n-1]:n===10?'🔟':String(n).split('').map(function(c){return c+'️⃣'}).join('')}
 // location hashtags come from the words of the project / area name
 function hashtags(d){
   var verb=d.deal==='sale'?'ขาย':'ให้เช่า',T=d.ptype;
@@ -708,6 +780,11 @@ function hashtags(d){
   tags.push('#อสังหาริมทรัพย์');
   return tags.filter(function(t,i){return tags.indexOf(t)===i}).slice(0,6).join(' ');
 }
+function lineText(d){
+  var byPhone=d.lineByPhone&&d.phone;
+  if(!d.line)return byPhone?'LINE: ค้นหาด้วยเบอร์ '+d.phone+' ได้เลย':'';
+  return 'LINE: '+d.line+(byPhone?' หรือค้นหาด้วยเบอร์ได้เลย':'');
+}
 function caption(d){
   var isSale=d.deal==='sale',verb=isSale?'ขาย':'ให้เช่า',L=[];
   var h=headline(d);lastHead=h.text;
@@ -719,12 +796,12 @@ function caption(d){
   L.push('💰 '+(isSale?'ราคา ':'ค่าเช่า ')+fmt(d.price)+' บาท'+(isSale?'':' / เดือน'));
   var pay=isSale&&d.ptype!=='ที่ดิน'?monthlyPayment(d.price,3.5,30):NaN;
   if(pay>0)L.push('🏦 ผ่อนประมาณ '+fmt(pay)+' บาท/เดือน*');
-  if(d.high.length){L.push('','✨ จุดเด่น');d.high.slice(0,9).forEach(function(x,i){L.push(KEYCAP[i]+' '+x)})}
+  if(d.high.length){L.push('','✨ จุดเด่น');d.high.forEach(function(x,i){L.push(keycap(i+1)+' '+x)})}
   var noun={'คอนโด':'ห้อง','บ้านเดี่ยว':'บ้าน','ทาวน์โฮม':'บ้าน','ที่ดิน':'ที่ดิน'}[d.ptype];
   L.push('','📲 สนใจนัดดู'+noun+(isSale?'':'หรือจองเช่า')+' ทักมาได้เลย');
   if(d.aName)L.push('👤 '+d.aName);
   if(d.phone)L.push('📞 โทร '+d.phone);
-  if(d.line)L.push('💬 LINE: '+d.line);
+  if(d.line||(d.lineByPhone&&d.phone))L.push('💬 '+lineText(d));
   if(pay>0)L.push('','*คำนวณที่ดอกเบี้ย 3.5% ต่อปี 30 ปี กู้เต็มราคา ผลอนุมัติขึ้นกับธนาคาร');
   L.push('',hashtags(d));
   return L.join('\n');
@@ -1317,7 +1394,7 @@ function summary(d){
   var sp=specs(d).map(function(x){return x[0]+' '+x[1]}).join(' · ');
   if(sp)L.push(sp);
   if(d.high.length)L.push('จุดเด่น: '+d.high.slice(0,3).join(', '));
-  var who=[d.aName,d.phone?'โทร '+d.phone:'',d.line?'LINE: '+d.line:''].filter(Boolean).join(' · ');
+  var who=[d.aName,d.phone?'โทร '+d.phone:'',lineText(d)].filter(Boolean).join(' · ');
   if(who)L.push('','ติดต่อ '+who);
   return L.join('\n');
 }
@@ -1441,7 +1518,7 @@ function commaOnBlur(id){
 function read(){
   var d={deal:radio('deal'),ptype:radio('ptype'),name:val('name'),price:toNum(val('price')),size:val('size'),unit:$('unit').value,bed:val('bed'),bath:val('bath'),floor:val('floor'),hall:posCount(val('hall')),kitchen:posCount(val('kitchen')),
     high:val('high').split(/\n|,(?!\d{3})|，|•/).map(function(s){return s.trim()}).filter(Boolean),
-    company:val('a-company'),aName:val('a-name'),phone:val('a-phone'),line:val('a-line')};
+    company:val('a-company'),aName:val('a-name'),phone:val('a-phone'),line:val('a-line'),lineByPhone:$('a-line-byphone').checked};
   d.ready=!!d.name&&d.price>0;
   return d;
 }
@@ -1566,7 +1643,7 @@ $('sample').onclick=function(){
 function saveContact(){
   if(!$('remember').checked)return;
   try{
-    localStorage.setItem(KEY,JSON.stringify({n:$('a-name').value,p:$('a-phone').value,l:$('a-line').value,c:$('a-company').value}));
+    localStorage.setItem(KEY,JSON.stringify({n:$('a-name').value,p:$('a-phone').value,l:$('a-line').value,c:$('a-company').value,f:$('a-line-byphone').checked}));
     $('remember-msg').textContent='บันทึกแล้ว ครั้งหน้าไม่ต้องกรอกใหม่';
   }catch(e){$('remember-msg').textContent='เบราว์เซอร์นี้ไม่ให้บันทึกข้อมูล ลองปิดโหมดส่วนตัว'}
 }
@@ -1576,7 +1653,7 @@ $('remember').onchange=function(){
 };
 try{
   var saved=JSON.parse(localStorage.getItem(KEY));
-  if(saved){$('a-name').value=saved.n||'';$('a-phone').value=saved.p||'';$('a-line').value=saved.l||'';$('a-company').value=saved.c||'';$('remember').checked=true}
+  if(saved){$('a-name').value=saved.n||'';$('a-phone').value=saved.p||'';$('a-line').value=saved.l||'';$('a-company').value=saved.c||'';$('a-line-byphone').checked=!!saved.f;$('remember').checked=true}
 }catch(e){}
 try{
   var sl=localStorage.getItem(LOGO_KEY);
@@ -1705,7 +1782,8 @@ function parseListing(raw){
       if(pOK){num=pv;cuts.push([pv.s,k.e])}else if(nOK){num=nx;cuts.push([k.s,nx.e])}
       if(num){used[num.s]=1;if(!out[kind]&&((kind!=='hall'&&kind!=='kitchen')||+num.n>0))out[kind]=num.n}
     });
-    cuts.sort(function(a,b){return b[0]-a[0]}).forEach(function(c){cut(li,c[0],c[1])});
+    cuts.filter(function(c){return !/(?:เป็น|มี|แบ่ง|ได้)\s*$/.test(t.slice(0,c[0]))})
+      .sort(function(a,b){return b[0]-a[0]}).forEach(function(c){cut(li,c[0],c[1])});
   });
 
   // floor of the unit on a condo post: "ชั้น 18" / "ชั้นที่ 18"
@@ -1731,7 +1809,7 @@ function parseListing(raw){
       if(/^(?:สวัสดี|รบกวน|ขอแจ้ง|แจ้ง|ข้อมูล|รายละเอียด|สนใจ)/.test(s0)){drop[li2]=1;continue}
       var s=s0,guard=0;
       while(guard++<4){
-        var s1=s.replace(/^(?:ด่วน|ประกาศ|ขายด่วน|ลดราคา|พร้อมขาย|ให้เช่า|ปล่อยเช่า|เช่า|ขาย|for\s+(?:rent|sale))\s*!*\s*/i,'');
+        var s1=s.replace(/^(?:เปิดจอง(?:แล้ว)?|เปิดขาย(?:แล้ว)?|มาใหม่|ด่วน|ประกาศ|ขายด่วน|ลดราคา|พร้อมขาย|ให้เช่า|ปล่อยเช่า|เช่า|ขาย|for\s+(?:rent|sale))\s*!*\s*/i,'');
         s1=s1.replace(/^(?:โครงการ|หมู่บ้าน|คอนโดมิเนียม|คอนโด|บ้านเดี่ยว|บ้านแฝด|ทาวน์โฮม|ทาวน์เฮ้าส์|ทาวน์เฮาส์|ที่ดินเปล่า|ที่ดิน|condominium|condo|townhouse|townhome|house|land)\s*/i,'').replace(/^\d\s*ชั้น\s*/,'');
         if(s1===s)break;s=s1;
       }
@@ -1751,7 +1829,9 @@ function parseListing(raw){
   var seen={},hi=[];
   extraHi.forEach(function(t){hi.push(t);seen[t]=1});
   function addHi(t){
-    t=cleanLine(t).replace(/^(?:จุดเด่น|ทำเล|รายละเอียด|หมายเหตุ|สิ่งอำนวยความสะดวก|เพิ่มเติม)\s*[:：]?\s*/,'').replace(STOP,' ').replace(/\s+/g,' ').replace(/^[\s:：\/,\-–—|]+|[\s:：\/,\-–—|]+$/g,'').trim();
+    t=cleanLine(t).replace(/^(?:จุดเด่น|ทำเล|รายละเอียด|หมายเหตุ|สิ่งอำนวยความสะดวก|เพิ่มเติม)\s*[:：]?\s*/,'').replace(STOP,function(m,sp,at,str){return /\d$/.test(str.slice(0,at))&&/^\s*ห้อง/.test(m)?m:' '}).replace(/\s+/g,' ').replace(/^[\s:：\/,\-–—|]+|[\s:：\/,\-–—|]+$/g,'').trim();
+    if(/^(?:ราคา|ค่าเช่า)?\s*(?:เพียง(?:แค่)?|พิเศษ|สุดพิเศษ|เริ่มต้น|เหลือ|แค่)?\s*!*$/.test(t))return;
+    if(/^(?:สนใจ|ทัก(?:มา|แชท|สอบถาม)|สอบถาม|นัดดู|นัดชม)/.test(t))return;
     if(CONTACT.test(t)||!/[A-Za-zก-๙]/.test(t)||t.replace(/[^A-Za-zก-๙0-9]/g,'').length<2||seen[t])return;
     seen[t]=1;hi.push(t);
   }
@@ -1759,8 +1839,14 @@ function parseListing(raw){
     if(drop[li]){if(li===restLi&&rest)addHi(rest);return}
     addHi(ln.t);
   });
+  // contact in the note: used only for agent fields that are still empty
+  var flat=text.replace(/(\d)[\s\-.](?=\d)/g,'$1'),pm2=/(?:^|\D)(0[689]\d{8}|0[2-7]\d{7})(?!\d)/.exec(flat);
+  if(pm2){out.phone=pm2[1];var nn=new RegExp(pm2[1]+'\\s*[(（]\\s*([^)）\\d]{1,20}?)\\s*[)）]').exec(flat);if(nn)out.aName=nn[1].trim()}
+  var lm=/(?:ไลน์|line(?:\s*id)?)\s*[:：]?\s*@?([A-Za-z0-9._\-]{3,30})/i.exec(text);
+  if(lm&&!/^0\d{8,9}$/.test(lm[1]))out.line=lm[1];
+  out.lineByPhone=/ค้นหา(?:ด้วย|จาก)?\s*เบอร์|add\s*(?:ด้วย|จาก)?\s*เบอร์/i.test(text);
   var total=0;out.high=[];
-  hi.forEach(function(h){if(total+h.length+1<=400){out.high.push(h);total+=h.length+1}else out.cut=true});
+  hi.forEach(function(h){if(total+h.length+1<=1000){out.high.push(h);total+=h.length+1}else out.cut=true});
   return out;
 }
 function applyParsed(r){
@@ -1790,6 +1876,12 @@ function applyParsed(r){
     r.size?fields.push('พื้นที่'):missing.push('พื้นที่');
     if(!land){if(r.bed||r.bath)fields.push('ห้อง');if(r.floor)fields.push('ชั้น');if(r.hall||r.kitchen)fields.push('ห้องโถง/ครัว');}
     r.high.length?fields.push('จุดเด่น '+r.high.length+' ข้อ'):0;
+    var got=0;
+    if(r.phone&&!val('a-phone')){$('a-phone').value=r.phone;got=1}
+    if(r.aName&&!val('a-name')){$('a-name').value=r.aName;got=1}
+    if(r.line&&!val('a-line')){$('a-line').value=r.line;got=1}
+    if(r.lineByPhone&&r.phone&&!$('a-line-byphone').checked&&(r.phone===val('a-phone'))){$('a-line-byphone').checked=true;got=1}
+    if(got){saveContact();syncForm();update();fields.push('ข้อมูลติดต่อ')}
     return {fresh:fresh,fields:fields,missing:missing};
   });
   return done;
@@ -1977,6 +2069,274 @@ $('lists-close').onclick=closeLists;
 dlg.addEventListener('click',function(e){if(e.target===dlg)closeLists()});
 if(!window.indexedDB)dbOK=false;
 refreshCount();
+
+/* ---------- scheduled posts: Kloze reminds at the set time; the person pastes and posts ---------- */
+// Facebook profiles and TikTok accounts don't let outside apps post for the person, so nothing here publishes.
+var SCH_KEY='kloze.schedule.v1',sched=[],dueId=null,baseTitle=document.title,SNOOZE=15*60000;
+function schLoad(){try{var s=JSON.parse(localStorage.getItem(SCH_KEY));sched=Array.isArray(s)?s.filter(function(x){return x&&x.id&&x.at>0}):[]}catch(e){sched=[]}}
+function schSave(){try{localStorage.setItem(SCH_KEY,JSON.stringify(sched));return true}catch(e){return false}}
+function schGet(id){for(var i=0;i<sched.length;i++)if(sched[i].id===id)return sched[i];return null}
+function pad2(n){return (n<10?'0':'')+n}
+function localInput(ms){var d=new Date(ms);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())}
+function whenText(ms){
+  var d=new Date(ms);
+  return d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())+' น.';
+}
+function wherText(it){return [it.fb?'Facebook':'',it.tt?'TikTok':''].filter(Boolean).join(' + ')}
+function nextSlot(){var t=Date.now()+60*60000;return Math.ceil(t/(30*60000))*30*60000}
+function resetAt(){
+  var el=$('sch-at');el.min=localInput(Date.now());
+  if(!el.value||new Date(el.value).getTime()<Date.now())el.value=localInput(nextSlot());
+}
+function pending(){return sched.filter(function(x){return !x.done})}
+function refreshQueueBtn(){
+  var p=pending(),now=Date.now(),due=p.filter(function(x){return x.at<=now}).length,b=$('open-queue');
+  b.textContent='คิวโพสต์ ('+p.length+')'+(due?' · ถึงเวลา '+due:'');
+  b.classList.toggle('due',due>0);
+}
+function askNotify(){
+  if(!('Notification' in window)||Notification.permission!=='default')return;
+  try{Notification.requestPermission()}catch(e){}
+}
+$('sch-add').onclick=function(){
+  var out=$('sch-msg'),d=read(),at=new Date($('sch-at').value).getTime(),fb=$('sch-fb').checked,tt=$('sch-tt').checked;
+  if(!d.ready||!$('caption').value.trim()){out.textContent='กรอกข้อมูลทรัพย์และเตรียมแคปชันก่อน';return}
+  if(!fb&&!tt){out.textContent='เลือกอย่างน้อย 1 ที่ที่จะโพสต์';return}
+  var cap=$('caption').value,digits=cap.replace(/\D/g,''),ph=d.phone.replace(/\D/g,'');
+  if(!d.phone&&!d.line){out.textContent='ใส่เบอร์โทรหรือ LINE ในข้อมูลผู้ดูแลทรัพย์ก่อน ลูกค้าจะได้ติดต่อกลับได้';return}
+  if((ph&&digits.indexOf(ph)<0)||(d.line&&cap.indexOf(d.line)<0)){out.textContent='แคปชันยังไม่มีเบอร์โทรหรือ LINE ล่าสุด กด "เขียนใหม่จากข้อมูลล่าสุด" หรือเพิ่มในกล่องแคปชันก่อน';return}
+  if(!(at>0)){out.textContent='เลือกวันและเวลาที่จะโพสต์';return}
+  if(at<Date.now()-60000){out.textContent='เวลานี้ผ่านไปแล้ว เลือกเวลาข้างหน้า';return}
+  data=d;keep();
+  var old=!$('edit-note').hidden,wrongPics=!!(photos.length&&photoOwner&&photoOwner!==d.name),urls=wrongPics?[]:photos.map(photoUrl);
+  var it={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:at,fb:fb,tt:tt,name:d.name,
+    caption:$('caption').value,script:scriptText(),done:false,alerted:false,created:Date.now(),pics:urls.length};
+  schLoad();sched.push(it);
+  if(!schSave()){sched.pop();out.textContent='บันทึกคิวไม่สำเร็จ พื้นที่ในเบราว์เซอร์อาจเต็ม';return}
+  var btn=this;btn.disabled=true;
+  (urls.length?putPics(it.id,urls):Promise.resolve(true)).then(function(ok){
+    if(!ok){schLoad();var x=schGet(it.id);if(x){x.pics=0;schSave()}}
+    out.textContent='เพิ่มเข้าคิวแล้ว '+whenText(at)+' ('+wherText(it)+')'+
+      (urls.length?(ok?' พร้อมรูป '+urls.length+' รูป':' · เก็บรูปไม่สำเร็จ ตอนโพสต์ให้แนบรูปจากเครื่องเอง'):'')+
+      (wrongPics?' · ไม่ได้เก็บรูป เพราะรูปอาจเป็นของทรัพย์เดิม':'')+
+      (old?' · รายละเอียดทรัพย์เปลี่ยนหลังแก้แคปชัน ตรวจข้อความในคิวก่อนโพสต์':'');
+    btn.disabled=false;refreshQueueBtn();
+  });
+  askNotify();
+};
+// photos ride along in their own IndexedDB store; localStorage is too small for them
+var sdbp=null;
+function schDb(){
+  if(sdbp)return sdbp;
+  return sdbp=new Promise(function(res){
+    try{
+      var r=indexedDB.open('kloze.schedule',1);
+      r.onupgradeneeded=function(){r.result.createObjectStore('photos')};
+      r.onsuccess=function(){res(r.result)};r.onerror=r.onblocked=function(){res(null)};
+    }catch(e){res(null)}
+  });
+}
+function picTx(mode,fn){
+  return schDb().then(function(db){
+    if(!db)return null;
+    return new Promise(function(res){
+      try{var t=db.transaction('photos',mode),req=fn(t.objectStore('photos'));
+        t.oncomplete=function(){res(mode==='readonly'?req.result:true)};t.onerror=t.onabort=function(){res(null)}}catch(e){res(null)}
+    });
+  });
+}
+function putPics(id,urls){return picTx('readwrite',function(s){return s.put(urls,id)}).then(function(r){return !!r})}
+function getPics(id){return picTx('readonly',function(s){return s.get(id)}).then(function(r){return Array.isArray(r)?r:[]})}
+function delPics(id){return picTx('readwrite',function(s){return s.delete(id)})}
+function urlToFile(u,name){
+  var parts=u.split(','),mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/jpeg',bin=atob(parts[1]),a=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+  return new File([a],name,{type:mime});
+}
+// reminders in the phone's calendar still fire when Kloze is closed; the link brings the person back to this post
+function selfLink(it){return location.origin+location.pathname+'?post='+encodeURIComponent(it.id)}
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1')}
+function icsDate(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function icsFold(line){
+  var out='',n=0;
+  Array.from(line).forEach(function(ch){
+    var c=ch.codePointAt(0),b=c<0x80?1:c<0x800?2:c<0x10000?3:4;
+    if(n+b>73){out+='\r\n ';n=1}
+    out+=ch;n+=b;
+  });
+  return out;
+}
+function icsFor(it){
+  var link=selfLink(it),desc='ถึงเวลาโพสต์ '+wherText(it)+'\nเปิด Kloze เพื่อคัดลอกแล้วโพสต์: '+link+'\n\n'+it.caption;
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kloze//Post schedule//TH','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+    'UID:'+it.id+'@kloze','DTSTAMP:'+icsDate(Date.now()),'DTSTART:'+icsDate(it.at),'DTEND:'+icsDate(it.at+15*60000),
+    'SUMMARY:'+icsEsc('โพสต์ '+it.name+' ('+wherText(it)+')'),'DESCRIPTION:'+icsEsc(desc),'URL:'+link,
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('ถึงเวลาโพสต์ '+it.name),'TRIGGER:PT0M','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n')+'\r\n';
+}
+function saveIcs(it){
+  var blob=new Blob([icsFor(it)],{type:'text/calendar;charset=utf-8'}),file='kloze-post-'+it.id+'.ics';
+  if(saver)return saver.save({filename:file,data:blob});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  return Promise.resolve();
+}
+function gcalLink(it){
+  var details='เปิด Kloze เพื่อคัดลอกแล้วโพสต์: '+selfLink(it)+'\n\n'+it.caption.slice(0,600);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('โพสต์ '+it.name+' ('+wherText(it)+')')+
+    '&dates='+icsDate(it.at)+'/'+icsDate(it.at+15*60000)+'&details='+encodeURIComponent(details);
+}
+var qdlg=$('queue');
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function renderQueue(){
+  schLoad();
+  var ul=$('queue-body'),now=Date.now();ul.textContent='';
+  var open=pending().sort(function(a,b){return a.at-b.at}),done=sched.filter(function(x){return x.done}).sort(function(a,b){return b.at-a.at});
+  if(!open.length&&!done.length){ul.appendChild(mk('li','empty','ยังไม่มีโพสต์ในคิว ตั้งเวลาได้ที่แท็บโพสต์และสคริปต์'));refreshQueueBtn();return}
+  open.concat(done).forEach(function(it){
+    var isDue=!it.done&&it.at<=now,li=mk('li','qitem'+(isDue?' isdue':'')+(it.done?' done':''));
+    li.appendChild(mk('b',null,it.name||'ทรัพย์ไม่มีชื่อ'));
+    var meta=mk('div','qmeta');
+    if(isDue)meta.appendChild(mk('strong',null,'ถึงเวลาแล้ว · '));
+    else if(it.done)meta.appendChild(mk('strong',null,'โพสต์แล้ว · '));
+    meta.appendChild(document.createTextNode(whenText(it.at)+' · '+wherText(it)+(it.pics?' · รูป '+it.pics+' รูป':'')));
+    li.appendChild(meta);
+    var acts=mk('div','qacts');
+    if(!it.done){
+      var go=mk('button','btn'+(isDue?' solid':''),isDue?'โพสต์ตอนนี้':'เปิดดู');go.type='button';
+      go.onclick=function(){closeQueue();openDue(it.id)};
+      var ics=mk('button','btn','เพิ่มเตือนลงปฏิทิน');ics.type='button';
+      ics.onclick=function(){saveIcs(it).then(function(){toast('ดาวน์โหลดนัดแล้ว เปิดไฟล์เพื่อเพิ่มลงปฏิทินในเครื่อง')},function(){toast('ดาวน์โหลดไม่สำเร็จ ลองอีกครั้ง')})};
+      var g=mk('a','btn','Google Calendar');g.href=gcalLink(it);g.target='_blank';g.rel='noopener noreferrer';
+      acts.append(go,ics,g);
+    }
+    var del=mk('button','btn','ลบ');del.type='button';
+    del.onclick=function(){
+      if(!it.done&&!confirm('ลบโพสต์นี้ออกจากคิว?'))return;
+      schLoad();sched=sched.filter(function(x){return x.id!==it.id});schSave();delPics(it.id);renderQueue();
+    };
+    acts.appendChild(del);
+    li.appendChild(acts);ul.appendChild(li);
+  });
+  if(done.length){
+    var clr=mk('button','textbtn qclear','ล้างรายการที่โพสต์แล้ว');clr.type='button';
+    clr.onclick=function(){schLoad();done.forEach(function(x){delPics(x.id)});sched=pending();schSave();renderQueue()};
+    var li2=mk('li');li2.style.display='grid';li2.appendChild(clr);ul.appendChild(li2);
+  }
+  refreshQueueBtn();
+}
+function showDlg(d){if(d.open)return;if(d.showModal)d.showModal();else d.setAttribute('open','')}
+function hideDlg(d){if(d.close)d.close();else d.removeAttribute('open')}
+function closeQueue(){hideDlg(qdlg)}
+$('open-queue').onclick=function(){renderQueue();showDlg(qdlg)};
+$('queue-close').onclick=closeQueue;
+qdlg.addEventListener('click',function(e){if(e.target===qdlg)closeQueue()});
+var ddlg=$('due');
+function openDue(id){
+  schLoad();var it=schGet(id);
+  if(!it){toast('ไม่พบโพสต์นี้ในคิวของเครื่องนี้ คิวเก็บไว้เฉพาะเบราว์เซอร์ที่ตั้งเวลา');return}
+  dueId=id;
+  var w=$('due-what');w.textContent='';
+  w.append(mk('b',null,it.name||'ทรัพย์ไม่มีชื่อ'),document.createTextNode(' · '+whenText(it.at)+' · '+wherText(it)+(it.done?' (ทำเครื่องหมายว่าโพสต์แล้ว)':'')));
+  $('due-text').value=it.caption;
+  $('due-fb').hidden=!it.fb;$('due-tt').hidden=!it.tt;$('due-script').hidden=!it.tt||!it.script;
+  $('due-done').hidden=$('due-snooze').hidden=!!it.done;
+  loadDuePics(it);
+  var others=pending().filter(function(x){return x.id!==id&&x.at<=Date.now()}).length;
+  $('due-more').textContent=others?'ยังมีโพสต์ที่ถึงเวลาอีก '+others+' รายการ ดูได้ในคิวโพสต์':'';
+  showDlg(ddlg);
+}
+var dueFiles=[],dueSeq=0;
+function canShareFiles(f){try{return !!(f.length&&navigator.share&&navigator.canShare&&navigator.canShare({files:f}))}catch(e){return false}}
+function loadDuePics(it){
+  var mine=++dueSeq,th=$('due-thumbs');dueFiles=[];th.textContent='';$('due-photos').hidden=true;
+  if(!it.pics)return;
+  getPics(it.id).then(function(urls){
+    if(mine!==dueSeq||!urls.length)return;
+    dueFiles=urls.map(function(u,i){return urlToFile(u,'kloze-'+(i+1)+'.jpg')});
+    urls.forEach(function(u,i){var im=new Image();im.src=u;im.alt='รูปที่ '+(i+1);th.appendChild(im)});
+    var share=canShareFiles(dueFiles);
+    $('due-share').hidden=$('due-share-hint').hidden=!share;
+    $('due-photos').hidden=false;
+  });
+}
+$('due-share').onclick=function(){
+  var it=schGet(dueId);if(!it||!dueFiles.length)return;
+  var files=dueFiles;
+  copyNow(it.caption).then(function(ok){if(!ok)toast('คัดลอกแคปชันไม่สำเร็จ กลับมาเลือกข้อความในกล่องแล้วคัดลอกเอง')});
+  try{
+    navigator.share({files:files}).then(function(){toast('ส่งรูปแล้ว วางแคปชันในช่องข้อความแล้วกดโพสต์')},function(e){
+      if(!e||e.name!=='AbortError')toast('แชร์รูปไม่สำเร็จ ใช้ปุ่มบันทึกรูปลงเครื่องแทน');
+    });
+  }catch(e){toast('แชร์รูปไม่สำเร็จ ใช้ปุ่มบันทึกรูปลงเครื่องแทน')}
+};
+$('due-save').onclick=function(){
+  var files=dueFiles.slice();if(!files.length)return;
+  var chain=Promise.resolve();
+  files.forEach(function(f){
+    chain=chain.then(function(){
+      if(saver)return saver.save({filename:f.name,data:f});
+      var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+      return new Promise(function(r){setTimeout(r,350)});
+    });
+  });
+  chain.then(function(){toast('บันทึกรูป '+files.length+' รูปแล้ว แนบจากเครื่องตอนโพสต์ได้เลย')},function(){toast('บันทึกรูปไม่สำเร็จ ลองอีกครั้ง')});
+};
+function dueCopy(btnId,pick,done){
+  $(btnId).addEventListener('click',function(){
+    var it=schGet(dueId);if(!it)return;
+    copyNow(pick(it)).then(function(ok){toast(ok?done:'คัดลอกไม่สำเร็จ กลับมาเลือกข้อความในกล่องแล้วคัดลอกเอง')});
+  });
+}
+dueCopy('due-fb',function(it){return it.caption},'คัดลอกแคปชันแล้ว กำลังเปิด Facebook... วางในช่องโพสต์แล้วกดโพสต์');
+dueCopy('due-tt',function(it){return it.caption},'คัดลอกแคปชันแล้ว กำลังเปิด TikTok... แนบคลิปแล้ววางในคำบรรยาย');
+dueCopy('due-script',function(it){return it.script},'คัดลอกสคริปต์ถ่ายคลิปแล้ว');
+$('due-done').onclick=function(){
+  schLoad();var it=schGet(dueId);if(it){it.done=true;schSave()}
+  hideDlg(ddlg);refreshQueueBtn();toast('ทำเครื่องหมายว่าโพสต์แล้ว');checkDue();
+};
+$('due-snooze').onclick=function(){
+  schLoad();var it=schGet(dueId);if(it){it.at=Date.now()+SNOOZE;it.alerted=false;schSave()}
+  hideDlg(ddlg);refreshQueueBtn();toast('จะเตือนอีกครั้ง '+(it?whenText(it.at):'ใน 15 นาที'));
+};
+$('due-close').onclick=function(){hideDlg(ddlg);refreshQueueBtn()};
+ddlg.addEventListener('click',function(e){if(e.target===ddlg){hideDlg(ddlg);refreshQueueBtn()}});
+function ping(it){
+  toast('ถึงเวลาโพสต์ '+(it.name||''));
+  if(document.hidden)document.title='⏰ ถึงเวลาโพสต์ · '+baseTitle;
+  if('Notification' in window&&Notification.permission==='granted'){
+    try{var n=new Notification('ถึงเวลาโพสต์ใน Kloze',{body:(it.name||'')+' · '+wherText(it),tag:it.id});
+      n.onclick=function(){window.focus();openDue(it.id);n.close()}}catch(e){}
+  }
+}
+function checkDue(){
+  schLoad();
+  var now=Date.now(),hit=null,changed=false;
+  pending().sort(function(a,b){return a.at-b.at}).forEach(function(it){
+    if(it.at<=now&&!it.alerted){it.alerted=true;changed=true;if(!hit)hit=it}
+  });
+  if(changed)schSave();
+  refreshQueueBtn();
+  if(hit&&!ddlg.open){openDue(hit.id);ping(hit)}
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){document.title=baseTitle;checkDue()}});
+window.addEventListener('focus',checkDue);
+setInterval(checkDue,15000);
+schLoad();resetAt();
+$('sch-at').addEventListener('focus',function(){this.min=localInput(Date.now())});
+(function(){
+  var q=null;try{q=new URLSearchParams(location.search).get('post')}catch(e){}
+  if(q){
+    try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+    var it=schGet(q);
+    if(it&&!it.alerted&&it.at<=Date.now()){it.alerted=true;schSave()}
+    openDue(q);
+  }
+  checkDue();
+})();
 
 renderAvatar();
 renderThumbs();

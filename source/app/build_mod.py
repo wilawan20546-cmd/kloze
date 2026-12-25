@@ -42,6 +42,6 @@ boot=rep(boot,"showView(hv);else showView('studio');","showView(hv);else showVie
 boot=rep(boot,"||'studio';if(v==='studio'||","||'dash';if(v==='studio'||v==='dash'||")
 boot=rep(boot,"RENDER[hv]&&FLAGS[hv])","(RENDER[hv]||hv==='studio')&&FLAGS[hv]!==0)")
 # hv==='studio' has no FLAGS entry -> undefined !== 0 passes
-out=head+rd('ui3_helpers.js')+'\n'+rd('ui3_nav_dash.js')+'\n'+keep_fns+'\n'+detail_fn+'\n'+rd('ui3_props.js')+'\n'+imp+'\n/* ---------- CUSTOMERS + MATCHING ---------- */\n'+cust_keep+'\n'+rd('ui3_cust.js')+'\n'+rd('ui3_disc.js')+'\n'+rd('ui4.js')+'\n'+rd('ui5_shell.js')+'\n'+rd('ui5_dash.js')+'\n'+rd('ui6_prop.js')+'\n'+rd('ui7_sched.js')+'\n'+data+boot
+out=head+rd('ui3_helpers.js')+'\n'+rd('ui3_nav_dash.js')+'\n'+keep_fns+'\n'+detail_fn+'\n'+rd('ui3_props.js')+'\n'+imp+'\n/* ---------- CUSTOMERS + MATCHING ---------- */\n'+cust_keep+'\n'+rd('ui3_cust.js')+'\n'+rd('ui3_disc.js')+'\n'+rd('ui4.js')+'\n'+rd('ui5_shell.js')+'\n'+rd('ui5_dash.js')+'\n'+rd('ui6_prop.js')+'\n'+data+boot
 open(BUILD+'/kloze_mod.js','w',encoding='utf-8').write(out)
 print(len(out))

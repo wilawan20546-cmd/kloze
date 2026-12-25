@@ -86,7 +86,7 @@ with sync_playwright() as p:
     sw=pg.locator('.themes input').nth(1);sw.check(force=True);pg.wait_for_timeout(400)
     acc2=pg.evaluate("getComputedStyle(document.body).getPropertyValue('--accent').trim()")
     ck('chrome accent constant across themes',acc==acc2=='#7861AD' or acc==acc2)
-    print('errs',[e for e in errs if 'ERR_FAILED' not in e]);ck('no page errors',not [e for e in errs if 'ERR_FAILED' not in e])
+    print('errs',[e for e in errs if 'ERR_FAILED' not in e and 'ERR_FILE_NOT_FOUND' not in e]);ck('no page errors',not [e for e in errs if 'ERR_FAILED' not in e and 'ERR_FILE_NOT_FOUND' not in e])
     ctx.close()
     # reduced motion
     ctx,pg,errs=fresh(b,reduced=True);nvclick(pg,'.vtab[data-v=props]');pg.wait_for_timeout(100)

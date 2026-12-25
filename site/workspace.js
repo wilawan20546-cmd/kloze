@@ -10,7 +10,7 @@
   if (!LS || !SP || !W.indexedDB || W.KlozeWS) return;
   var rGet = SP.getItem, rSet = SP.setItem, rRem = SP.removeItem;
   var MAPK = 'kloze.wsmap.v1';
-  var PER = /^(proagent\.|kloze\.(proposals|brand|sched|basket|lastBackup|localOwner)\b)/;   // per-workspace keys; UI prefs (motion, sidebar, views) stay shared
+  var PER = /^(proagent\.|kloze\.(proposals|brand|sched|schedule|basket|lastBackup|localOwner)\b)/;   // per-workspace keys; UI prefs (motion, sidebar, views) stay shared
   function rawGet(k) { try { return rGet.call(LS, k); } catch (e) { return null; } }
   function rawSet(k, v) { try { rSet.call(LS, k, v); } catch (e) {} }
   function sessionUser() {
@@ -47,7 +47,7 @@
   SP.removeItem = function (k) { return this === LS ? rRem.call(this, key(k)) : rRem.apply(this, arguments); };
   if (ws) {
     var IP = W.IDBFactory && W.IDBFactory.prototype;
-    var dbn = function (n) { return (typeof n === 'string' && /^proagent\./.test(n)) ? n + '@' + ws : n; };
+    var dbn = function (n) { return (typeof n === 'string' && /^(proagent|kloze)\.(?!wsmap)/.test(n)) ? n + '@' + ws : n; };
     if (IP) {
       var oOpen = IP.open, oDel = IP.deleteDatabase;
       IP.open = function (n, v) { return v === undefined ? oOpen.call(this, dbn(n)) : oOpen.call(this, dbn(n), v); };
